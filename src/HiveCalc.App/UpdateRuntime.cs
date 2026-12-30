@@ -23,22 +23,22 @@ internal static class UpdateRuntime
     private static string Key(string folder) => Convert.ToHexString(SHA256.HashData(
         Encoding.UTF8.GetBytes(Path.TrimEndingDirectorySeparator(Path.GetFullPath(folder)).ToUpperInvariant())));
 
-    // README is already part of each release. Shared reads allow multiple windows and an exclusive
+    // LICENSE is part of each release. Shared reads allow multiple windows and an exclusive
     // read prevents installation while any is running, even when a folder is opened by an alias.
     private static FileStream Lease(string folder, FileShare share) =>
-        new(Path.Combine(folder, "README.txt"), FileMode.Open, FileAccess.Read, share);
+        new(Path.Combine(folder, "LICENSE"), FileMode.Open, FileAccess.Read, share);
 
     internal sealed class Gate : IDisposable
     {
         private readonly Mutex mutex;
         internal Gate(string folder)
         {
-            mutex = new Mutex(false, @"Global\HiveCalculator.Update." + Key(folder));
+            mutex = new Mutex(false, @"Global\logbss.Update." + Key(folder));
             try
             {
                 try
                 {
-                    if (!mutex.WaitOne(TimeSpan.FromSeconds(20))) throw new IOException("Hive Calculator is still installing an update.");
+                    if (!mutex.WaitOne(TimeSpan.FromSeconds(20))) throw new IOException("logbss is still installing an update.");
                 }
                 catch (AbandonedMutexException) { }
             }

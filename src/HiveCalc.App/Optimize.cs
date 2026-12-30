@@ -239,7 +239,7 @@ internal sealed partial class MainWindow
             if (ask.ShowDialog(dialog) != DialogResult.OK) return;
             if (InProgramExamples(ask.FileName))
             {
-                MessageBox.Show(dialog, "The examples of the program stay as they are. Choose another folder.", "Hive Calculator", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(dialog, "The examples of the program stay as they are. Choose another folder.", "logbss", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
             try

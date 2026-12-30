@@ -10,14 +10,14 @@ public sealed record UpdateRelease(Version Version, Uri Page, string? StagedFold
 
 public sealed class ReleaseUpdates(HttpClient http, PlayerFiles files, string repository, bool releaseBuild)
 {
-    public const string Executable = "HiveCalculator.exe";
+    public const string Executable = "logbss.exe";
     private const long MaxZip = 150 * 1024 * 1024;
     private const long MaxExtracted = 250 * 1024 * 1024;
     private static readonly TimeSpan Interval = TimeSpan.FromHours(12);
     private static readonly Regex Repository = new(@"\A[A-Za-z0-9-]+/[A-Za-z0-9_.-]+\z", RegexOptions.CultureInvariant);
     private static readonly Regex Tag = new(@"\Av([0-9]+\.[0-9]+\.[0-9]+)\z", RegexOptions.CultureInvariant);
     private static readonly Regex AllowedFile = new(
-        @"\A(?:HiveCalculator\.exe|README\.txt|CREDITS\.txt|data/[a-z_]+\.json|data/images/(?:bees|beequips)/[^/]+\.png|examples/(?:examples\.json|[^/]+\.hive\.json))\z",
+        @"\A(?:logbss\.exe|README\.txt|CREDITS\.txt|LICENSE|data/[a-z_]+\.json|data/images/(?:bees|beequips)/[^/]+\.png|examples/(?:examples\.json|[^/]+\.hive\.json))\z",
         RegexOptions.CultureInvariant);
     private static readonly Regex PrivateName = new(@"\AMy |reports\.json\z|hives\.json\z|discord|recovery|recent|panes",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
@@ -65,7 +65,7 @@ public sealed class ReleaseUpdates(HttpClient http, PlayerFiles files, string re
             var match = Tag.Match(release.GetProperty("tag_name").GetString() ?? "");
             if (!match.Success || !Version.TryParse(match.Groups[1].Value, out var version) || version <= current) return null;
             var found = new UpdateRelease(version, ReleasePage(version), null);
-            string zipName = $"HiveCalculator-{version}.zip";
+            string zipName = $"logbss-{version}.zip";
             var assets = release.GetProperty("assets").EnumerateArray()
                 .Where(asset => asset.GetProperty("name").GetString() == zipName).ToArray();
             if (assets.Length != 1) return null;
@@ -143,7 +143,7 @@ public sealed class ReleaseUpdates(HttpClient http, PlayerFiles files, string re
         for (int redirects = 0; GitHub(uri) && redirects <= 5; redirects++)
         {
             using var request = new HttpRequestMessage(HttpMethod.Get, uri);
-            request.Headers.UserAgent.ParseAdd("HiveCalculator");
+            request.Headers.UserAgent.ParseAdd("logbss");
             var result = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancel);
             if (result.StatusCode is not (HttpStatusCode.Moved or HttpStatusCode.Redirect or HttpStatusCode.RedirectMethod
                 or HttpStatusCode.TemporaryRedirect or HttpStatusCode.PermanentRedirect)) return result;
@@ -176,7 +176,7 @@ public sealed class ReleaseUpdates(HttpClient http, PlayerFiles files, string re
     {
         using var archive = ZipFile.OpenRead(zip);
         if (archive.Entries.Count > 4000) throw new InvalidDataException("There are too many update files.");
-        const string prefix = "Hive Calculator/";
+        const string prefix = "logbss/";
         var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         long remaining = MaxExtracted;
         foreach (var entry in archive.Entries)
@@ -207,7 +207,7 @@ public sealed class ReleaseUpdates(HttpClient http, PlayerFiles files, string re
             await CopyBoundedAsync(input, output, entry.Length, cancel);
             if (output.Length != entry.Length) throw new InvalidDataException("An update file is incomplete.");
         }
-        foreach (string required in new[] { Executable, "README.txt", "CREDITS.txt", "data/bees.json", "data/version.json", "examples/examples.json" })
+        foreach (string required in new[] { Executable, "README.txt", "CREDITS.txt", "LICENSE", "data/bees.json", "data/version.json", "examples/examples.json" })
             if (!File.Exists(Path.Combine(folder, required))) throw new InvalidDataException("An update file is missing.");
     }
 }

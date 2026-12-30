@@ -1,4 +1,4 @@
-# Builds release\HiveCalculator-<version>.zip, which runs on a PC without .NET. Fails if anything private is in it.
+# Builds release\logbss-<version>.zip, which runs on a PC without .NET. Fails if anything private is in it.
 [CmdletBinding()]
 param([switch]$Draft)
 
@@ -11,7 +11,7 @@ if (!$Draft) {
 }
 $release = Join-Path $root 'release'
 $stage = Join-Path $release 'stage'
-$folder = Join-Path $stage 'Hive Calculator'
+$folder = Join-Path $stage 'logbss'
 $app = Join-Path $root 'src\HiveCalc.App\HiveCalc.App.csproj'
 $version = ([xml](Get-Content -LiteralPath (Join-Path $root 'src\Directory.Build.props') -Raw)).Project.PropertyGroup.Version
 $game = Get-Content -LiteralPath (Join-Path $root 'data\version.json') -Raw | ConvertFrom-Json
@@ -34,7 +34,7 @@ Write-Output "Building version $version..."
 dotnet publish $app -c Release -r win-x64 --self-contained true -m:4 -p:UpdateReleaseBuild=true `
     -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true `
     -p:DebugType=None -p:DebugSymbols=false "-p:PathMap=$root=/hive" -p:SatelliteResourceLanguages=en -o $folder
-if ($LASTEXITCODE -ne 0) { throw 'Publishing Hive Calculator failed.' }
+if ($LASTEXITCODE -ne 0) { throw 'Publishing logbss failed.' }
 
 # Only what the program reads. Notes for developers stay here.
 $data = Join-Path $root 'data'
@@ -58,7 +58,9 @@ foreach ($name in 'README.txt', 'CREDITS.txt') {
     [IO.File]::WriteAllText((Join-Path $folder $name), $text, (New-Object Text.UTF8Encoding($true)))
 }
 
-$zip = Join-Path $release "HiveCalculator-$version.zip"
+Copy-Item -LiteralPath (Join-Path $root 'LICENSE') -Destination $folder
+
+$zip = Join-Path $release "logbss-$version.zip"
 $stagedZip = Join-Path $stage 'draft.zip'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 [IO.Compression.ZipFile]::CreateFromDirectory($folder, $stagedZip, [IO.Compression.CompressionLevel]::Optimal, $true)

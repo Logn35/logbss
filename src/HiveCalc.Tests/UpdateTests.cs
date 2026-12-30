@@ -20,7 +20,7 @@ public sealed class UpdateTests : IDisposable
         public List<Uri> Requests { get; } = [];
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
-            Assert.Equal("HiveCalculator", request.Headers.UserAgent.ToString());
+            Assert.Equal("logbss", request.Headers.UserAgent.ToString());
             Requests.Add(request.RequestUri!);
             return Task.FromResult(respond(request));
         }
@@ -30,19 +30,19 @@ public sealed class UpdateTests : IDisposable
     {
         using var buffer = new MemoryStream();
         using (var archive = new ZipArchive(buffer, ZipArchiveMode.Create, leaveOpen: true))
-            foreach (string file in new[] { "HiveCalculator.exe", "README.txt", "CREDITS.txt", "data/bees.json", "data/version.json",
+            foreach (string file in new[] { "logbss.exe", "README.txt", "CREDITS.txt", "LICENSE", "data/bees.json", "data/version.json",
                 "examples/examples.json", unsafeName }.OfType<string>())
             {
-                using var text = new StreamWriter(archive.CreateEntry("Hive Calculator/" + file).Open());
+                using var text = new StreamWriter(archive.CreateEntry("logbss/" + file).Open());
                 text.Write("fixture");
             }
         return buffer.ToArray();
     }
 
     private static Server Latest(byte[] zip, string tag = "v1.0.1", string digest = "correct", bool draft = false, bool prerelease = false,
-        string assetName = "HiveCalculator-1.0.1.zip", string? redirect = null)
+        string assetName = "logbss-1.0.1.zip", string? redirect = null)
     {
-        const string download = "https://github.com/example/calculator/releases/download/v1.0.1/HiveCalculator-1.0.1.zip";
+        const string download = "https://github.com/example/calculator/releases/download/v1.0.1/logbss-1.0.1.zip";
         return new(request =>
         {
             string url = request.RequestUri!.AbsoluteUri;
@@ -278,7 +278,7 @@ public sealed class UpdateTests : IDisposable
     private void AssertInstallation(bool installed)
     {
         AssertProgramFiles(installed);
-        Assert.False(Directory.Exists(Path.Combine(ProgramFolder, ".hive-update")));
+        Assert.False(Directory.Exists(Path.Combine(ProgramFolder, ".logbss-update")));
         Assert.Equal("nearby", File.ReadAllText(Path.Combine(ProgramFolder, "README.txt")));
         Assert.Equal("nearby player", File.ReadAllText(Path.Combine(ProgramFolder, "layouts", "local.json")));
         Assert.Equal("player settings", File.ReadAllText(Files.Recent));

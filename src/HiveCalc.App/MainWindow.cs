@@ -44,7 +44,7 @@ internal sealed partial class MainWindow : Form
         ReadMyStats();
         hive = new HiveCanvas(engine);
         Font = Control.DefaultFont;
-        Text = "Hive Calculator";
+        Text = "logbss";
         StartPosition = FormStartPosition.CenterScreen;
         MinimumSize = new Size(700, 440);
         Size = new Size(1366, 768);
@@ -163,7 +163,7 @@ internal sealed partial class MainWindow : Form
         if (Screen.PrimaryScreen?.WorkingArea is Rectangle area && (Width >= area.Width || Height >= area.Height))
             WindowState = FormWindowState.Maximized;
         if (path == null && File.Exists(Recovery) &&
-            MessageBox.Show(this, "Recover the unsaved layout from the previous session?", "Hive Calculator",
+            MessageBox.Show(this, "Recover the unsaved layout from the previous session?", "logbss",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
         {
             Open(Recovery, true);
@@ -171,7 +171,7 @@ internal sealed partial class MainWindow : Form
         }
         Reset(EmptyHive(), null, false);
         path ??= RecentFiles().FirstOrDefault();
-        if (path != null) Open(path);
+        if (path != null) Open(Program.Files.Resolve(path));
         StartInbox();
     }
 
@@ -325,7 +325,7 @@ internal sealed partial class MainWindow : Form
     }
 
     private void UpdateTitle() => Text = (file == null ? doc.Name : HiveFileName(file)) +
-        (Dirty ? " *" : "") + " - Hive Calculator";
+        (Dirty ? " *" : "") + " - logbss";
 
     /// <summary>Stays in the status bar until the hive changes again.</summary>
     private (string For, string Text) notice = ("", "");

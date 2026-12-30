@@ -5,10 +5,10 @@ param()
 $ErrorActionPreference = 'Stop'
 $destination = Join-Path $PSScriptRoot 'dist'
 $app = Join-Path $PSScriptRoot 'src\HiveCalc.App\HiveCalc.App.csproj'
-$exe = Join-Path $destination 'HiveCalculator.exe'
+$exe = Join-Path $destination 'logbss.exe'
 
 # A running program is never closed. Its file gets another name, and the open window goes on with it.
-Get-ChildItem -LiteralPath $destination -Filter 'HiveCalculator.old*.exe' -ErrorAction SilentlyContinue | ForEach-Object {
+Get-ChildItem -LiteralPath $destination -Filter 'logbss.old*.exe' -ErrorAction SilentlyContinue | ForEach-Object {
     $name = $_.Name
     try { Remove-Item -LiteralPath $_.FullName -Force -ErrorAction Stop } catch { Write-Output "Still in use: $name" }
 }
@@ -16,16 +16,16 @@ if (Test-Path -LiteralPath $exe) {
     $locked = $false
     try { [IO.File]::Open($exe, 'Open', 'ReadWrite', 'None').Close() } catch { $locked = $true }
     if ($locked) {
-        $old = 'HiveCalculator.old.exe'
-        for ($i = 2; Test-Path -LiteralPath (Join-Path $destination $old); $i++) { $old = "HiveCalculator.old$i.exe" }
+        $old = 'logbss.old.exe'
+        for ($i = 2; Test-Path -LiteralPath (Join-Path $destination $old); $i++) { $old = "logbss.old$i.exe" }
         Rename-Item -LiteralPath $exe -NewName $old
         Write-Output "The program is open. Its file is now $old, delete it later."
     }
 }
 
-dotnet publish $app -c Release -r win-x64 --self-contained false `
+dotnet publish $app -c Release -m:4 -r win-x64 --self-contained false `
     -p:PublishSingleFile=true -p:DebugType=None -p:DebugSymbols=false -o $destination
-if ($LASTEXITCODE -ne 0) { throw "Publishing Hive Calculator failed." }
+if ($LASTEXITCODE -ne 0) { throw "Publishing logbss failed." }
 
 Copy-Item -Path (Join-Path $PSScriptRoot 'data') -Destination $destination -Recurse -Force
 

@@ -1,4 +1,4 @@
-# Hive Calculator
+# logbss
 
 A Windows program for Bee Swarm Simulator. Put your hive in, with gear, amulets and buffs, and see its stats, its combos and an estimate of honey per hour. It also compares hives, looks for better ones and lists what to get next. It never touches the game.
 
@@ -32,6 +32,16 @@ Set `UpdateRepository` to the GitHub repository in `owner/name` form before
 the first public release. For each update, raise the version in
 `src/Directory.Build.props`, run the tests, and run `./release.ps1` from a
 clean working tree. Create a GitHub release with the tag `v<version>` and
-attach `release/HiveCalculator-<version>.zip`.
+attach `release/logbss-<version>.zip`.
 
-Bee Swarm Simulator and its pictures belong to their owner, Onett. This project is made by players and is not connected to Onett or Roblox. Sources are listed in `packaging/CREDITS.txt`.
+## Player files
+
+logbss keeps hives in `Documents\logbss` and settings and reports in
+`%LOCALAPPDATA%\logbss`. On first start it copies the previous version's files
+into these folders. Help > About opens either folder.
+
+## License
+
+The MIT license in [LICENSE](LICENSE) covers the program's own code only.
+Onett's game pictures and data, and data from the listed sources, are outside
+its scope. This project is made by players and is not connected to Onett or Roblox. Sources are listed in `packaging/CREDITS.txt`.

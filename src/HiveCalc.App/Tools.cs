@@ -33,9 +33,9 @@ internal sealed partial class MainWindow
 
     private void About()
     {
-        using var dialog = Dialog("About Hive Calculator", 460, 330);
+        using var dialog = Dialog("About logbss", 460, 330);
         string day(string date) => DateTime.TryParseExact(date, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var d) ? d.ToString("d MMMM yyyy") : date;
-        var name = Label($"Hive Calculator {Program.Version}");
+        var name = Label($"logbss {Program.Version}");
         name.Font = new Font(Font, FontStyle.Bold);
         var text = Label($"For Bee Swarm Simulator, game of {day(Data.GameDate)}\r\nGame data last changed {day(Data.DataVersion)}\r\n\r\nHoney numbers: {char.ToLowerInvariant(Tuning.Default[0]) + Tuning.Default[1..]}\r\n\r\n" +
             "Made by players, not by the makers of the game. The game and its pictures belong to their owner.");

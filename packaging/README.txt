@@ -1,4 +1,4 @@
-Hive Calculator {VERSION}
+logbss {VERSION}
 for Bee Swarm Simulator, game of {GAMEDATE}
 
 What it is
@@ -8,7 +8,7 @@ What it is
 
 How to start
   1. Unpack the whole zip into a folder of its own.
-  2. Start HiveCalculator.exe. Nothing has to be installed.
+  2. Start logbss.exe. Nothing has to be installed.
      It needs Windows 10 or 11, 64 bit.
   3. Choose "Set up my hive...", or open an example.
   Windows may say "Windows protected your PC", because the program is not
@@ -30,9 +30,11 @@ What the numbers rest on
   All examples are blue hives.
 
 Where your files are
-  Your hives:      Documents\Hive Calculator
-  Everything else: %LOCALAPPDATA%\HiveCalculator
+  Your hives:      Documents\logbss
+  Everything else: %LOCALAPPDATA%\logbss
                    (settings, My beequips, reports, a copy after a crash)
+  On first start, logbss copies files from the previous version into these
+  folders. If the copy stops, the next start finishes it.
   Help, About opens both folders. The save before the last one is kept as .bak.
   Update checks ask GitHub about the latest release. They send no player
   files or hive details. Turn them off under Help, Update automatically.

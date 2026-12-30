@@ -114,9 +114,9 @@ PNG, at most 150 px, transparent. Bee pictures are the white face textures only:
 - Digital Bee's bonus for all 2,000 Drives is only on its wiki page.
 
 ## Files of the player (not in this folder)
-Hives are in `Documents\Hive Calculator`. Everything else is in `%LOCALAPPDATA%\HiveCalculator`: recent files, window sizes, unsaved work, `My beequips.json`, `reports`, `errors.log`, and `moved.json` (which files came from the old `layouts` folder, written once). The variable `HIVECALCULATOR_HOME` puts all of it in another folder. `<file>.bak` is the save before the last one. `unfilled` in a hive file lists the settings the player has not entered yet. `hives.json` also decides which hive is "my hive": the last one in it.
+Hives are in `Documents\logbss`. Everything else is in `%LOCALAPPDATA%\logbss`: recent files, window sizes, unsaved work, `My beequips.json`, `reports`, `errors.log`, and `moved.json` (which files came from the old `layouts` folder, written once). The variable `HIVECALCULATOR_HOME` puts all of it in another folder. `<file>.bak` is the save before the last one. `unfilled` in a hive file lists the settings the player has not entered yet. `hives.json` also decides which hive is "my hive": the last one in it.
 
-The program keeps the reports in `%LOCALAPPDATA%\HiveCalculator\reports`. Reading the files there is fine. Change them only while the program is closed.
+The program keeps the reports in `%LOCALAPPDATA%\logbss\reports`. Reading the files there is fine. Change them only while the program is closed.
 
 - `2026-12-27_0800.json` and `2026-12-27_0800.png` (or `.jpg`): one hour each, named after its start in the local time of the macro. `undated_<number>` until the player types in an hour that could not be read.
 - `hives.json`: list of `{ from, name, layout }`. From that moment on the player has that hive in the game. `layout` is the full path of its `.hive.json`.

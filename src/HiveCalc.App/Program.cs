@@ -44,7 +44,7 @@ internal static class Program
             AppDomain.CurrentDomain.UnhandledException += (_, e) => Fail(e.ExceptionObject as Exception);
         }
         // Pictures must not show, or touch, anything of the player.
-        else Files = PlayerFiles.Inside(Path.Combine(Path.GetTempPath(), "hive-calculator-pictures"));
+        else Files = PlayerFiles.Inside(Path.Combine(Path.GetTempPath(), "logbss-pictures"));
         try
         {
             Version? updated = null;
@@ -59,12 +59,12 @@ internal static class Program
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or System.Text.Json.JsonException)
                 {
-                    // For example README.txt was deleted: go on without updates.
+                    // For example LICENSE was deleted: go on without updates.
                     UpdateRuntime.Paused = !UpdateRuntime.Unfinished;
                     if (!UpdateRuntime.Paused)
                     {
                         if (MessageBox.Show("Could not check or recover the installation. Open the release page for a fresh copy?",
-                            "Hive Calculator", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+                            "logbss", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
                             UpdateRuntime.OpenPage(UpdateRuntime.Service.ReleasesPage);
                         return 1;
                     }
@@ -76,6 +76,7 @@ internal static class Program
             using var engine = new Engine();
             if (engine.Data.Bees.Count == 0)
                 throw new InvalidDataException("The data of the game cannot be read. Unpack the zip again.\r\n\r\n" + string.Join("\r\n", engine.Data.LoadProblems.Take(5)));
+            if (!capture) Files.CopyPreviousFolders();
             var moved = capture ? null : MoveOver();
             using var window = Window = new MainWindow(engine, capture);
             if (capture)
@@ -101,7 +102,7 @@ internal static class Program
             }
             else
             {
-                if (moved != null) MessageBox.Show(moved, "Hive Calculator", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                if (moved != null) MessageBox.Show(moved, "logbss", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 window.Start(args.FirstOrDefault());
                 window.Shown += (_, _) => window.StartUpdates(updated, updateNote);
                 Application.Run(window);
@@ -112,7 +113,7 @@ internal static class Program
         catch (Exception ex)
         {
             if (capture) Console.Error.WriteLine(ex);
-            else MessageBox.Show(ex.Message, "Hive Calculator", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            else MessageBox.Show(ex.Message, "logbss", MessageBoxButtons.OK, MessageBoxIcon.Error);
             return 1;
         }
     }
@@ -145,9 +146,9 @@ internal static class Program
         {
             bool kept = Window?.KeepAfterError() == true;
             bool logged = WriteLog(ex);
-            MessageBox.Show("Something went wrong in Hive Calculator.\r\n\r\n" + (ex?.Message ?? "") + "\r\n\r\n" +
+            MessageBox.Show("Something went wrong in logbss.\r\n\r\n" + (ex?.Message ?? "") + "\r\n\r\n" +
                 (kept ? "Your unsaved work is kept. Save the hive now, or get it back at the next start." : "") +
-                (logged ? $"\r\nDetails for the maker, without your data: {Files.Log}" : ""), "Hive Calculator", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                (logged ? $"\r\nDetails for the maker, without your data: {Files.Log}" : ""), "logbss", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
         finally { failing = false; }
     }

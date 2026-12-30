@@ -19,6 +19,66 @@ public sealed class PlayerFilesTests : IDisposable
         Directory.GetFiles(folder, "*", SearchOption.AllDirectories).ToDictionary(p => p, Hash);
     private static string[] Shipped => [.. ExampleList.Load(Examples).Earlier];
 
+    [Fact]
+    public void RenameCopiesPlayerFoldersAndKeepsLastHiveOnTheNextStart()
+    {
+        string home = Path.Combine(root, "player");
+        string oldHives = Path.Combine(home, "Documents", "Hive Calculator");
+        string oldSettings = Path.Combine(home, "Settings");
+        string oldHive = Path.Combine(oldHives, "nested", "Example.hive.json");
+        string external = Path.Combine(root, "external.hive.json");
+        string copied = Path.Combine(Files.Hives, "nested", "Example.hive.json");
+        SafeFile.Write(oldHive, "{}");
+        SafeFile.Write(external, "{}");
+        SafeFile.WriteLines(Path.Combine(oldSettings, "recent.txt"), [oldHive, external]);
+        SafeFile.Write(Path.Combine(oldSettings, "reports", "example.png"), [1, 2, 3]);
+        SafeFile.Write(Path.Combine(oldSettings, "panes.txt"), "old");
+        SafeFile.Write(Files.Panes, "new");
+        var before = Everything(oldHives).Concat(Everything(oldSettings)).ToArray();
+
+        Files.CopyPreviousFolders();
+
+        Assert.Equal(before, Everything(oldHives).Concat(Everything(oldSettings)).ToArray());
+        Assert.Equal("{}", File.ReadAllText(copied));
+        Assert.Equal([copied, external], File.ReadAllLines(Files.Recent));
+        Assert.Equal(copied, Files.Resolve(oldHive));
+        Assert.Equal(new byte[] { 1, 2, 3 }, File.ReadAllBytes(Path.Combine(Files.Reports, "example.png")));
+        Assert.Equal("new", File.ReadAllText(Files.Panes));
+
+        File.Delete(copied);
+        Files.CopyPreviousFolders();
+
+        Assert.False(File.Exists(copied));
+        Assert.Equal([copied, external], File.ReadAllLines(Files.Recent));
+    }
+
+    [Fact]
+    public void InterruptedRenameResumesWithoutReplacingFilesAlreadyInTheNewFolders()
+    {
+        string oldHives = Path.Combine(root, "player", "Documents", "Hive Calculator");
+        string oldSettings = Path.Combine(root, "player", "Settings");
+        string oldHive = Path.Combine(oldHives, "Example.hive.json");
+        string copied = Path.Combine(Files.Hives, "Example.hive.json");
+        SafeFile.Write(oldHive, "{}");
+        SafeFile.WriteLines(Path.Combine(oldSettings, "recent.txt"), [oldHive]);
+        SafeFile.Write(Path.Combine(oldSettings, ".logbss-folders-copied"), "Copied\r\n");
+        SafeFile.Write(Path.Combine(oldSettings, "reports", "example.png"), [1, 2, 3]);
+        SafeFile.Write(Files.Reports, "obstruction");
+
+        Assert.ThrowsAny<IOException>(() => Files.CopyPreviousFolders());
+        Assert.Equal("{}", File.ReadAllText(copied));
+        Assert.False(File.Exists(Files.Recent));
+        SafeFile.Write(copied, "newer hive");
+        File.Delete(Files.Reports);
+
+        Files.CopyPreviousFolders();
+
+        Assert.Equal("newer hive", File.ReadAllText(copied));
+        Assert.Equal([copied], File.ReadAllLines(Files.Recent));
+        Assert.Equal(new byte[] { 1, 2, 3 }, File.ReadAllBytes(Path.Combine(Files.Reports, "example.png")));
+        Assert.Equal("{}", File.ReadAllText(oldHive));
+    }
+
     private string Put(string name, string source)
     {
         string path = Path.Combine(Old, name);

@@ -10,7 +10,7 @@ public sealed class UpdateSwap(string programFolder)
 {
     private static readonly string[] Folders = ["data", "examples"];
     private const string Preparing = "preparing", Swapping = "swapping", Committed = "committed", RolledBack = "rolled-back";
-    private string Work => Path.Combine(programFolder, ".hive-update");
+    private string Work => Path.Combine(programFolder, ".logbss-update");
     private string JournalPath => Path.Combine(Work, "journal.json");
     private string Exe => Path.Combine(programFolder, ReleaseUpdates.Executable);
     private string NextExe => Path.Combine(Work, "new", ReleaseUpdates.Executable);
@@ -23,7 +23,7 @@ public sealed class UpdateSwap(string programFolder)
     {
         try
         {
-            using var probe = new FileStream(Path.Combine(folder, $".hive-update-{Guid.NewGuid():N}.tmp"),
+            using var probe = new FileStream(Path.Combine(folder, $".logbss-update-{Guid.NewGuid():N}.tmp"),
                 FileMode.CreateNew, FileAccess.Write, FileShare.None, 1, FileOptions.DeleteOnClose);
             return true;
         }

@@ -20,7 +20,7 @@ internal sealed partial class MainWindow
 
     private IEnumerable<string> RecentFiles()
     {
-        try { return File.Exists(RecentList) ? File.ReadAllLines(RecentList).Where(File.Exists).ToArray() : []; }
+        try { return File.Exists(RecentList) ? File.ReadAllLines(RecentList).Select(Program.Files.Resolve).Where(File.Exists).ToArray() : []; }
         catch (Exception ex) { status.Text = ex.Message; return []; }
     }
 
@@ -70,7 +70,7 @@ internal sealed partial class MainWindow
     private bool ConfirmClose()
     {
         CommitEdits();
-        return !Dirty || MessageBox.Show(this, $"Save changes to {doc.Name}?", "Hive Calculator",
+        return !Dirty || MessageBox.Show(this, $"Save changes to {doc.Name}?", "logbss",
             MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question) switch
         {
             DialogResult.Yes => Save(false),
@@ -116,7 +116,7 @@ internal sealed partial class MainWindow
         {
             string previous = SafeFile.BackupOf(path);
             if (!File.Exists(previous)) { Error($"Could not open {Path.GetFileName(path)}.", ex); return; }
-            if (MessageBox.Show(this, $"Could not open {Path.GetFileName(path)}.\r\n\r\n{ex.Message}\r\n\r\nOpen the version before the last save instead?", "Hive Calculator",
+            if (MessageBox.Show(this, $"Could not open {Path.GetFileName(path)}.\r\n\r\n{ex.Message}\r\n\r\nOpen the version before the last save instead?", "logbss",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes) Open(previous, true);
         }
     }
@@ -137,7 +137,7 @@ internal sealed partial class MainWindow
             path = save.FileName;
             if (InProgramExamples(path))
             {
-                MessageBox.Show(this, "The examples of the program stay as they are. Choose another folder.", "Hive Calculator", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(this, "The examples of the program stay as they are. Choose another folder.", "logbss", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return false;
             }
         }
@@ -189,5 +189,5 @@ internal sealed partial class MainWindow
     }
 
     private void Error(string title, Exception ex) => MessageBox.Show(this, title + "\r\n\r\n" + ex.Message,
-        "Hive Calculator", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        "logbss", MessageBoxButtons.OK, MessageBoxIcon.Error);
 }

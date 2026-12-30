@@ -18,10 +18,10 @@ public sealed record MoveResult(int Hives, bool Beequips, int Others, IReadOnlyL
 }
 
 /// <summary>The two folders of the player. The program folder itself is only read.</summary>
-public sealed class PlayerFiles
+public sealed partial class PlayerFiles
 {
     /// <summary>When set, the player's folders are inside this one. For a portable copy and for the checks.</summary>
-    public const string Variable = "HIVECALCULATOR_HOME";
+    public const string Variable = "LOGBSS_HOME";
 
     public string Hives { get; }
     public string Settings { get; }
@@ -40,23 +40,43 @@ public sealed class PlayerFiles
 
     public PlayerFiles(string hives, string settings) => (Hives, Settings) = (Path.GetFullPath(hives), Path.GetFullPath(settings));
 
-    public static PlayerFiles Inside(string folder) => new(Path.Combine(folder, "Documents", "Hive Calculator"), Path.Combine(folder, "Settings"));
+    public static PlayerFiles Inside(string folder) => new(
+        Path.Combine(folder, "Documents", "logbss"), Path.Combine(folder, "logbss"))
+    {
+        previousHives = Path.GetFullPath(Path.Combine(folder, "Documents", "Hive Calculator")),
+        previousSettings = Path.GetFullPath(Path.Combine(folder, "Settings"))
+    };
 
     public static PlayerFiles OfThisUser()
     {
-        if (Environment.GetEnvironmentVariable(Variable) is { Length: > 0 } home) return Inside(home);
+        string? home = Environment.GetEnvironmentVariable(Variable);
+        if (string.IsNullOrEmpty(home)) home = Environment.GetEnvironmentVariable("HIVECALCULATOR_HOME");
+        if (!string.IsNullOrEmpty(home)) return Inside(home);
         // Windows gives the real place of Documents, also when OneDrive took it over.
         string documents = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
         string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-        string settings = Path.Combine(local, "HiveCalculator");
-        return new(documents.Length == 0 ? Path.Combine(settings, "hives") : Path.Combine(documents, "Hive Calculator"), settings);
+        string settings = Path.Combine(local, "logbss");
+        string oldSettings = Path.Combine(local, "HiveCalculator");
+        return new(documents.Length == 0 ? Path.Combine(settings, "hives") : Path.Combine(documents, "logbss"), settings)
+        {
+            previousHives = documents.Length == 0 ? Path.Combine(oldSettings, "hives") : Path.Combine(documents, "Hive Calculator"),
+            previousSettings = oldSettings
+        };
     }
 
-    /// <summary>The copy of a hive that used to be in the program folder, else the path itself.</summary>
+    /// <summary>Redirects paths from either of the previous player storage locations.</summary>
     public string Resolve(string path)
     {
         moved ??= Record()?.Files is { } files ? new(files, StringComparer.OrdinalIgnoreCase) : [];
-        try { return moved.TryGetValue(Path.GetFullPath(path), out var copy) && File.Exists(copy) ? copy : path; }
+        try
+        {
+            if (moved.TryGetValue(Path.GetFullPath(path), out var copy))
+            {
+                string relocated = Relocate(copy);
+                if (File.Exists(relocated)) return relocated;
+            }
+            return Relocate(path);
+        }
         catch (Exception ex) when (ex is ArgumentException or NotSupportedException or IOException) { return path; }
     }
 

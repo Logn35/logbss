@@ -12,6 +12,7 @@ namespace HiveCalc.App;
 /// <summary>The bot token, encrypted by Windows for the signed-in user. It is shown nowhere and never leaves this file but to Discord.</summary>
 internal sealed class TokenVault(string folder)
 {
+    // Keep the original encryption purpose so copied Discord tokens remain readable.
     private static readonly byte[] purpose = Encoding.UTF8.GetBytes("HiveCalculator Discord bot");
     private string Path => System.IO.Path.Combine(folder, "discord.token");
 

@@ -5,8 +5,8 @@ namespace HiveCalc.App;
 
 internal sealed class HiveCanvas : Control
 {
-    internal const string PaletteFormat = "HiveCalculator.Bee";
-    private const string SlotFormat = "HiveCalculator.Slot";
+    internal const string PaletteFormat = "logbss.Bee";
+    private const string SlotFormat = "logbss.Slot";
     private readonly Engine engine;
     private readonly bool preview;
     private readonly ToolTip tip = new() { AutoPopDelay = 20000, InitialDelay = 400, ReshowDelay = 100 };

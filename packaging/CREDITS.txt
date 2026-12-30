@@ -1,5 +1,5 @@
 Bee Swarm Simulator and its pictures belong to their owner, Onett.
-Hive Calculator is made by players. It is not connected to Onett or Roblox.
+logbss is made by players. It is not connected to Onett or Roblox.
 
 Game data
   Bee Swarm Simulator Wiki, bee-swarm-simulator.fandom.com
@@ -19,4 +19,6 @@ Reading report pictures
   Digits after the typeface Roboto, Google, Apache License 2.0.
 
 Program
+  The MIT License in LICENSE covers logbss's own code only. It does not
+  cover Onett's game pictures or data, or data from the sources listed here.
   .NET, Microsoft and contributors, MIT License, dotnet.microsoft.com

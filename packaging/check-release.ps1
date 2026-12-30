@@ -3,6 +3,10 @@
 param([Parameter(Mandatory)][string]$Zip, [Parameter(Mandatory)][string]$Root)
 
 $ErrorActionPreference = 'Stop'
+$displayName = 'Hive Calculator'
+$exe = 'HiveCalculator.exe'
+$exeStem = [IO.Path]::GetFileNameWithoutExtension($exe)
+$prefix = '^' + [regex]::Escape($displayName) + '/(' + [regex]::Escape($exe) + '|'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $temp = Join-Path ([IO.Path]::GetTempPath()) ('hive-check-' + [guid]::NewGuid().ToString('N'))
 [IO.Compression.ZipFile]::ExtractToDirectory($Zip, $temp)
@@ -14,7 +18,7 @@ try {
     # 1. Only known kinds of files at known places.
     foreach ($file in $files) {
         $name = $file.FullName.Substring($temp.Length + 1).Replace('\', '/')
-        if ($name -notmatch '^logbss/(logbss\.exe|README\.txt|CREDITS\.txt|LICENSE|data/[a-z_]+\.json|data/images/(bees|beequips)/[^/]+\.png|examples/examples\.json|examples/[^/]+\.hive\.json)$') { $found.Add("Unexpected file: $name") }
+        if ($name -cnotmatch ($prefix + 'README\.txt|CREDITS\.txt|LICENSE|data/[a-z_]+\.json|data/images/(bees|beequips)/[^/]+\.png|examples/examples\.json|examples/[^/]+\.hive\.json)$')) { $found.Add("Unexpected file: $name") }
     }
 
     # 2. No file of the first player, whatever it is called now.
@@ -37,7 +41,7 @@ try {
     $user = [Environment]::UserName
     $words = @($Root, $Root.Replace('\', '\\'), $Root.Replace('\', '/'), $env:USERPROFILE, $env:USERPROFILE.Replace('\', '\\'), 'ownedId', 'My hive (', 'your gear')
     $token = '[MNO][A-Za-z\d_-]{23,27}\.[A-Za-z\d_-]{6}\.[A-Za-z\d_-]{27,}'
-    $build = Join-Path $Root 'src\HiveCalc.App\obj\Release\net10.0-windows\win-x64\logbss.dll'
+    $build = Join-Path $Root "src\HiveCalc.App\obj\Release\net10.0-windows\win-x64\$exeStem.dll"
     $core = Join-Path $Root 'src\HiveCalc.Core\obj\Release\net10.0\HiveCalc.Core.dll'
     foreach ($part in $build, $core) { if (!(Test-Path -LiteralPath $part)) { throw "Cannot check the program, missing: $part" } }
     $texts = @($files | Where-Object { $_.Extension -ne '.png' } | ForEach-Object { $_.FullName }) + $build + $core
@@ -62,8 +66,8 @@ try {
     }
 
     # 4. What must be there.
-    foreach ($name in 'logbss.exe', 'README.txt', 'CREDITS.txt', 'LICENSE', 'data\bees.json', 'data\version.json', 'examples\examples.json') {
-        if (!(Test-Path -LiteralPath (Join-Path $temp "logbss\$name"))) { $found.Add("Missing: $name") }
+    foreach ($name in $exe, 'README.txt', 'CREDITS.txt', 'LICENSE', 'data\bees.json', 'data\version.json', 'examples\examples.json') {
+        if (!(Test-Path -LiteralPath (Join-Path $temp "$displayName\$name"))) { $found.Add("Missing: $name") }
     }
     if (@($files | Where-Object { $_.Name -like '*.hive.json' }).Count -ne @($list.hives).Count) { $found.Add('Not every example is there.') }
 }

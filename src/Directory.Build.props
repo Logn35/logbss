@@ -1,4 +1,5 @@
 <Project>
+  <Import Project="HiveCalc.Core/ProgramNames.props" />
   <PropertyGroup>
     <!-- The version number of the program. Only here. Versions below 1.0.0 are betas. -->
     <Version>0.1.0</Version>

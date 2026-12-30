@@ -19,14 +19,14 @@ internal sealed record UpdateAsset(Uri Url, long Size, string Digest);
 
 public sealed class ReleaseUpdates(HttpClient http, PlayerFiles files, string repository, bool releaseBuild)
 {
-    public const string Executable = "logbss.exe";
+    private ProgramIdentity Identity => files.Identity;
     private const long MaxZip = 150 * 1024 * 1024;
     private const long MaxExtracted = 250 * 1024 * 1024;
     private static readonly TimeSpan Interval = TimeSpan.FromDays(1);
     private static readonly Regex Repository = new(@"\A[A-Za-z0-9-]+/[A-Za-z0-9_.-]+\z", RegexOptions.CultureInvariant);
-    private static readonly Regex Tag = new(@"\Av([0-9]+\.[0-9]+\.[0-9]+)\z", RegexOptions.CultureInvariant);
+    private static readonly Regex VersionNumber = new(@"\A[0-9]+\.[0-9]+\.[0-9]+\z", RegexOptions.CultureInvariant);
     private static readonly Regex AllowedFile = new(
-        @"\A(?:logbss\.exe|README\.txt|CREDITS\.txt|LICENSE|data/[a-z_]+\.json|data/images/(?:bees|beequips)/[^/]+\.png|examples/(?:examples\.json|[^/]+\.hive\.json))\z",
+        @"\A(?:README\.txt|CREDITS\.txt|LICENSE|data/[a-z_]+\.json|data/images/(?:bees|beequips)/[^/]+\.png|examples/(?:examples\.json|[^/]+\.hive\.json))\z",
         RegexOptions.CultureInvariant);
     private static readonly Regex PrivateName = new(@"\AMy |reports\.json\z|hives\.json\z|discord|recovery|recent|panes",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
@@ -54,8 +54,10 @@ public sealed class ReleaseUpdates(HttpClient http, PlayerFiles files, string re
         set => SafeFile.Write(Preference, value ? "on" : "off");
     }
 
-    public Uri ReleasesPage => new($"https://github.com/{repository}/releases");
-    public Uri ReleasePage(Version version) => new($"{ReleasesPage}/tag/v{version}");
+    public Uri RepositoryPage => new($"https://github.com/{repository}");
+    private string ReleasesUrl => $"{RepositoryPage.AbsoluteUri}/releases";
+    public Uri ReleasesPage => new($"{ReleasesUrl}?q={Uri.EscapeDataString(Identity.TagPrefix)}");
+    public Uri ReleasePage(Version version) => new($"{ReleasesUrl}/tag/{Identity.TagPrefix}{version}");
 
     public async Task<UpdateOffer?> CheckAsync(Version current, string programFolder, bool manual, CancellationToken cancel)
     {
@@ -82,10 +84,15 @@ public sealed class ReleaseUpdates(HttpClient http, PlayerFiles files, string re
                 using var json = await JsonDocument.ParseAsync(payload, cancellationToken: timeout.Token);
                 foreach (var release in json.RootElement.EnumerateArray())
                 {
-                    if (release.GetProperty("draft").GetBoolean() || release.GetProperty("prerelease").GetBoolean()) continue;
-                    var match = Tag.Match(release.GetProperty("tag_name").GetString() ?? "");
-                    if (!match.Success || !Version.TryParse(match.Groups[1].Value, out var version) || version <= current) continue;
-                    releases.TryAdd(version, (ReadNotes(release, version), ReadAsset(release, version)));
+                    if (release.ValueKind != JsonValueKind.Object ||
+                        !release.TryGetProperty("tag_name", out var tagName) || tagName.ValueKind != JsonValueKind.String ||
+                        tagName.GetString() is not { } tag || !tag.StartsWith(Identity.TagPrefix, StringComparison.Ordinal)) continue;
+                    string number = tag[Identity.TagPrefix.Length..];
+                    if (!VersionNumber.IsMatch(number) || !Version.TryParse(number, out var version) || version <= current ||
+                        release.GetProperty("draft").GetBoolean() || release.GetProperty("prerelease").GetBoolean()) continue;
+                    var assets = MatchingAssets(release, version);
+                    if (assets.Length != 1) continue;
+                    releases.TryAdd(version, (ReadNotes(release, version), ReadAsset(assets[0])));
                 }
                 if (!response.Headers.TryGetValues("Link", out var links) ||
                     !links.Any(link => link.Contains("rel=\"next\"", StringComparison.Ordinal))) break;
@@ -94,7 +101,7 @@ public sealed class ReleaseUpdates(HttpClient http, PlayerFiles files, string re
             var (latest, (_, asset)) = releases.Last();
             if (!manual && IsSkipped(latest)) return null;
             return new(latest, ReleasePage(latest), LimitNotes(releases.Reverse().Select(release => release.Value.Note)),
-                asset != null && UpdateSwap.CanWrite(programFolder)) { Asset = asset };
+                asset != null && UpdateSwap.CanWrite(programFolder, Identity)) { Asset = asset };
         }
         catch (Exception ex) when (CheckFailure(ex)) { return null; }
     }
@@ -154,14 +161,16 @@ public sealed class ReleaseUpdates(HttpClient http, PlayerFiles files, string re
         return new(version, date, lines);
     }
 
-    private static UpdateAsset? ReadAsset(JsonElement release, Version version)
+    private JsonElement[] MatchingAssets(JsonElement release, Version version)
     {
-        string name = $"logbss-{version}.zip";
-        if (!release.TryGetProperty("assets", out var assets) || assets.ValueKind != JsonValueKind.Array) return null;
-        var matches = assets.EnumerateArray().Where(asset => asset.ValueKind == JsonValueKind.Object &&
+        string name = $"{Identity.Slug}-{version}.zip";
+        if (!release.TryGetProperty("assets", out var assets) || assets.ValueKind != JsonValueKind.Array) return [];
+        return assets.EnumerateArray().Where(asset => asset.ValueKind == JsonValueKind.Object &&
             asset.TryGetProperty("name", out var value) && value.ValueKind == JsonValueKind.String && value.GetString() == name).ToArray();
-        if (matches.Length != 1) return null;
-        var selected = matches[0];
+    }
+
+    private static UpdateAsset? ReadAsset(JsonElement selected)
+    {
         if (!selected.TryGetProperty("digest", out var hash) || hash.ValueKind != JsonValueKind.String ||
             hash.GetString() is not { Length: 71 } digest || !digest.StartsWith("sha256:", StringComparison.Ordinal) ||
             digest.AsSpan(7).IndexOfAnyExcept("0123456789abcdefABCDEF") >= 0) return null;
@@ -175,7 +184,7 @@ public sealed class ReleaseUpdates(HttpClient http, PlayerFiles files, string re
     public async Task<string?> DownloadAsync(UpdateOffer offer, string programFolder,
         Func<string, Version, CancellationToken, Task<bool>> selfCheck, IProgress<UpdateProgress>? progress, CancellationToken cancel)
     {
-        if (!Enabled || !offer.CanInstall || offer.Asset is not { } asset || !UpdateSwap.CanWrite(programFolder)) return null;
+        if (!Enabled || !offer.CanInstall || offer.Asset is not { } asset || !UpdateSwap.CanWrite(programFolder, Identity)) return null;
         string? download = null;
         try
         {
@@ -249,7 +258,7 @@ public sealed class ReleaseUpdates(HttpClient http, PlayerFiles files, string re
         for (int redirects = 0; GitHub(uri) && redirects <= 5; redirects++)
         {
             using var request = new HttpRequestMessage(HttpMethod.Get, uri);
-            request.Headers.UserAgent.ParseAdd("logbss");
+            request.Headers.UserAgent.ParseAdd(ProgramNames.Suite);
             var result = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancel);
             if (result.StatusCode is not (HttpStatusCode.Moved or HttpStatusCode.Redirect or HttpStatusCode.RedirectMethod
                 or HttpStatusCode.TemporaryRedirect or HttpStatusCode.PermanentRedirect)) return result;
@@ -280,11 +289,11 @@ public sealed class ReleaseUpdates(HttpClient http, PlayerFiles files, string re
         part.IndexOfAny(InvalidNameCharacters) < 0 && !part.Any(char.IsControl) &&
         !Regex.IsMatch(part, @"\A(?:CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])(?:\.|\z)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
-    private static async Task ExtractAsync(string zip, string folder, CancellationToken cancel)
+    private async Task ExtractAsync(string zip, string folder, CancellationToken cancel)
     {
         using var archive = ZipFile.OpenRead(zip);
         if (archive.Entries.Count > 4000) throw new InvalidDataException("There are too many update files.");
-        const string prefix = "logbss/";
+        string prefix = Identity.DisplayName + "/";
         var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         long remaining = MaxExtracted;
         foreach (var entry in archive.Entries)
@@ -298,7 +307,7 @@ public sealed class ReleaseUpdates(HttpClient http, PlayerFiles files, string re
             if (directory && relative.Length != 0) relative = relative[..^1];
             if ((relative.Length != 0 && !relative.Split('/').All(SafeName)) || !names.Add(relative) ||
                 (directory ? !AllowedFolders.Contains(relative) || entry.Length != 0 :
-                    !AllowedFile.IsMatch(relative) || PrivateName.IsMatch(Path.GetFileName(relative))))
+                    relative != Identity.Executable && (!AllowedFile.IsMatch(relative) || PrivateName.IsMatch(Path.GetFileName(relative)))))
                 throw new InvalidDataException("Unexpected file in the update.");
             // A ZIP link or special file is never materialized as such.
             int unixType = (entry.ExternalAttributes >> 16) & 0xf000;
@@ -315,7 +324,7 @@ public sealed class ReleaseUpdates(HttpClient http, PlayerFiles files, string re
             await CopyBoundedAsync(input, output, entry.Length, cancel);
             if (output.Length != entry.Length) throw new InvalidDataException("An update file is incomplete.");
         }
-        foreach (string required in new[] { Executable, "README.txt", "CREDITS.txt", "LICENSE", "data/bees.json", "data/version.json", "examples/examples.json" })
+        foreach (string required in new[] { Identity.Executable, "README.txt", "CREDITS.txt", "LICENSE", "data/bees.json", "data/version.json", "examples/examples.json" })
             if (!File.Exists(Path.Combine(folder, required))) throw new InvalidDataException("An update file is missing.");
     }
 }

@@ -31,32 +31,37 @@ public sealed class UpdateTests : IDisposable
     {
         using var buffer = new MemoryStream();
         using (var archive = new ZipArchive(buffer, ZipArchiveMode.Create, leaveOpen: true))
-            foreach (string file in new[] { "logbss.exe", "README.txt", "CREDITS.txt", "LICENSE", "data/bees.json", "data/version.json",
+            foreach (string file in new[] { ProgramNames.Executable, "README.txt", "CREDITS.txt", "LICENSE", "data/bees.json", "data/version.json",
                 "examples/examples.json", unsafeName }.OfType<string>())
             {
-                using var text = new StreamWriter(archive.CreateEntry("logbss/" + file).Open());
+                using var text = new StreamWriter(archive.CreateEntry(ProgramNames.DisplayName + "/" + file).Open());
                 text.Write("fixture");
             }
         return buffer.ToArray();
     }
 
-    private static Server Latest(byte[] zip, string tag = "v1.0.1", string digest = "correct", bool draft = false, bool prerelease = false,
-        string assetName = "logbss-1.0.1.zip", string? redirect = null, Action? downloadStarted = null)
+    private static Server Latest(byte[] zip, string tag = "hive-calculator-v1.0.1", string digest = "correct", bool draft = false, bool prerelease = false,
+        string assetName = "hive-calculator-1.0.1.zip", string? redirect = null, Action? downloadStarted = null, bool mixed = false)
     {
-        const string download = "https://github.com/example/calculator/releases/download/v1.0.1/logbss-1.0.1.zip";
+        const string download = "https://github.com/example/calculator/releases/download/hive-calculator-v1.0.1/hive-calculator-1.0.1.zip";
         return new(request =>
         {
             string url = request.RequestUri!.AbsoluteUri;
             if (url == ListUrl + "1")
                 return new(HttpStatusCode.OK)
                 {
-                    Content = new StringContent(JsonSerializer.Serialize(new[] { new
+                    Content = new StringContent(JsonSerializer.Serialize(new object[] { new
                     {
                         draft, prerelease, tag_name = tag,
                         assets = new[] { new { name = assetName, size = zip.Length, browser_download_url = download,
                             digest = digest == "correct" ? "sha256:" + Convert.ToHexString(SHA256.HashData(zip)) :
                                 digest == "wrong" ? "sha256:" + new string('0', 64) : null } }
-                    } }))
+                    } }.Concat(mixed ? new[]
+                    {
+                        Release("other-tool-v9.0.0", "- Other tool."),
+                        Release("v2.0.0", "- Old unscoped release."),
+                        Release("hive-calculator-v8.0.0", "- Wrong asset.", assetName: "other-tool-8.0.0.zip")
+                    } : [])))
                 };
             if (url == download && redirect != null)
                 return new(HttpStatusCode.Redirect) { Headers = { Location = new Uri(redirect) } };
@@ -86,10 +91,13 @@ public sealed class UpdateTests : IDisposable
     }
 
     [Theory]
-    [InlineData("v1.0.1", true)]
-    [InlineData("v1.0.0", false)]
-    [InlineData("v0.99.99", false)]
-    [InlineData("v1.0.1-pre", false)]
+    [InlineData("hive-calculator-v1.0.1", true)]
+    [InlineData("hive-calculator-v1.0.0", false)]
+    [InlineData("hive-calculator-v0.99.99", false)]
+    [InlineData("hive-calculator-v1.0.1-pre", false)]
+    [InlineData("v2.0.0", false)]
+    [InlineData("other-tool-v9.0.0", false)]
+    [InlineData("Hive-Calculator-v2.0.0", false)]
     public async Task OnlyAReleasedNewerVersionIsStaged(string tag, bool staged)
     {
         Directory.CreateDirectory(ProgramFolder);
@@ -99,7 +107,7 @@ public sealed class UpdateTests : IDisposable
         {
             checks++;
             Assert.Equal(new Version(1, 0, 1), version);
-            Assert.True(File.Exists(Path.Combine(folder, ReleaseUpdates.Executable)));
+            Assert.True(File.Exists(Path.Combine(folder, ProgramNames.Executable)));
             return Task.FromResult(true);
         });
         Assert.Equal(staged, release != null);
@@ -116,6 +124,27 @@ public sealed class UpdateTests : IDisposable
         using var server = Latest(Package(), draft: draft, prerelease: prerelease);
         Assert.Null(await Check(server));
         Assert.Single(server.Requests);
+    }
+
+    [Fact]
+    public async Task OnlyTheCalculatorPackageIsOfferedDownloadedAndInstalled()
+    {
+        SetUpSwap();
+        using var server = Latest(Package(), mixed: true);
+        using var http = new HttpClient(server, disposeHandler: false);
+        var service = Service(http);
+        var offer = Assert.IsType<UpdateOffer>(await service.CheckAsync(Current, ProgramFolder, true, CancellationToken.None));
+        Assert.Equal(new Version(1, 0, 1), offer.Version);
+        Assert.Single(offer.Notes);
+        Assert.Equal("https://github.com/example/calculator/releases?q=hive-calculator-v", service.ReleasesPage.AbsoluteUri);
+        string? staged = await service.DownloadAsync(offer, ProgramFolder,
+            (folder, _, _) => Task.FromResult(File.Exists(Path.Combine(folder, ProgramNames.Executable))), null, CancellationToken.None);
+        Assert.NotNull(staged);
+        var swap = new UpdateSwap(ProgramFolder);
+        swap.Install(staged, offer.Version);
+        Assert.Equal(offer.Version, swap.Recover());
+        Assert.Equal("fixture", File.ReadAllText(Path.Combine(ProgramFolder, ProgramNames.Executable)));
+        Assert.Equal(2, server.Requests.Count);
     }
 
     [Theory]
@@ -177,7 +206,7 @@ public sealed class UpdateTests : IDisposable
         using var server = Latest(Package());
         var release = Assert.IsType<UpdateOffer>(await Check(server));
         Assert.False(release.CanInstall);
-        Assert.Equal("https://github.com/example/calculator/releases/tag/v1.0.1", release.Page.AbsoluteUri);
+        Assert.Equal("https://github.com/example/calculator/releases/tag/hive-calculator-v1.0.1", release.Page.AbsoluteUri);
         Assert.Equal("leave alone", File.ReadAllText(ProgramFolder));
         Assert.Single(server.Requests);
     }
@@ -216,8 +245,12 @@ public sealed class UpdateTests : IDisposable
         Assert.False(Directory.Exists(Files.Updates));
     }
 
-    private static object Release(string tag, object? body, bool draft = false, bool prerelease = false) =>
-        new { tag_name = tag, body, draft, prerelease, published_at = "2027-01-02T12:00:00Z" };
+    private static object Release(string tag, object? body, bool draft = false, bool prerelease = false, string? assetName = null) =>
+        new
+        {
+            tag_name = tag, body, draft, prerelease, published_at = "2027-01-02T12:00:00Z",
+            assets = new[] { new { name = assetName ?? (ProgramNames.Slug + "-" + tag[(tag.LastIndexOf('v') + 1)..] + ".zip") } }
+        };
 
     private static HttpResponseMessage Releases(params object[] releases) =>
         new(HttpStatusCode.OK) { Content = new StringContent(JsonSerializer.Serialize(releases)) };
@@ -228,10 +261,11 @@ public sealed class UpdateTests : IDisposable
         using var server = new Server(request =>
         {
             if (request.RequestUri!.AbsoluteUri == ListUrl + "2")
-                return Releases(Release("v1.3.0", "### Changed\n- A newer version."), Release("v1.1.0", "- An older update."));
+                return Releases(Release("hive-calculator-v1.3.0", "### Changed\n- A newer version."), Release("hive-calculator-v1.1.0", "- An older update."));
             Assert.Equal(ListUrl + "1", request.RequestUri.AbsoluteUri);
-            var response = Releases(Release("v1.2.0", "- In the middle."), Release("v1.0.0", "- Installed."),
-                Release("v9.0.0", "- Draft.", draft: true), Release("v8.0.0", "- Preview.", prerelease: true));
+            var response = Releases(Release("hive-calculator-v1.2.0", "- In the middle."), Release("hive-calculator-v1.0.0", "- Installed."),
+                Release("hive-calculator-v9.0.0", "- Draft.", draft: true), Release("hive-calculator-v8.0.0", "- Preview.", prerelease: true),
+                Release("other-tool-v10.0.0", "- Different program."), Release("v11.0.0", "- No program prefix."));
             response.Headers.Add("Link", "<https://example.invalid/not-followed>; rel=\"next\"");
             return response;
         });
@@ -262,12 +296,12 @@ public sealed class UpdateTests : IDisposable
     [Fact]
     public async Task SkippedVersionStaysQuietAutomaticallyAndIsVisibleManually()
     {
-        using var server = new Server(_ => Releases(Release("v1.0.2", "- Two.")));
+        using var server = new Server(_ => Releases(Release("hive-calculator-v1.0.2", "- Two.")));
         using var http = new HttpClient(server, disposeHandler: false);
         Service(http).Skip(new(1, 0, 2));
         Assert.Null(await Check(server));
         Assert.Equal(new Version(1, 0, 2), (await Check(server, manual: true))!.Version);
-        using var newer = new Server(_ => Releases(Release("v1.0.3", "- Three."), Release("v1.0.2", "- Two.")));
+        using var newer = new Server(_ => Releases(Release("hive-calculator-v1.0.3", "- Three."), Release("hive-calculator-v1.0.2", "- Two.")));
         NextDay();
         var offer = Assert.IsType<UpdateOffer>(await Check(newer));
         Assert.Equal(new Version[] { new(1, 0, 3), new(1, 0, 2) }, offer.Notes.Select(note => note.Version));
@@ -294,10 +328,7 @@ public sealed class UpdateTests : IDisposable
     [InlineData("- [Click](https://example.invalid)\n- ![picture](image.png)\n- <script>unsafe</script>\n- {\\rtf1 unsafe}\n<not a note>")]
     public async Task InvalidOrMissingNotesHaveAPlainFallback(object? body)
     {
-        using var server = new Server(_ => Releases(Release("v1.0.1", body), new
-        {
-            tag_name = "v1.0.2", draft = false, prerelease = false
-        }));
+        using var server = new Server(_ => Releases(Release("hive-calculator-v1.0.1", body), Release("hive-calculator-v1.0.2", null)));
         var offer = Assert.IsType<UpdateOffer>(await Check(server));
         Assert.All(offer.Notes, note => Assert.Equal("No notes for this version.", Assert.Single(note.Lines).Text));
     }
@@ -305,7 +336,7 @@ public sealed class UpdateTests : IDisposable
     [Fact]
     public async Task VeryLongNotesAreBoundedWithoutCuttingALine()
     {
-        using var server = new Server(_ => Releases(Release("v1.0.1",
+        using var server = new Server(_ => Releases(Release("hive-calculator-v1.0.1",
             "### New\n- Keep this complete line.\n- " + new string('a', 30000) + "\n- Outside the limit.")));
         var offer = Assert.IsType<UpdateOffer>(await Check(server));
         Assert.Equal(new ReleaseNoteLine[] { new("New", true), new("Keep this complete line.", false) },
@@ -334,7 +365,7 @@ public sealed class UpdateTests : IDisposable
         string error = await process.StandardError.ReadToEndAsync();
         await process.WaitForExitAsync();
         Assert.NotEqual(0, process.ExitCode);
-        Assert.Contains(expected, error);
+        Assert.True(error.Contains(expected, StringComparison.Ordinal), error);
         Assert.False(Directory.Exists(Path.Combine(root, "release")));
     }
 
@@ -354,7 +385,7 @@ public sealed class UpdateTests : IDisposable
         {
             if (step == at) throw new Interrupted();
         }));
-        Assert.True(File.Exists(Path.Combine(ProgramFolder, ReleaseUpdates.Executable)));
+        Assert.True(File.Exists(Path.Combine(ProgramFolder, ProgramNames.Executable)));
         bool finished = at is "install exe" or "close journal";
         Assert.Equal(finished ? new Version(1, 0, 1) : null, swap.Recover());
         AssertInstallation(finished);
@@ -393,7 +424,7 @@ public sealed class UpdateTests : IDisposable
     {
         string staged = Path.Combine(Files.Updates, "fixture");
         foreach (var (folder, content) in new[] { (ProgramFolder, "old"), (staged, "new") })
-            foreach (string part in new[] { ReleaseUpdates.Executable, "data/payload", "examples/payload" })
+            foreach (string part in new[] { ProgramNames.Executable, "data/payload", "examples/payload" })
                 SafeFile.Write(Path.Combine(folder, part), content);
         SafeFile.Write(Path.Combine(ProgramFolder, "README.txt"), "nearby");
         SafeFile.Write(Path.Combine(ProgramFolder, "layouts", "local.json"), "nearby player");
@@ -405,14 +436,14 @@ public sealed class UpdateTests : IDisposable
     private void AssertProgramFiles(bool installed)
     {
         string content = installed ? "new" : "old";
-        foreach (string part in new[] { ReleaseUpdates.Executable, "data/payload", "examples/payload" })
+        foreach (string part in new[] { ProgramNames.Executable, "data/payload", "examples/payload" })
             Assert.Equal(content, File.ReadAllText(Path.Combine(ProgramFolder, part)));
     }
 
     private void AssertInstallation(bool installed)
     {
         AssertProgramFiles(installed);
-        Assert.False(Directory.Exists(Path.Combine(ProgramFolder, ".logbss-update")));
+        Assert.False(Directory.Exists(Path.Combine(ProgramFolder, $".{ProgramNames.Slug}-update")));
         Assert.Equal("nearby", File.ReadAllText(Path.Combine(ProgramFolder, "README.txt")));
         Assert.Equal("nearby player", File.ReadAllText(Path.Combine(ProgramFolder, "layouts", "local.json")));
         Assert.Equal("player settings", File.ReadAllText(Files.Recent));

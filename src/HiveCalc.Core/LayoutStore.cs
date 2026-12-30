@@ -30,7 +30,7 @@ public static class LayoutStore
         ? p.Value.TryGetInt32(out int version) ? version : int.MaxValue : 0;
 
     private static InvalidDataException Newer(string path) => new(
-        $"{Path.GetFileName(path)} was made by a newer version of logbss. Get that version to use it. The file stays as it is.");
+        $"{Path.GetFileName(path)} was made by a newer version of {ProgramNames.DisplayName}. Get that version to use it. The file stays as it is.");
 
     public static HiveLayout Load(string path)
     {
@@ -66,7 +66,7 @@ public static class LayoutStore
     {
         if (layout == null) throw new InvalidDataException("This hive document is empty.");
         if (layout.FormatVersion > CurrentVersion)
-            throw new InvalidDataException("This hive needs a newer version of logbss.");
+            throw new InvalidDataException($"This hive needs a newer version of {ProgramNames.DisplayName}.");
         if (layout.Slots?.Any(s => s?.Beequip?.Potential is double stars &&
             (stars is < 0 or > 5 || stars * 2 != Math.Round(stars * 2))) == true)
             throw new InvalidDataException("Beequip potential must be between 0 and 5 in half-star steps.");

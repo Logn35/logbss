@@ -6,9 +6,9 @@ namespace HiveCalc.App;
 
 internal sealed class HiveCanvas : Control
 {
-    internal const string PaletteFormat = "logbss.Bee";
-    internal const string ComboFormat = "logbss.Combo";
-    private const string SlotFormat = "logbss.Slot";
+    internal const string PaletteFormat = ProgramNames.Slug + ".Bee";
+    internal const string ComboFormat = ProgramNames.Slug + ".Combo";
+    private const string SlotFormat = ProgramNames.Slug + ".Slot";
     private readonly Engine engine;
     private readonly bool preview;
     private readonly ToolTip tip = new() { AutoPopDelay = 20000, InitialDelay = 400, ReshowDelay = 100 };

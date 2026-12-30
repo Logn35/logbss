@@ -6,24 +6,25 @@ namespace HiveCalc.Core;
 public sealed class UpdateRecoveryException(Exception cause) : IOException("The previous version could not be restored.", cause);
 
 /// <summary>A transaction in the program folder. The launch executable is always present.</summary>
-public sealed class UpdateSwap(string programFolder)
+public sealed class UpdateSwap(string programFolder, ProgramIdentity? identity = null)
 {
     private static readonly string[] Folders = ["data", "examples"];
     private const string Preparing = "preparing", Swapping = "swapping", Committed = "committed", RolledBack = "rolled-back";
-    private string Work => Path.Combine(programFolder, ".logbss-update");
+    private ProgramIdentity Identity => identity ?? ProgramIdentity.Calculator;
+    private string Work => Path.Combine(programFolder, $".{Identity.Slug}-update");
     private string JournalPath => Path.Combine(Work, "journal.json");
-    private string Exe => Path.Combine(programFolder, ReleaseUpdates.Executable);
-    private string NextExe => Path.Combine(Work, "new", ReleaseUpdates.Executable);
-    private string BackupExe => Path.Combine(Work, "old", ReleaseUpdates.Executable);
+    private string Exe => Path.Combine(programFolder, Identity.Executable);
+    private string NextExe => Path.Combine(Work, "new", Identity.Executable);
+    private string BackupExe => Path.Combine(Work, "old", Identity.Executable);
     public bool Pending => File.Exists(JournalPath);
 
     private sealed record Journal(string State, string Version, string? OldExeHash);
 
-    public static bool CanWrite(string folder)
+    public static bool CanWrite(string folder, ProgramIdentity? identity = null)
     {
         try
         {
-            using var probe = new FileStream(Path.Combine(folder, $".logbss-update-{Guid.NewGuid():N}.tmp"),
+            using var probe = new FileStream(Path.Combine(folder, $".{(identity ?? ProgramIdentity.Calculator).Slug}-update-{Guid.NewGuid():N}.tmp"),
                 FileMode.CreateNew, FileAccess.Write, FileShare.None, 1, FileOptions.DeleteOnClose);
             return true;
         }
@@ -45,7 +46,7 @@ public sealed class UpdateSwap(string programFolder)
             step?.Invoke("stage data");
             CopyTree(Path.Combine(staged, "examples"), Path.Combine(Work, "new", "examples"));
             step?.Invoke("stage examples");
-            File.Copy(Path.Combine(staged, ReleaseUpdates.Executable), NextExe);
+            File.Copy(Path.Combine(staged, Identity.Executable), NextExe);
             step?.Invoke("stage exe");
             Directory.CreateDirectory(Path.GetDirectoryName(BackupExe)!);
             File.Copy(Exe, BackupExe);

@@ -11,4 +11,21 @@
     <EmbeddedResource Include="ReportGlyphs.bin" />
   </ItemGroup>
   <ItemGroup><InternalsVisibleTo Include="HiveCalc.Tests" /></ItemGroup>
+  <Target Name="GenerateProgramNames" BeforeTargets="CoreCompile">
+    <PropertyGroup>
+      <ProgramNamesSource>$(IntermediateOutputPath)ProgramNames.g.cs</ProgramNamesSource>
+    </PropertyGroup>
+    <ItemGroup>
+      <ProgramNamesLine Include="namespace HiveCalc.Core%3B" />
+      <ProgramNamesLine Include="public static class ProgramNames {" />
+      <ProgramNamesLine Include="    public const string Suite = &quot;$(SuiteName)&quot;%3B" />
+      <ProgramNamesLine Include="    public const string DisplayName = &quot;$(ProgramDisplayName)&quot;%3B" />
+      <ProgramNamesLine Include="    public const string Executable = &quot;$(ProgramExecutable)&quot;%3B" />
+      <ProgramNamesLine Include="    public const string Slug = &quot;$(ProgramSlug)&quot;%3B" />
+      <ProgramNamesLine Include="}" />
+      <Compile Include="$(ProgramNamesSource)" />
+      <FileWrites Include="$(ProgramNamesSource)" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(ProgramNamesSource)" Lines="@(ProgramNamesLine)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
 </Project>

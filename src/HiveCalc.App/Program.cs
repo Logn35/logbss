@@ -44,7 +44,7 @@ internal static class Program
             AppDomain.CurrentDomain.UnhandledException += (_, e) => Fail(e.ExceptionObject as Exception);
         }
         // Pictures must not show, or touch, anything of the player.
-        else Files = PlayerFiles.Inside(Path.Combine(Path.GetTempPath(), "logbss-pictures"));
+        else Files = PlayerFiles.Inside(Path.Combine(Path.GetTempPath(), $"{ProgramNames.Slug}-pictures"));
         try
         {
             Version? updated = null;
@@ -64,7 +64,7 @@ internal static class Program
                     if (!UpdateRuntime.Paused)
                     {
                         if (MessageBox.Show("Could not check or recover the installation. Open the release page for a fresh copy?",
-                            "logbss", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+                            ProgramNames.DisplayName, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
                             UpdateRuntime.OpenPage(UpdateRuntime.Service.ReleasesPage);
                         return 1;
                     }
@@ -102,7 +102,7 @@ internal static class Program
             }
             else
             {
-                if (moved != null) MessageBox.Show(moved, "logbss", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                if (moved != null) MessageBox.Show(moved, ProgramNames.DisplayName, MessageBoxButtons.OK, MessageBoxIcon.Information);
                 window.Start(args.FirstOrDefault());
                 window.Shown += (_, _) => window.StartUpdates(updated, updateNote);
                 Application.Run(window);
@@ -113,7 +113,7 @@ internal static class Program
         catch (Exception ex)
         {
             if (capture) Console.Error.WriteLine(ex);
-            else MessageBox.Show(ex.Message, "logbss", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            else MessageBox.Show(ex.Message, ProgramNames.DisplayName, MessageBoxButtons.OK, MessageBoxIcon.Error);
             return 1;
         }
     }
@@ -146,9 +146,9 @@ internal static class Program
         {
             bool kept = Window?.KeepAfterError() == true;
             bool logged = WriteLog(ex);
-            MessageBox.Show("Something went wrong in logbss.\r\n\r\n" + (ex?.Message ?? "") + "\r\n\r\n" +
+            MessageBox.Show($"Something went wrong in {ProgramNames.DisplayName}.\r\n\r\n" + (ex?.Message ?? "") + "\r\n\r\n" +
                 (kept ? "Your unsaved work is kept. Save the hive now, or get it back at the next start." : "") +
-                (logged ? $"\r\nDetails for the maker, without your data: {Files.Log}" : ""), "logbss", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                (logged ? $"\r\nDetails for the maker, without your data: {Files.Log}" : ""), ProgramNames.DisplayName, MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
         finally { failing = false; }
     }

@@ -1,3 +1,4 @@
+using HiveCalc.Core;
 using static HiveCalc.App.Ui;
 
 namespace HiveCalc.App;
@@ -76,7 +77,7 @@ internal sealed partial class MainWindow
         equips.CheckedChanged += (_, _) => { hive.Equipment = equips.Checked; hive.Invalidate(); };
         var view = Add("&View", [.. pages, Item("Game &stats", ShowGameStats, Keys.Control | Keys.G), Item("&Find a stat", FindStat, Keys.Control | Keys.F), null, showCombos, levels, equips]);
         view.DropDownOpening += (_, _) => { foreach (var (i, page) in pages.Index()) page.Checked = tabs.SelectedIndex == i; };
-        var help = Add("&Help", Item("&How numbers are calculated", HelpText, Keys.F1), Item("&About logbss", About));
+        var help = Add("&Help", Item("&How numbers are calculated", HelpText, Keys.F1), Item($"&About {ProgramNames.DisplayName}", About));
         AddUpdateMenu(help);
         return menu;
     }

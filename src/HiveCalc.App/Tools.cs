@@ -33,10 +33,13 @@ internal sealed partial class MainWindow
 
     private void About()
     {
-        using var dialog = Dialog("About logbss", 460, 330);
+        using var dialog = Dialog($"About {ProgramNames.DisplayName}", 460, 340);
         string day(string date) => DateTime.TryParseExact(date, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var d) ? d.ToString("d MMMM yyyy") : date;
-        var name = Label($"logbss {Program.Version}{(Program.Version.StartsWith("0.") ? " (beta)" : "")}");
+        var name = Label($"{ProgramNames.DisplayName} {Program.Version}{(Version.TryParse(Program.Version, out var version) && version.Major == 0 ? " (beta)" : "")}");
         name.Font = new Font(Font, FontStyle.Bold);
+        var suite = new LinkLabel { Text = $"Part of {ProgramNames.Suite}, tools for Bee Swarm Simulator.", AutoSize = true };
+        suite.Links.Add("Part of ".Length, ProgramNames.Suite.Length);
+        suite.LinkClicked += (_, _) => UpdateRuntime.OpenPage(UpdateRuntime.Service.RepositoryPage);
         var text = Label($"For Bee Swarm Simulator, game of {day(Data.GameDate)}\r\nGame data last changed {day(Data.DataVersion)}\r\n\r\nHoney numbers: {char.ToLowerInvariant(Tuning.Default[0]) + Tuning.Default[1..]}\r\n\r\n" +
             "Made by players, not by the makers of the game. The game and its pictures belong to their owner.");
         text.MaximumSize = new Size(dialog.Px(425), 0);
@@ -44,7 +47,7 @@ internal sealed partial class MainWindow
         var close = Button("Close", dialog.Close);
         dialog.AcceptButton = dialog.CancelButton = close;
         void Outside(string target) { try { OpenOutside(target); } catch (Exception ex) { Error("Could not open it.", ex); } }
-        dialog.Controls.Add(Stack((name, 0), (text, 100), (Flow(Button("My hives folder", () => Outside(HivesFolder())), Button("Settings folder", () =>
+        dialog.Controls.Add(Stack((name, 0), (suite, 0), (text, 100), (Flow(Button("My hives folder", () => Outside(HivesFolder())), Button("Settings folder", () =>
         {
             try { Directory.CreateDirectory(Program.Files.Settings); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
             Outside(Program.Files.Settings);

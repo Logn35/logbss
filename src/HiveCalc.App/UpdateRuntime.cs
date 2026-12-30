@@ -33,12 +33,12 @@ internal static class UpdateRuntime
         private readonly Mutex mutex;
         internal Gate(string folder)
         {
-            mutex = new Mutex(false, @"Global\logbss.Update." + Key(folder));
+            mutex = new Mutex(false, @$"Global\{ProgramNames.Slug}.Update." + Key(folder));
             try
             {
                 try
                 {
-                    if (!mutex.WaitOne(TimeSpan.FromSeconds(20))) throw new IOException("logbss is still installing an update.");
+                    if (!mutex.WaitOne(TimeSpan.FromSeconds(20))) throw new IOException($"{ProgramNames.DisplayName} is still installing an update.");
                 }
                 catch (AbandonedMutexException) { }
             }
@@ -68,7 +68,7 @@ internal static class UpdateRuntime
             updated = swap.Recover();
         }
         // A process may have loaded the old image just before the installer replaced it.
-        string executable = Path.Combine(Folder, ReleaseUpdates.Executable);
+        string executable = Path.Combine(Folder, ProgramNames.Executable);
         string? diskVersion = FileVersionInfo.GetVersionInfo(executable).ProductVersion?.Split('+')[0];
         if (Version.TryParse(diskVersion, out _) && diskVersion != Program.Version)
         {
@@ -82,7 +82,7 @@ internal static class UpdateRuntime
 
     internal static async Task<bool> SelfCheck(string staged, Version version, CancellationToken cancel)
     {
-        using var process = Launch(Path.Combine(staged, ReleaseUpdates.Executable), ["--update-self-check", version.ToString(), Repository]);
+        using var process = Launch(Path.Combine(staged, ProgramNames.Executable), ["--update-self-check", version.ToString(), Repository, ProgramNames.Slug]);
         if (process == null) return false;
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancel);
         timeout.CancelAfter(TimeSpan.FromSeconds(20));
@@ -98,7 +98,8 @@ internal static class UpdateRuntime
 
     internal static int CheckCandidate(string[] args)
     {
-        if (!Service.Enabled || args.Length != 3 || args[1] != Program.Version || args[2] != Repository) return 1;
+        if (!Service.Enabled || args.Length != 4 || args[1] != Program.Version || args[2] != Repository ||
+            args[3] != ProgramNames.Slug || !string.Equals(Environment.ProcessPath, Path.Combine(Folder, ProgramNames.Executable), StringComparison.OrdinalIgnoreCase)) return 1;
         try
         {
             var data = GameData.Load(Path.Combine(Folder, "data"));
@@ -117,7 +118,7 @@ internal static class UpdateRuntime
         try
         {
             using var current = Process.GetCurrentProcess();
-            using var installer = Launch(Path.Combine(staged, ReleaseUpdates.Executable),
+            using var installer = Launch(Path.Combine(staged, ProgramNames.Executable),
                 ["--update-install", Folder, Program.Version, current.Id.ToString(CultureInfo.InvariantCulture),
                 current.StartTime.ToUniversalTime().Ticks.ToString(CultureInfo.InvariantCulture), "restart"]);
             if (installer == null) throw new IOException("The update could not start.");
@@ -140,7 +141,7 @@ internal static class UpdateRuntime
             !string.Equals(download.Parent?.FullName, Program.Files.Updates, StringComparison.OrdinalIgnoreCase) ||
             string.Equals(destination, Folder, StringComparison.OrdinalIgnoreCase)) return 1;
 
-        string exe = Path.Combine(destination, ReleaseUpdates.Executable);
+        string exe = Path.Combine(destination, ProgramNames.Executable);
         bool restart = args[5] == "restart";
         try
         {

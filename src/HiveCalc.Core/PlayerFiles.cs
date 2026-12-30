@@ -23,6 +23,7 @@ public sealed partial class PlayerFiles
     /// <summary>When set, the player's folders are inside this one. For a portable copy and for the checks.</summary>
     public const string Variable = "LOGBSS_HOME";
 
+    public ProgramIdentity Identity { get; }
     public string Hives { get; }
     public string Settings { get; }
     public string Updates => Path.Combine(Settings, "updates");
@@ -38,30 +39,48 @@ public sealed partial class PlayerFiles
 
     private Dictionary<string, string>? moved;
 
-    public PlayerFiles(string hives, string settings) => (Hives, Settings) = (Path.GetFullPath(hives), Path.GetFullPath(settings));
-
-    public static PlayerFiles Inside(string folder) => new(
-        Path.Combine(folder, "Documents", "logbss"), Path.Combine(folder, "logbss"))
+    public PlayerFiles(string hives, string settings, ProgramIdentity? identity = null)
     {
-        previousHives = Path.GetFullPath(Path.Combine(folder, "Documents", "Hive Calculator")),
-        previousSettings = Path.GetFullPath(Path.Combine(folder, "Settings"))
-    };
+        Hives = Path.GetFullPath(hives);
+        Settings = Path.GetFullPath(settings);
+        Identity = identity ?? ProgramIdentity.Calculator;
+    }
 
-    public static PlayerFiles OfThisUser()
+    public static PlayerFiles Inside(string folder, ProgramIdentity? identity = null) =>
+        InRoots(Path.Combine(folder, "Documents"), folder, "Settings", identity);
+
+    public static PlayerFiles OfThisUser(ProgramIdentity? identity = null)
     {
         string? home = Environment.GetEnvironmentVariable(Variable);
-        if (string.IsNullOrEmpty(home)) home = Environment.GetEnvironmentVariable("HIVECALCULATOR_HOME");
-        if (!string.IsNullOrEmpty(home)) return Inside(home);
+        if (string.IsNullOrEmpty(home) && (identity == null || identity == ProgramIdentity.Calculator))
+            home = Environment.GetEnvironmentVariable("HIVECALCULATOR_HOME");
+        if (!string.IsNullOrEmpty(home)) return Inside(home, identity);
         // Windows gives the real place of Documents, also when OneDrive took it over.
         string documents = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
         string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-        string settings = Path.Combine(local, "logbss");
-        string oldSettings = Path.Combine(local, "HiveCalculator");
-        return new(documents.Length == 0 ? Path.Combine(settings, "hives") : Path.Combine(documents, "logbss"), settings)
+        return InRoots(documents, local, Path.GetFileNameWithoutExtension(ProgramNames.Executable), identity);
+    }
+
+    private static PlayerFiles InRoots(string documents, string local, string oldSettingsName, ProgramIdentity? identity)
+    {
+        identity ??= ProgramIdentity.Calculator;
+        string sharedSettings = Path.GetFullPath(Path.Combine(local, ProgramNames.Suite));
+        string sharedHives = documents.Length == 0 ? Path.Combine(sharedSettings, "hives") :
+            Path.GetFullPath(Path.Combine(documents, ProgramNames.Suite));
+        string settings = Path.Combine(sharedSettings, identity.DisplayName);
+        var files = new PlayerFiles(documents.Length == 0 ? Path.Combine(settings, "hives") :
+            Path.Combine(sharedHives, identity.DisplayName), settings, identity);
+        if (identity == ProgramIdentity.Calculator)
         {
-            previousHives = documents.Length == 0 ? Path.Combine(oldSettings, "hives") : Path.Combine(documents, "Hive Calculator"),
-            previousSettings = oldSettings
-        };
+            string oldSettings = Path.GetFullPath(Path.Combine(local, oldSettingsName));
+            files.previousFolders =
+            [
+                (sharedHives, sharedSettings, true),
+                (documents.Length == 0 ? Path.Combine(oldSettings, "hives") :
+                    Path.GetFullPath(Path.Combine(documents, ProgramNames.DisplayName)), oldSettings, false)
+            ];
+        }
+        return files;
     }
 
     /// <summary>Redirects paths from either of the previous player storage locations.</summary>

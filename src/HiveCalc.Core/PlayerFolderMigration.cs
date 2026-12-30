@@ -4,36 +4,43 @@ namespace HiveCalc.Core;
 
 public sealed partial class PlayerFiles
 {
-    private const string MigrationMarker = ".logbss-folders-copied";
-    private string? previousHives;
-    private string? previousSettings;
+    private const string LegacyMarker = ".logbss-folders-copied";
+    private (string Hives, string Settings, bool Shared)[] previousFolders = [];
 
     /// <summary>Copies the previous version's folders before the app opens any player files.</summary>
     public void CopyPreviousFolders()
     {
-        if (previousHives == null || previousSettings == null) return;
+        if (previousFolders.Length == 0) return;
+        EnsureUnlinked(Path.GetDirectoryName(Settings)!);
         EnsureUnlinked(Settings);
-        string marker = Path.Combine(Settings, MigrationMarker);
+        string marker = Path.Combine(Settings, $".{Identity.Slug}-folders-copied");
         if (File.Exists(marker)) return;
 
         string key = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
             Encoding.UTF8.GetBytes(Settings.ToUpperInvariant())));
-        using var mutex = new Mutex(false, @"Global\logbss.PlayerFolders." + key);
+        using var mutex = new Mutex(false, @$"Global\{Identity.Slug}.PlayerFolders." + key);
         try { mutex.WaitOne(); }
         catch (AbandonedMutexException) { } // The previous copy was interrupted.
         try
         {
             if (File.Exists(marker)) return;
-            CopyFolder(previousHives, Hives);
-            CopyFolder(previousSettings, Settings, [previousHives, Path.Combine(previousSettings, "recent.txt"),
-                Path.Combine(previousSettings, MigrationMarker)]);
-            MergeRecent(Path.Combine(previousSettings, "recent.txt"));
+            foreach (var (hives, settings, shared) in previousFolders)
+            {
+                EnsureUnlinked(Path.GetDirectoryName(Hives)!);
+                CopyFolder(hives, Hives, entry => !shared || entry is FileInfo && IsHiveFile(entry.Name));
+                CopyFolder(settings, Settings, entry =>
+                    !entry.FullName.Equals(hives, StringComparison.OrdinalIgnoreCase) &&
+                    !entry.Name.Equals(Path.GetFileName(Recent), StringComparison.OrdinalIgnoreCase) &&
+                    !entry.Name.Equals(LegacyMarker, StringComparison.OrdinalIgnoreCase) &&
+                    (!shared || IsSetting(entry.Name, entry is DirectoryInfo)));
+            }
+            MergeRecent();
             SafeFile.Write(marker, "Copied\r\n");
         }
         finally { mutex.ReleaseMutex(); }
     }
 
-    private void MergeRecent(string oldRecent)
+    private void MergeRecent()
     {
         static string[] ReadRecent(string path)
         {
@@ -41,38 +48,81 @@ public sealed partial class PlayerFiles
             catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException) { return []; }
         }
         string[] existing = ReadRecent(Recent);
-        string[] previous = ReadRecent(oldRecent);
+        var previous = previousFolders.SelectMany(source => ReadRecent(Path.Combine(source.Settings, Path.GetFileName(Recent))));
         string[] paths = existing.Concat(previous).Where(path => !string.IsNullOrWhiteSpace(path))
             .Select(Resolve).Distinct(StringComparer.OrdinalIgnoreCase).Take(10).ToArray();
         if (!paths.SequenceEqual(existing)) SafeFile.WriteLines(Recent, paths);
     }
 
-    private string Relocate(string path) =>
-        PathInside(path, previousHives, Hives) ?? PathInside(path, previousSettings, Settings) ?? path;
-
-    private static string? PathInside(string path, string? old, string destination)
+    private static bool IsHiveFile(string name)
     {
-        if (old == null || !Path.IsPathFullyQualified(path)) return null;
-        string root = Path.TrimEndingDirectorySeparator(old) + Path.DirectorySeparatorChar;
-        string full = Path.GetFullPath(path);
-        return full.StartsWith(root, StringComparison.OrdinalIgnoreCase) ? Path.Combine(destination, full[root.Length..]) : null;
+        if (name.EndsWith(".bak", StringComparison.OrdinalIgnoreCase)) name = name[..^4];
+        return name.EndsWith(".hive.json", StringComparison.OrdinalIgnoreCase) ||
+            name.EndsWith(".reports.json", StringComparison.OrdinalIgnoreCase);
     }
 
-    private static void CopyFolder(string source, string destination, string[]? skip = null)
+    private bool IsSetting(string name, bool folder)
+    {
+        if (folder) return name.Equals(Path.GetFileName(Reports), StringComparison.OrdinalIgnoreCase) ||
+            name.Equals(Path.GetFileName(Updates), StringComparison.OrdinalIgnoreCase);
+        if (name.EndsWith(".bak", StringComparison.OrdinalIgnoreCase)) name = name[..^4];
+        return new[] { Panes, MyStats, Recovery, Beequips, Log, MovedFile }
+            .Any(path => name.Equals(Path.GetFileName(path), StringComparison.OrdinalIgnoreCase));
+    }
+
+    private string Relocate(string path)
+    {
+        foreach (var (hives, settings, shared) in previousFolders)
+        {
+            string? relative = PathInside(path, hives);
+            if (relative != null && (!shared || Path.GetFileName(relative) == relative && IsHiveFile(relative)))
+            {
+                string copy = Path.Combine(Hives, relative);
+                if (File.Exists(copy)) return copy;
+            }
+            relative = PathInside(path, settings);
+            if (relative != null && (!shared || IsSharedSettingPath(relative)))
+            {
+                string copy = Path.Combine(Settings, relative);
+                if (File.Exists(copy)) return copy;
+            }
+        }
+        return path;
+    }
+
+    private bool IsSharedSettingPath(string relative)
+    {
+        int separator = relative.IndexOf(Path.DirectorySeparatorChar);
+        return separator == -1 ? IsSetting(relative, false) : IsSetting(relative[..separator], true);
+    }
+
+    private static string? PathInside(string path, string old)
+    {
+        if (!Path.IsPathFullyQualified(path)) return null;
+        string root = Path.TrimEndingDirectorySeparator(old) + Path.DirectorySeparatorChar;
+        string full = Path.GetFullPath(path);
+        return full.StartsWith(root, StringComparison.OrdinalIgnoreCase) ? full[root.Length..] : null;
+    }
+
+    private static void CopyFolder(string source, string destination, Func<FileSystemInfo, bool>? include = null)
     {
         FileSystemInfo[] entries;
-        try { entries = new DirectoryInfo(source).GetFileSystemInfos(); }
+        try
+        {
+            var folder = new DirectoryInfo(source);
+            if (folder.Exists && folder.Attributes.HasFlag(FileAttributes.ReparsePoint)) return;
+            entries = folder.GetFileSystemInfos();
+        }
         catch (DirectoryNotFoundException) { return; }
         EnsureUnlinked(destination);
         Directory.CreateDirectory(destination);
         foreach (var entry in entries)
         {
-            if (skip?.Contains(entry.FullName, StringComparer.OrdinalIgnoreCase) == true) continue;
+            if (entry.Attributes.HasFlag(FileAttributes.ReparsePoint) || include?.Invoke(entry) == false) continue;
             string target = Path.Combine(destination, entry.Name);
             if (entry is DirectoryInfo)
             {
-                if (!entry.Attributes.HasFlag(FileAttributes.ReparsePoint))
-                    CopyFolder(entry.FullName, target, skip);
+                CopyFolder(entry.FullName, target);
             }
             else
             {
@@ -90,7 +140,7 @@ public sealed partial class PlayerFiles
     private static void CopyMissingFile(string source, string target)
     {
         if (File.Exists(target)) return;
-        string temp = Path.Combine(Path.GetDirectoryName(target)!, $".logbss-copy-{Guid.NewGuid():N}.tmp");
+        string temp = Path.Combine(Path.GetDirectoryName(target)!, $".hive-copy-{Guid.NewGuid():N}.tmp");
         try
         {
             using (var input = File.OpenRead(source))

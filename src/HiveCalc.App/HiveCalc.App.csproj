@@ -3,8 +3,8 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
-    <AssemblyName>logbss</AssemblyName>
-    <Product>logbss</Product>
+    <AssemblyName>$([System.IO.Path]::GetFileNameWithoutExtension('$(ProgramExecutable)'))</AssemblyName>
+    <Product>$(ProgramDisplayName)</Product>
     <RootNamespace>HiveCalc.App</RootNamespace>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <Nullable>enable</Nullable>

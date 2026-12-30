@@ -19,6 +19,66 @@ public sealed class PlayerFilesTests : IDisposable
         Directory.GetFiles(folder, "*", SearchOption.AllDirectories).ToDictionary(p => p, Hash);
     private static string[] Shipped => [.. ExampleList.Load(Examples).Earlier];
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void SharedFoldersCopyOnlyCalculatorFilesAndTakePrecedence(bool hasOldest)
+    {
+        var files = Files;
+        string sharedHives = Path.GetDirectoryName(files.Hives)!;
+        string sharedSettings = Path.GetDirectoryName(files.Settings)!;
+        string oldHive = Path.Combine(sharedHives, "Mine.hive.json");
+        string otherHive = Path.Combine(sharedHives, "Other Tool", "Other.hive.json");
+        string otherSetting = Path.Combine(sharedSettings, "Other Tool", "panes.txt");
+        string copied = Path.Combine(files.Hives, "Mine.hive.json");
+        string report = Path.Combine(sharedSettings, "reports", "hour.png");
+        SafeFile.Write(oldHive, "newer hive");
+        SafeFile.Write(otherHive, "other tool");
+        SafeFile.Write(otherSetting, "other settings");
+        SafeFile.Write(report, [1, 2, 3]);
+        SafeFile.Write(Path.Combine(sharedSettings, "panes.txt"), "newer panes");
+        SafeFile.Write(Path.Combine(sharedSettings, "recovery.hive.json"), "unsaved work");
+        SafeFile.Write(Path.Combine(sharedSettings, "My beequips.json"), "beequips");
+        SafeFile.WriteLines(Path.Combine(sharedSettings, "recent.txt"), [oldHive, otherHive]);
+        new ReportLibrary(Path.GetDirectoryName(report)!).Use(new(new(2026, 12, 30), "My hive", oldHive));
+        if (hasOldest)
+        {
+            string oldestHives = Path.Combine(root, "player", "Documents", ProgramNames.DisplayName);
+            string oldestSettings = Path.Combine(root, "player", "Settings");
+            SafeFile.Write(Path.Combine(oldestHives, "Mine.hive.json"), "oldest hive");
+            SafeFile.Write(Path.Combine(oldestHives, "Another.hive.json"), "oldest only");
+            SafeFile.Write(Path.Combine(oldestSettings, "panes.txt"), "oldest panes");
+            SafeFile.WriteLines(Path.Combine(oldestSettings, "recent.txt"), [Path.Combine(oldestHives, "Mine.hive.json")]);
+        }
+        var before = Everything(Path.Combine(root, "player"));
+
+        files.CopyPreviousFolders();
+
+        Assert.All(before, entry => Assert.Equal(entry.Value, Hash(entry.Key)));
+        Assert.Equal("newer hive", File.ReadAllText(copied));
+        Assert.Equal("newer panes", File.ReadAllText(files.Panes));
+        Assert.Equal("unsaved work", File.ReadAllText(files.Recovery));
+        Assert.Equal("beequips", File.ReadAllText(files.Beequips));
+        Assert.Equal([copied, otherHive], File.ReadAllLines(files.Recent));
+        Assert.Equal(copied, files.Resolve(new ReportLibrary(files.Reports).Mine!.Layout));
+        Assert.Equal(Path.Combine(files.Reports, "hour.png"), files.Resolve(report));
+        Assert.False(Directory.Exists(Path.Combine(files.Hives, "Other Tool")));
+        Assert.False(Directory.Exists(Path.Combine(files.Settings, "Other Tool")));
+        Assert.False(Directory.Exists(Path.Combine(files.Settings, ProgramNames.DisplayName)));
+        Assert.Equal(hasOldest, File.Exists(Path.Combine(files.Hives, "Another.hive.json")));
+    }
+
+    [Fact]
+    public void ANewPlayerStartsWithoutCopiedFiles()
+    {
+        var files = Files;
+        files.CopyPreviousFolders();
+        files.CopyPreviousFolders();
+        Assert.False(Directory.Exists(files.Hives));
+        Assert.False(File.Exists(files.Recent));
+        Assert.False(Directory.Exists(files.Reports));
+    }
+
     [Fact]
     public void RenameCopiesPlayerFoldersAndKeepsLastHiveOnTheNextStart()
     {

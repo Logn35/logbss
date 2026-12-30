@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <SuiteName>logbss</SuiteName>
+    <ProgramDisplayName>Hive Calculator</ProgramDisplayName>
+    <ProgramExecutable>HiveCalculator.exe</ProgramExecutable>
+    <ProgramSlug>hive-calculator</ProgramSlug>
+  </PropertyGroup>
+</Project>

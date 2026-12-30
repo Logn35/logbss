@@ -5,16 +5,16 @@ namespace HiveCalc.App;
 
 internal static class UpdateDialog
 {
-    internal const string AutomaticLabel = "Tell me about new versions when logbss starts";
+    internal const string AutomaticLabel = $"Tell me about new versions when {ProgramNames.DisplayName} starts";
 
     internal static (string? Staged, string? Message) Show(Form owner, ReleaseUpdates service, Version current,
         UpdateOffer offer, Func<bool, bool> setAutomatic)
     {
-        using var form = Dialog("Update available", 530, 448);
+        using var form = Dialog($"{ProgramNames.DisplayName} update", 530, 448);
         form.FormBorderStyle = FormBorderStyle.FixedDialog;
         form.MaximizeBox = form.MinimizeBox = form.ShowIcon = false;
         form.Padding = new Padding(14, 12, 14, 12);
-        var heading = Heading($"logbss {offer.Version} is available", 1.45f);
+        var heading = Heading($"{ProgramNames.DisplayName} {offer.Version} is available", 1.45f);
         using var headingFont = heading.Font;
         heading.Margin = new Padding(0, 0, 0, 2);
         var introduction = Label($"You have {current}. Your hives and reports are kept.");

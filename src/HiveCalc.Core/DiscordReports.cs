@@ -214,7 +214,7 @@ public sealed partial class DiscordReports : IDisposable
             if (withToken && notBefore - DateTime.UtcNow is { Ticks: > 0 } pause) await wait(pause, cancel);
             using var request = new HttpRequestMessage(HttpMethod.Get, address);
             // Discord asks every bot for this form of name.
-            request.Headers.TryAddWithoutValidation("User-Agent", "DiscordBot (https://discord.com/developers, 1.0) logbss");
+            request.Headers.TryAddWithoutValidation("User-Agent", $"DiscordBot (https://discord.com/developers, 1.0) {ProgramNames.Suite}");
             if (withToken) request.Headers.TryAddWithoutValidation("Authorization", "Bot " + token);
             HttpResponseMessage response;
             try { response = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancel); }

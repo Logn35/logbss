@@ -112,9 +112,11 @@ internal sealed partial class MainWindow
         dialog.FormClosing += (_, _) => pending?.Cancel();
         if (ShowTool(dialog) != DialogResult.OK || chosen is not { } step) return;
         var lost = original.Buffs.Where(b => b.Value.On && step.Layout.Buffs.GetValueOrDefault(b.Key) is { On: false }).Select(b => Data.Buffs.GetValueOrDefault(b.Key)).OfType<BuffDef>().ToArray();
+        var kept = Data.Buffs.Values.Where(b => b.SustainedAmount != null && step.Layout.Buffs.GetValueOrDefault(b.Id) is { On: true } &&
+            original.Buffs.GetValueOrDefault(b.Id) is not { On: true }).ToArray();
         Change(() => doc = step.Layout);
         RefreshDocument();
-        if (lost.Length > 0) SayLost(lost);
+        if (lost.Length + kept.Length > 0) SayBuffs(lost, kept);
         if (step.Slot >= 0) hive.SelectCells([step.Slot], step.Slot);
     }
 }

@@ -98,6 +98,16 @@ public class EquippedTests
         Assert.DoesNotContain("also gives Tide Blessing", step.Note);
         Assert.True(step.Layout.Buffs["tide_blessing"] is { On: true, Amount: 4 });
         Assert.False(hive.Buffs["tide_blessing"].On);
+
+        // The gear list shows the same gain and leaves a blessing the player has set alone.
+        double before = Honey(hive);
+        var worn = LayoutStore.Clone(hive);
+        Assert.Equal(["tide_blessing"], Equipped.Wear(worn, Data, "collector", "tide-popper").Kept.Select(b => b.Id));
+        Assert.Equal(step.After, Honey(worn), 1.0);
+        Assert.True(Honey(worn) > before);
+        worn.Buffs["tide_blessing"].On = false;
+        Assert.Empty(Equipped.Wear(worn, Data, "collector", "tide-popper").Kept);
+        Assert.False(worn.Buffs["tide_blessing"].On);
     }
 
     [Fact]

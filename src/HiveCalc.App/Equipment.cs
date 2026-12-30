@@ -43,24 +43,24 @@ internal sealed partial class MainWindow
         return Group("Gear", Stack((form, 0), (Flow(bestGear, Button("Details...", () => DetailsDialog("Gear", gearDetails.Text))), 0)), true);
     }
 
-    private List<BuffDef> SetGear(HiveLayout h, string slot, string id) => Equipped.Swap(h, Data, () =>
-    {
-        if (id == "") h.Gear.Remove(slot);
-        else h.Gear[slot] = id;
-    });
+    private (List<BuffDef> Lost, BuffDef[] Kept) SetGear(HiveLayout h, string slot, string id) => Equipped.Wear(h, Data, slot, id);
 
-    /// <summary>A change of gear or amulets. Says which buffs went off with the removed item.</summary>
-    private void ChangeWorn(Func<List<BuffDef>> change)
+    /// <summary>A change of gear or amulets. Says which buffs went off with the removed item or on with the new one.</summary>
+    private void ChangeWorn(Func<List<BuffDef>> change) => ChangeWorn(() => (change(), []));
+    private void ChangeWorn(Func<(List<BuffDef> Lost, BuffDef[] Kept)> change)
     {
-        List<BuffDef> lost = [];
-        Change(() => lost = change());
-        if (lost.Count == 0) return;
+        (List<BuffDef> Lost, BuffDef[] Kept) buffs = ([], []);
+        Change(() => buffs = change());
+        if (buffs.Lost.Count == 0 && buffs.Kept.Length == 0) return;
         Sync(RefreshBuffs);
-        SayLost(lost);
+        SayBuffs(buffs.Lost, buffs.Kept);
     }
-    private void SayLost(IEnumerable<BuffDef> lost)
+    private void SayBuffs(IReadOnlyCollection<BuffDef> lost, IReadOnlyCollection<BuffDef> kept)
     {
-        notice = (current, "Turned off: " + string.Join(", ", lost.Select(b => $"{b.Name} (requires {Equipped.Needs(b, Data)})")));
+        List<string> parts = [];
+        if (lost.Count > 0) parts.Add("Turned off: " + string.Join(", ", lost.Select(b => $"{b.Name} (requires {Equipped.Needs(b, Data)})")) + ".");
+        if (kept.Count > 0) parts.Add($"Turned on: {string.Join(", ", kept.Select(b => b.Name))}, at the level reached after a few hours of macroing.");
+        notice = (current, string.Join(" ", parts));
         status.Text = notice.Text;
     }
 

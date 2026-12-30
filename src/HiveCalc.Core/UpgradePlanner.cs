@@ -270,10 +270,7 @@ public static class UpgradePlanner
                 var buffs = h.Buffs;
                 h.Buffs = new(buffs);
                 string[] gone = now == null ? [] : Equipped.LeftOut(h, now, data);
-                var lost = Equipped.Swap(h, data, () => h.Gear[gear.Slot] = gear.Id);
-                var kept = data.Buffs.Values.Where(b => b.SustainedAmount != null && b.RequiresGear.Contains(gear.Id) &&
-                    h.Buffs.GetValueOrDefault(b.Id) is not { On: true }).ToArray();
-                foreach (var b in kept) h.Buffs[b.Id] = new() { On = true, Amount = b.SustainedAmount!.Value };
+                var (lost, kept) = Equipped.Wear(h, data, gear.Slot, gear.Id);
                 string[] extra = Equipped.LeftOut(h, gear, data);
                 // The same buff from both items changes nothing.
                 (gone, extra) = ([.. gone.Except(extra)], [.. extra.Except(gone)]);

@@ -23,6 +23,17 @@ public static class Equipped
         return lost;
     }
 
+    /// <summary>Puts on another item. Also switches on the buffs a macro keeps up with it, because the item would look weak without them.</summary>
+    public static (List<BuffDef> Lost, BuffDef[] Kept) Wear(HiveLayout h, GameData data, string slot, string id)
+    {
+        bool changed = h.Gear.GetValueOrDefault(slot) != id;
+        var lost = Swap(h, data, () => { if (id == "") h.Gear.Remove(slot); else h.Gear[slot] = id; });
+        BuffDef[] kept = !changed ? [] : [.. data.Buffs.Values.Where(b => b.SustainedAmount != null && b.RequiresGear.Contains(id) &&
+            h.Buffs.GetValueOrDefault(b.Id) is not { On: true })];
+        foreach (var b in kept) h.Buffs[b.Id] = new() { On = true, Amount = b.SustainedAmount!.Value };
+        return (lost, kept);
+    }
+
     public static string Needs(BuffDef buff, GameData data) => buff.RequiresPassive is { } passive ? $"a Star Amulet with {passive}" :
         string.Join(" or ", buff.RequiresGear.Select(id => data.Gear.GetValueOrDefault(id)?.Name ?? id));
 

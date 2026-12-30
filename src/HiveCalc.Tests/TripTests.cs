@@ -12,9 +12,9 @@ public class TripTests
         hive.Scenario.PickupCorrection = 1.01;
     }
 
-    private static HiveLayout User(int blessing = 46, double bloat = 6, bool extract = true)
+    private static HiveLayout User(int blessing = 46, double bloat = 6, bool extract = true, bool calibrated = true)
     {
-        var h = LayoutStore.Load(Path.Combine(Real, "new hive 27 Dec.hive.json"));
+        var h = calibrated ? LayoutStore.Load(Path.Combine(Real, PrivateFiles.Dec27)) : Template("Recommended - Blue");
         Drives(h);
         Honeyday.Set(h, HoneydayBonus.Week);
         h.Buffs["blue_extract"] = new() { On = extract };
@@ -27,7 +27,7 @@ public class TripTests
         return h;
     }
 
-    [Fact]
+    [PrivateFact(PrivateFiles.Dec27)]
     public void BloatAccruesAndDecaysAcrossReturns()
     {
         Assert.Equal(134, HoneyModel.AdvanceBloat(0, 1, 1, 2, 1, 1));
@@ -41,7 +41,7 @@ public class TripTests
         Assert.Equal(first.NextBloatSeconds, cycles[1].Result.BuffStates["bubble_bloat"].Amount * 3600, 6);
     }
 
-    [Fact]
+    [PrivateFact(PrivateFiles.Dec27)]
     public void RestartBuildsUpFromColdAndRespectsExplicitSeed()
     {
         var h = User();
@@ -61,7 +61,7 @@ public class TripTests
     [Fact]
     public void PassLeavesFieldProductionUnchanged()
     {
-        var h = User();
+        var h = User(calibrated: false);
         h.Buffs["x2_convert_speed"] = new() { On = false };
         var off = Calculator.Calculate(h, Data);
         h.Buffs["x2_convert_speed"].On = true;
@@ -85,7 +85,7 @@ public class TripTests
     [Fact]
     public void LostBagSkipsOnlyBagConversion()
     {
-        var h = User();
+        var h = User(calibrated: false);
         Assert.False(h.Scenario.BagLostOnReturn);
         var kept = Calculator.Calculate(h, Data);
         h.Scenario.BagLostOnReturn = true;
@@ -100,7 +100,7 @@ public class TripTests
     [Fact]
     public void HighCapLeavesRawBlueBoostAlone()
     {
-        var h = User();
+        var h = User(calibrated: false);
         h.Custom.Add(new() { Stat = "Max Blue Boost Stacks", Op = EffectOp.Add, Value = 2 });
         var report = new HourlyReport { MeanWhileGathering = new() { ["blue_boost"] = 5 } };
         Assert.DoesNotContain(ReportComparison.Compare(h, Data, [report]), r => r.Id == "blue_boost");
@@ -108,7 +108,7 @@ public class TripTests
         Assert.Equal(5, report.MeanWhileGathering["blue_boost"]);
     }
 
-    [Fact]
+    [PrivateFact(PrivateFiles.Dec27)]
     public void RisingBloatHourUsesSessionHoneyAndOneExtract()
     {
         (int Blessing, double Bloat)[] stages = [(37, 3.76), (39, 4.3), (40, 4.8), (42, 5.2), (44, 5.6), (45, 6), (46, 6)];
@@ -123,7 +123,7 @@ public class TripTests
         Assert.InRange(rows.Average(r => Metric(r, "balloonHoney")) / 209.5e9, .78, 1.22);
     }
 
-    [Fact]
+    [PrivateFact(PrivateFiles.Dec27)]
     public void EarlyReturnStopsEarningAndExplainsWhy()
     {
         var h = User();
@@ -149,7 +149,7 @@ public class TripTests
     [Fact]
     public void EmptyStartAndExplicitBounds()
     {
-        var h = User();
+        var h = User(calibrated: false);
         foreach (var s in h.Slots) { s.Bee = null; s.Beequip = null; }
         var options = new OptimizerOptions { Iterations = 10, Restarts = 2, Minimum = new() { ["Basic"] = 2 }, Maximum = new() { ["Buoyant"] = 0 } };
         var r = HiveOptimizer.Optimize(h, Data, options);
@@ -162,7 +162,7 @@ public class TripTests
     [Fact]
     public void LegacyCalibrationIsResetOnLoadOnly()
     {
-        var h = User();
+        var h = User(calibrated: false);
         h.Scenario.PickupCorrection = .2;
         h.Scenario.PollenCorrection = 11.72;
         string path = Path.GetTempFileName();

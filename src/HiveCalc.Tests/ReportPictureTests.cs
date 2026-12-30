@@ -21,7 +21,7 @@ public class ReportPictureTests
         }
     }
 
-    [Theory]
+    [PrivateTheory("report/2026-12-27_0400.png", "report/2026-12-27_0400.json", "report/2026-12-27_0500.png", "report/2026-12-27_0500.json", "report/2026-12-27_0600.png", "report/2026-12-27_0600.json", "report/2026-12-27_0700.png", "report/2026-12-27_0700.json", "report/2026-12-27_0800.png", "report/2026-12-27_0800.json")]
     [InlineData("0400")]
     [InlineData("0500")]
     [InlineData("0600")]
@@ -39,7 +39,7 @@ public class ReportPictureTests
         Assert.InRange(reading.Report.CurrentHoney!.Value, 1.238e15, 1.239e15);
     }
 
-    [Theory]
+    [PrivateTheory("report/2026-12-27_0700.png", "report/2026-12-27_0700.json")]
     [InlineData(0.8)]
     [InlineData(0.9)]
     [InlineData(1.5)]
@@ -62,7 +62,7 @@ public class ReportPictureTests
         return new(source.Width, source.Height, pixels);
     }
 
-    [Fact]
+    [PrivateFact("report/2026-12-27_0800.png", "report/2026-12-27_0800.json")]
     public void DamagedNumbersAreMissingAndNotGuessed()
     {
         var picture = Decode(Bytes("0800"));
@@ -78,7 +78,7 @@ public class ReportPictureTests
         Same(Known("0800"), reading.Report);
     }
 
-    [Fact]
+    [PrivateFact("report/2026-12-27_0800.png", "report/2026-12-27_0400.png")]
     public void ValuesThatDoNotFitTheGraphAreDoubted()
     {
         // The honey graph of a poorer hour under the numbers of a richer one, and an emptied Haste row.
@@ -91,7 +91,7 @@ public class ReportPictureTests
         Assert.Equal(["Honey earned", "Haste"], doubts);
     }
 
-    [Fact]
+    [PrivateFact("report/2026-12-27_0800.png")]
     public void OtherPicturesAreRecognised()
     {
         var picture = Decode(Bytes("0800"));
@@ -106,7 +106,7 @@ public class ReportPictureTests
         Assert.Empty(ReportPicture.Read(new(3, 2, new byte[18])).Missing);
     }
 
-    [Fact]
+    [PrivateFact("report/2026-12-27_0400.png")]
     public void BrokenFilesAreRefused()
     {
         byte[] good = Bytes("0400");
@@ -131,7 +131,7 @@ public class ReportPictureTests
     private static ReportReading Reading(DateTime? start, double? honey = 1e9, params string[] missing) =>
         new(ReportPage.Hour, new() { Start = start, HoneyEarned = honey }, [.. missing], []);
 
-    [Fact]
+    [PrivateFact("report/2026-12-27_0800.png")]
     public void AnHourIsStoredOnceWithItsPicture() => InFolder(folder =>
     {
         var library = new ReportLibrary(folder);
@@ -233,7 +233,7 @@ public class ReportPictureTests
         Assert.False(Of((100, 100), (100, 100)).Certain);
     }
 
-    [Fact]
+    [PrivateFact("report/2026-12-27_0600.json", "report/hive_0600.hive.json")]
     public void ReportErrorDoesNotChangeTheLayout()
     {
         var hive = LayoutStore.Load(Path.Combine(Folder, "hive_0600.hive.json"));

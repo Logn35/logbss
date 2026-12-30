@@ -7,7 +7,7 @@ public class HoneyTests
     internal static GameData Data => EngineTests.Data;
     /// <summary>What ships with the program, and hives of a real player that only the checks may use.</summary>
     internal static readonly string Examples = Path.Combine(EngineTests.Folder, "..", "examples"), Real = Path.Combine(AppContext.BaseDirectory, "Layouts");
-    internal static string[] Hives() => [.. new[] { Examples, Real }.SelectMany(f => Directory.GetFiles(f, "*.hive.json"))
+    internal static string[] Hives() => [.. new[] { Examples, Real }.Where(Directory.Exists).SelectMany(f => Directory.GetFiles(f, "*.hive.json"))
         .Where(p => !Path.GetFileName(p).StartsWith("new hive"))];
     internal static string HiveFile(string prefix) => Hives().Single(p => Path.GetFileName(p).StartsWith(prefix));
     /// <summary>The list of a real player, all with average stats.</summary>

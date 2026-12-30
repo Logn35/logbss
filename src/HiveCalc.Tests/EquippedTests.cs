@@ -6,21 +6,22 @@ namespace HiveCalc.Tests;
 public class EquippedTests
 {
     private static readonly GameData Data = EngineTests.Data;
-    private static HiveLayout Hive() => LayoutStore.Load(Path.Combine(AppContext.BaseDirectory, "Layouts", "new hive 27 Dec.hive.json"));
+    private static HiveLayout Hive() => HoneyTests.Template("Recommended - Blue");
+    private static HiveLayout Calibrated() => LayoutStore.Load(Path.Combine(HoneyTests.Real, PrivateFiles.Dec27));
     private static double Honey(HiveLayout h) => HoneyAnalysis.Value(Calculator.Calculate(h, Data), "honeyIndex");
     private static readonly Lazy<List<UpgradeStep>> Steps = new(() => UpgradePlanner.Rank(Hive(), Hive(), Data, []));
 
-    [Fact]
+    [PrivateFact(PrivateFiles.Dec27)]
     public void DarkScytheIsNoGainOverTidePopper()
     {
-        var hive = Hive();
+        var hive = Calibrated();
         double before = Honey(hive);
         var lost = Equipped.Swap(hive, Data, () => hive.Gear["collector"] = "dark-scythe");
         Assert.Contains(lost, b => b.Id == "tide_blessing");
         Assert.DoesNotContain(hive.Buffs, b => b.Value.On && b.Key is "tide_blessing" or "tide_power" or "tidal_surge");
         Assert.False(hive.Buffs.GetValueOrDefault("dark_heat")?.On ?? false);
         Assert.True(Honey(hive) < before);
-        Assert.DoesNotContain(Steps.Value, s => s.Name.Contains("Dark Scythe"));
+        Assert.DoesNotContain(UpgradePlanner.Rank(Calibrated(), Calibrated(), Data, []), s => s.Name.Contains("Dark Scythe"));
     }
 
     [Fact]
@@ -61,15 +62,15 @@ public class EquippedTests
         }
     }
 
-    [Fact]
+    [PrivateFact(PrivateFiles.Dec27)]
     public void UncertainRowsComeLastAndSayWhy()
     {
-        var steps = Steps.Value;
+        var steps = UpgradePlanner.Rank(Calibrated(), Calibrated(), Data, []);
         Assert.Equal(steps.OrderBy(s => s.Uncertain).Select(s => s.Name), steps.Select(s => s.Name));
         Assert.All(steps.Where(s => s.Uncertain), s => Assert.NotEmpty(s.Note));
         Assert.All(steps.Where(s => s.Name.Contains("Max Blue Boost Stacks,")), s => Assert.True(s.Uncertain));
         // From a weak tool the Dark Scythe may be better, but its colours are assumed and its flames are missing.
-        var hive = Hive();
+        var hive = Calibrated();
         Equipped.Swap(hive, Data, () => hive.Gear["collector"] = "scooper");
         foreach (string id in new[] { "dark-scythe", "tide-popper" }) Assert.NotEmpty(Equipped.LeftOut(hive, Data.Gear[id], Data));
         hive.Gear["collector"] = "scooper";

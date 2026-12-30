@@ -8,7 +8,8 @@ public class BloomTests
     private static readonly GameData Data = EngineTests.Data;
     private static HiveLayout Hive(string field = "Pine Tree Forest")
     {
-        var h = LayoutStore.Load(Path.Combine(AppContext.BaseDirectory, "Layouts", "new hive 27 Dec.hive.json"));
+        string path = Path.Combine(HoneyTests.Real, PrivateFiles.Dec27);
+        var h = File.Exists(path) ? LayoutStore.Load(path) : HoneyTests.Template("Recommended - Blue");
         h.Scenario.Field = field;
         return h;
     }
@@ -74,7 +75,7 @@ public class BloomTests
         Assert.Equal(Blooms.Shares.Select(s => Honey(With(Hive(), "bloom_blue", s))), range.With);
     }
 
-    [Fact]
+    [PrivateFact(PrivateFiles.Dec27)]
     public void WarnsAboutCountingTwiceInPineWithTheUsersTuning()
     {
         static bool Warns(HiveLayout h) => Calculator.Calculate(h, Data).Warnings.Any(w => w.StartsWith("Blooms may count twice"));
@@ -97,7 +98,7 @@ public class BloomTests
     }
 
     /// <summary>Not a target: pollen that converts at once skips the balloons and Honey At Hive, so it costs honey while there is room left.</summary>
-    [Fact]
+    [PrivateFact(PrivateFiles.Dec27)]
     public void InstantPetalsCostHoneyWhileTheBalloonsAreNotFull()
     {
         double Change(double pollen)

@@ -20,7 +20,7 @@ public class ReportTests
 
     // Tolerance on the mean stacks of the four hours: a quarter, about twice the reading error of the graphs.
     // White Boost (0.74), Focus (1.34), Balloon Aura (0.58) and Melody (0.51) do not fit that well.
-    [Theory]
+    [PrivateTheory("report/hive_0400.hive.json", "report/2026-12-27_0400.json", "report/hive_0500.hive.json", "report/2026-12-27_0500.json", "report/hive_0600.hive.json", "report/2026-12-27_0600.json", "report/hive_0700.hive.json", "report/2026-12-27_0700.json")]
     [InlineData("blue_boost", 0.25)]
     [InlineData("haste", 0.25)]
     [InlineData("baby_love", 0.25)]
@@ -34,7 +34,7 @@ public class ReportTests
         Assert.InRange(rows.Average(r => r.Predicted) / rows.Average(r => r.Measured), 1 - tolerance, 1 + tolerance);
     }
 
-    [Fact]
+    [PrivateFact("report/hive_0400.hive.json", "report/2026-12-27_0400.json", "report/hive_0500.hive.json", "report/2026-12-27_0500.json", "report/hive_0600.hive.json", "report/2026-12-27_0600.json", "report/hive_0700.hive.json", "report/2026-12-27_0700.json", "report/hive_0800.hive.json", "report/2026-12-27_0800.json")]
     public void FiveMorningHoursFitTheRangeAndStarCadence()
     {
         foreach (string hour in Hours.Append("0800"))
@@ -63,7 +63,7 @@ public class ReportTests
         }
     }
 
-    [Fact]
+    [PrivateFact("report/hive_0700.hive.json")]
     public void InstantConversionLeavesTheStreamBeforeStorage()
     {
         var hive = Hive("0700");
@@ -82,12 +82,12 @@ public class ReportTests
     [Fact]
     public void RequiredRateInvertsTheStackFormula()
     {
-        var state = Calculator.Calculate(Hive("0700"), Data).BuffStates["haste"];
+        var state = Calculator.Calculate(Template("Recommended - Blue"), Data).BuffStates["haste"];
         Assert.True(state.DrainRate > 0);
         Assert.Equal(1, HoneyModel.RequiredRate(state.Amount, state.DurationSec!.Value, state.MaxStacks!.Value, state.DrainRate) / state.TokenRate, 6);
     }
 
-    [Fact]
+    [PrivateFact("report/hive_0700.hive.json")]
     public void AdjustingRecoversKnownCorrectionsAndResetIsNeutral()
     {
         var hive = Hive("0700");
@@ -121,13 +121,13 @@ public class ReportTests
     [Fact]
     public void SlowerConversionCorrectionScalesHiveSpeed()
     {
-        var hive = Hive("0700");
+        var hive = Template("Recommended - Blue");
         double before = Metric(Calculator.Calculate(hive, Data), "balloonConvert");
         hive.Scenario.ConversionEfficiency = 0.5;
         Assert.Equal(0.5, Metric(Calculator.Calculate(hive, Data), "balloonConvert") / before, 10);
     }
 
-    [Fact]
+    [PrivateFact("report/hive_0500.hive.json", "report/hive_0700.hive.json", "report/2026-12-27_0500.json")]
     public void ReportConditionsReplaceTheLayoutsOwn()
     {
         var hive = ReportComparison.Conditions(Hive("0700"), Report("0500"));
@@ -147,14 +147,14 @@ public class ReportTests
         {
             string path = Path.Combine(folder, "test.hive.json");
             Assert.Empty(ReportStore.LoadBeside(path));
-            var reports = Hours.Select(Report).ToList();
+            List<HourlyReport> reports = [new() { HoneyEarned = 200e9 }, new() { HoneyEarned = 300e9, SessionHours = 1 }];
             ReportStore.SaveBeside(path, reports);
             Assert.True(File.Exists(Path.Combine(folder, "test.reports.json")));
             var loaded = ReportStore.LoadBeside(path);
             foreach (var field in ReportField.All)
                 Assert.Equal(reports.Select(field.Get), loaded.Select(field.Get));
-            var honey = ReportComparison.Compare(Hive("0700"), Data, loaded).Single(r => r.Id == "honey");
-            Assert.Equal(238.225e9, honey.Measured, 0);
+            var honey = ReportComparison.Compare(Template("Recommended - Blue"), Data, loaded).Single(r => r.Id == "honey");
+            Assert.Equal(250e9, honey.Measured, 0);
             ReportStore.SaveBeside(path, []);
             Assert.Empty(Directory.GetFiles(folder));
             File.WriteAllText(path, "{\"honeyEarned\": -4}");
@@ -173,7 +173,7 @@ public class ReportTests
         }
     }
 
-    [Fact]
+    [PrivateFact(PrivateFiles.Mine, PrivateFiles.MineReports, PrivateFiles.Gear)]
     public void NewTemplatesShareTheirBeesAndCarryTheReports()
     {
         var full = Template("Recommended - Blue");

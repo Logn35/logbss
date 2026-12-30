@@ -6,7 +6,7 @@ namespace HiveCalc.Tests;
 public class HoneyRangeTests
 {
     // Frozen base runs of research/hours28 under each observation's own conditions, B/h.
-    [Fact]
+    [PrivateFact(PrivateFiles.Dec27)]
     public void DefaultRangeEnclosesEveryMeasuredRateWithEitherExtractState()
     {
         (double Actual, double Model)[] rows =
@@ -27,7 +27,7 @@ public class HoneyRangeTests
     [Fact]
     public void AdjustmentUsesTheChosenFullHoursAndCanBeUndone()
     {
-        var hive = LayoutStore.Load(Path.Combine(Real, "new hive 27 Dec.hive.json"));
+        var hive = Template("Recommended - Blue");
         HourlyReport a = new() { HoneyEarned = 900e9 }, b = new() { HoneyEarned = 1100e9, SessionHours = 1 };
         HourlyReport part = new() { SessionHours = .5, HoneyEarned = 9e12 };
         Assert.Null(HoneyRange.FromReports([a, part]));
@@ -44,7 +44,7 @@ public class HoneyRangeTests
         Assert.Null(hive.Scenario.ReportRange);
     }
 
-    [Fact]
+    [PrivateFact(PrivateFiles.Dec27, "report/2026-12-28_0400.png")]
     public void MinutesAndSecondsAreReadAsPartOfAnHour()
     {
         var bytes = File.ReadAllBytes(Path.Combine(ReportPictureTests.Folder, "2026-12-28_0400.png"));

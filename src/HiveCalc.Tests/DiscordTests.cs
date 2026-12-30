@@ -12,6 +12,13 @@ public class DiscordTests
     private static readonly string token = Convert.ToBase64String(Encoding.ASCII.GetBytes(Application)).TrimEnd('=') + ".Fake00.this-is-not-a-real-token-0000";
     private const string Channel = "223456789012345678";
     private static readonly DateTimeOffset now = new(2026, 12, 27, 9, 30, 0, TimeSpan.Zero);
+    private static readonly bool UseRealReports = PrivateFiles.Missing(
+        ["report/2026-12-27_0400.png", "report/2026-12-27_0500.png", "report/2026-12-27_0600.png",
+            "report/2026-12-27_0700.png", "report/2026-12-27_0800.png", "report/2026-12-27_0600.json"]) == null;
+
+    // The invented pictures contain just the labels, date and honey needed for an import.
+    private static byte[] ReportBytes(string hour) => UseRealReports ? ReportPictureTests.Bytes(hour) :
+        File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "Fixtures", $"report-{hour}.png"));
 
     private sealed class FakeDiscord : HttpMessageHandler
     {
@@ -32,7 +39,7 @@ public class DiscordTests
         public string Report(string hour, DateTimeOffset time)
         {
             string url = $"https://cdn.discordapp.com/attachments/1/{Messages.Count}/{hour}.png?ex=1&is=2&hm=3";
-            Files[new Uri(url).AbsolutePath] = ReportPictureTests.Bytes(hour);
+            Files[new Uri(url).AbsolutePath] = ReportBytes(hour);
             return Post(time, [new { url, content_type = "image/png", size = 300_000, width = 1298, height = 2000 }]);
         }
 
@@ -131,12 +138,14 @@ public class DiscordTests
         server.Report("0500", now.AddHours(-3));
         // The macro can also show the picture inside an embed.
         string shown = "https://cdn.discordapp.com/attachments/9/9/report.png?ex=1";
-        server.Files["/attachments/9/9/report.png"] = ReportPictureTests.Bytes("0600");
+        server.Files["/attachments/9/9/report.png"] = ReportBytes("0600");
         server.Post(now.AddHours(-2), embeds: [new { title = "Hourly Report", image = new { url = shown, width = 1298, height = 2000 } }]);
         var (result, last) = await Check(library, null);
         Assert.Equal((2, 0, 0), (result.New, result.Completed, result.Other));
-        Assert.Equal(["2026-12-27_0500", "2026-12-27_0600"], library.Reports.Select(r => r.Id));
-        ReportPictureTests.Same(ReportPictureTests.Known("0600"), library.Reports[1]);
+        string date = UseRealReports ? "2026-12-27" : "2026-11-19";
+        Assert.Equal([$"{date}_0500", $"{date}_0600"], library.Reports.Select(r => r.Id));
+        if (UseRealReports) ReportPictureTests.Same(ReportPictureTests.Known("0600"), library.Reports[1]);
+        else Assert.Equal(87e9, library.Reports[1].HoneyEarned);
         Assert.Equal(server.Messages[^1]["id"], last);
 
         int before = server.Requests.Count;
@@ -183,7 +192,7 @@ public class DiscordTests
         Assert.Single(server.Requests);
         // Allowed by its description, but not a picture, damaged, or no report.
         server.Files["/h.png"] = "<html>"u8.ToArray();
-        server.Files["/i.png"] = ReportPictureTests.Bytes("0400")[..3000];
+        server.Files["/i.png"] = ReportBytes("0400")[..33];
         string last = server.Post(now, [File("https://cdn.discordapp.com/h.png"), File("https://cdn.discordapp.com/i.png"), File("https://cdn.discordapp.com/gone.png")]);
         (result, string? seen) = await Check(library, null);
         Assert.Equal((0, 1, last), (result.New, result.Other, seen));

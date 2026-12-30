@@ -9,7 +9,7 @@ public class StatPageTests
     private static PageLine Line(string name) => StatPage.Lines.Single(l => l.Name == name);
 
     // Read from the stat page of the game, research/stats28. Convert Rate is left out until it is known whether x2 Convert Speed is in it.
-    [Theory]
+    [PrivateTheory(PrivateFiles.StatPage)]
     [InlineData("Convert Rate At Hive", 5345), InlineData("Critical Chance", 17), InlineData("Critical Power", 469), InlineData("Super-Crit Chance", 0), InlineData("Super-Crit Power", 200)]
     [InlineData("Bee Ability Rate", 123), InlineData("Ability Token Lifespan", 120), InlineData("Ability Dupe Chance", 1)]
     [InlineData("Pollen", 249), InlineData("White Pollen", 304), InlineData("Red Pollen", 450), InlineData("Blue Pollen", 1253)]
@@ -31,7 +31,7 @@ public class StatPageTests
     }
     private static readonly Lazy<CalcResult> AtHive = new(() => Calculator.Calculate(StatPage.WithoutTokens(Hive(), Data), Data));
 
-    [Fact]
+    [PrivateFact(PrivateFiles.StatPage)]
     public void WithoutTokensOnlyFieldBuffsGo()
     {
         var hive = Hive();
@@ -42,7 +42,7 @@ public class StatPageTests
         foreach (string id in new[] { "balloon_blessing", "tide_blessing", "bubble_bloat", "tabby_love", "blue_extract", "comforting_nectar", "badge_honey" }) Assert.Equal(hive.Buffs[id].Amount, bare.Buffs[id].Amount);
     }
 
-    [Fact]
+    [PrivateFact(PrivateFiles.StatPage)]
     public void ThePageHasTheNamesAndNotationOfTheGame()
     {
         Assert.Equal(59, StatPage.Lines.Length);

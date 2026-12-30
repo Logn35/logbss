@@ -35,7 +35,7 @@ public sealed class PlayerFilesTests : IDisposable
         return path;
     }
 
-    [Fact]
+    [PrivateFact(PrivateFiles.Mine, PrivateFiles.MineReports, PrivateFiles.Gear, PrivateFiles.OldUpgrade, PrivateFiles.Old)]
     public void TheFirstStartCopiesWhatIsThePlayersAndNothingElse()
     {
         string mine = Put("My hive (27 Dec, 08.00 report).hive.json", HiveFile("My hive (27 Dec"));
@@ -111,10 +111,10 @@ public sealed class PlayerFilesTests : IDisposable
     [Fact]
     public void AHiveNamedInHivesJsonIsFoundAfterTheMove()
     {
-        string old = Put("Old recommendation.hive.json", HiveFile("Old recommendation"));
+        string old = Put("Earlier example.hive.json", HiveFile("Recommended - Blue"));
         new ReportLibrary(Files.Reports).Use(new(new(2026, 12, 27, 8, 0, 0), "My hive", old));
         string before = Hash(Path.Combine(Files.Reports, "hives.json"));
-        Files.MoveOver(Old, Shipped.ToHashSet());
+        Files.MoveOver(Old, new HashSet<string> { Hash(old) });
         Assert.Equal(before, Hash(Path.Combine(Files.Reports, "hives.json")));
         string now = Files.Resolve(new ReportLibrary(Files.Reports).Mine!.Layout);
         Assert.StartsWith(Files.Hives, now);
@@ -177,6 +177,12 @@ public sealed class PlayerFilesTests : IDisposable
             foreach (string word in new[] { "your", "my hive", "IMG", "27 Dec" }) Assert.DoesNotContain(word, text, StringComparison.OrdinalIgnoreCase);
             Assert.False(File.Exists(ReportStore.PathFor(example.Path)));
         }
+    }
+
+    [PrivateFact(PrivateFiles.Mine, PrivateFiles.Gear, PrivateFiles.OldUpgrade, PrivateFiles.Old)]
+    public void EarlierHiveHashesDistinguishPlayerFilesFromShippedFiles()
+    {
+        var list = ExampleList.Load(Examples);
         // What was withdrawn as the first player's own is moved over, not taken for a shipped file.
         foreach (string name in new[] { "My hive (27 Dec", "Recommended - your gear" }) Assert.DoesNotContain(Hash(HiveFile(name)), list.Earlier);
         foreach (string name in new[] { "Old upgrade", "Old recommendation" }) Assert.Contains(Hash(HiveFile(name)), list.Earlier);

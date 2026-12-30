@@ -25,7 +25,7 @@ public class OtherPlayersTests
     {
         var blue = Template("Recommended - Blue");
         Assert.True(Tuning.Checked(blue, Data));
-        Assert.True(Tuning.Checked(LayoutStore.Load(HiveFile("My hive (27 Dec")), Data));
+
         Assert.True(Tuning.Checked(new(), Data)); // nothing to say about an empty hive
         blue.Scenario.Field = "Rose Field";
         Assert.False(Tuning.Checked(blue, Data));
@@ -35,6 +35,10 @@ public class OtherPlayersTests
         red.Scenario.PollenCorrection = 1.234;
         Assert.Equal((Tuning.Own, true), (Tuning.Basis(red.Scenario), Tuning.Checked(red, Data)));
     }
+
+    [PrivateFact(PrivateFiles.Mine)]
+    public void ThePlayersCalibratedHiveIsRecognised() =>
+        Assert.True(Tuning.Checked(LayoutStore.Load(Path.Combine(Real, PrivateFiles.Mine)), Data));
 
     [Fact]
     public void ARedHiveCalculates()
@@ -101,7 +105,7 @@ public class OtherPlayersTests
     }
 
     /// <summary>Real files from three stages of the format, before Token Links, reports and Honeyday had their own settings.</summary>
-    [Theory]
+    [PrivateTheory("older/scan.hive.json", "older/recommended.hive.json", "older/optimized.hive.json")]
     [InlineData("scan")]
     [InlineData("recommended")]
     [InlineData("optimized")]
@@ -129,7 +133,8 @@ public class OtherPlayersTests
             Assert.Empty(data.LoadProblems);
             Assert.Empty(DataChecks.Validate(data));
             var results = new List<object>();
-            foreach (string source in Hives().Append(Path.Combine(Real, "older", "scan.hive.json")))
+            foreach (string source in Hives().Concat(Directory.Exists(Path.Combine(Real, "older"))
+                ? Directory.GetFiles(Path.Combine(Real, "older"), "scan.hive.json") : []))
             {
                 var hive = LayoutStore.Load(source);
                 string path = Path.Combine(folder, Path.GetFileName(source));

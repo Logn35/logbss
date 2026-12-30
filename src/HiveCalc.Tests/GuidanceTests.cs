@@ -85,7 +85,7 @@ public class GuidanceTests
     public void PlannerAsksForTheMutationsOfAnUnfinishedCombo()
     {
         // The wanted hive as it is, but without the mutations of Hive Hustle and Hyper Pop.
-        var target = Template("Recommended - your gear");
+        var target = Template("Recommended - Blue");
         var hive = LayoutStore.Clone(target);
         var parts = ComboFinder.Active(hive, Data).Where(c => c.Code is Hustle or Pop).ToArray();
         Assert.Equal(2, parts.Length);
@@ -116,7 +116,7 @@ public class GuidanceTests
     [Fact]
     public void PlannerSurvivesAnEmptyHiveAndCanBeStopped()
     {
-        var target = Template("Recommended - your gear");
+        var target = Template("Recommended - Blue");
         UpgradePlanner.Rank(new() { Scenario = new() { TimeAveraged = true } }, target, Data, []);
         using var stop = new CancellationTokenSource();
         stop.Cancel();
@@ -126,7 +126,7 @@ public class GuidanceTests
     [Fact]
     public void PlannerKeepsToOwnedBeequipsAndTheLimit()
     {
-        var target = Template("Recommended - your gear");
+        var target = Template("Recommended - Blue");
         var hive = LayoutStore.Clone(target);
         foreach (var slot in hive.Slots) slot.Beequip = null;
         // Items of the wanted hive that the player lacks count as something to get.
@@ -178,7 +178,7 @@ public class GuidanceTests
     [Fact]
     public void OptimizerUsesEachOwnedCopyOnce()
     {
-        var hive = Template("Recommended - your gear");
+        var hive = Template("Recommended - Blue");
         var owned = SomeBeequips();
         foreach (var slot in hive.Slots) slot.Beequip = null;
         var win = HiveOptimizer.Optimize(hive, Data, new() { Iterations = 60, Restarts = 1, Threads = 2, ReassignBeequips = true, OwnedBeequips = owned });
@@ -238,7 +238,7 @@ public class GuidanceTests
     {
         Assert.All(["Pan Lid", "Charity Bracelet", "Beekeeper's Medal", "Shell Necklace"], id => Assert.False(Data.Beequips[id].Released));
         Assert.All(SomeBeequips(), x => Assert.True(Data.Beequips[x.Item.Id].Released));
-        var target = Template("Recommended - your gear");
+        var target = Template("Recommended - Blue");
         foreach (var slot in target.Slots) slot.Beequip = null;
         var hive = LayoutStore.Clone(target);
         foreach (var slot in target.Slots) slot.Beequip = BeequipBudget.TheoreticalMaximum(Data.Beequips["Shell Necklace"]);
@@ -247,7 +247,7 @@ public class GuidanceTests
         Assert.True(Offered(true));
     }
 
-    [Fact]
+    [PrivateFact(PrivateFiles.Gear)]
     public void RecommendedHiveKeepsToTheOwnedItems()
     {
         var hive = LayoutStore.Load(HiveFile("Recommended - your gear"));

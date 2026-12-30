@@ -31,12 +31,16 @@ Where your files are
   Everything else: %LOCALAPPDATA%\HiveCalculator
                    (settings, My beequips, reports, a copy after a crash)
   Help, About opens both folders. The save before the last one is kept as .bak.
-  Nothing is sent anywhere. Only if you set up Discord yourself, the program
+  Update checks ask GitHub about the latest release. They send no player
+  files or hive details. Turn them off under Help, Update automatically.
+  Only if you set up Discord yourself, the program
   reads your reports from the channel you name.
 
 How to update
-  Close the program, unpack the new zip and start it from there. The old
-  program folder can go. Your files are not in it.
+  Use Help, Check for updates to check now. When an update is ready, it
+  installs after you close the program. Use Restart now to reopen it right
+  away. If the folder cannot be updated, open the release page, unpack the
+  new zip into its own folder and start it from there.
 
 How to remove it
   Delete the program folder and the two folders above.

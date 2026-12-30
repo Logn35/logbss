@@ -8,7 +8,7 @@ public class TokenPickupTests
     [Fact]
     public void OldLayoutsDefaultToNoExternalCloudsNoDrivesAndCalibratedFlowers()
     {
-        var hive = Template("Old recommendation");
+        var hive = LayoutStore.Load(Path.Combine(Examples, "Guide - Baseline Blue (bare minimum).hive.json"));
         Assert.Equal(0, hive.Scenario.CloudShare);
         Assert.Equal(0, hive.Scenario.MapCorruptionShare);
         Assert.Equal(0.5, hive.Scenario.DupedCollectShare);

@@ -6,11 +6,12 @@ namespace HiveCalc.Tests;
 public class HiveChangeTests
 {
     private const string Mine = "Recommended - your gear";
+    private static HiveLayout Example() => Template(File.Exists(Path.Combine(Real, PrivateFiles.Gear)) ? Mine : "Recommended - Blue");
 
     [Fact]
     public void AnEditOfManyBeesIsOneUndoStep()
     {
-        var hive = Template(Mine);
+        var hive = Example();
         var history = new HiveHistory();
         history.Reset(hive);
         string start = history.Current;
@@ -47,7 +48,7 @@ public class HiveChangeTests
     [Fact]
     public void AMutationWithoutAValueGetsTheAverageRoll()
     {
-        var hive = Template(Mine);
+        var hive = Example();
         HiveEdits.Level(hive, Data, [0, 1], 20);
         HiveEdits.Mutate(hive, Data, [0, 1], "AttackMul");
         var (low, high) = Data.Mutations["AttackMul"].Range(20);
@@ -59,7 +60,7 @@ public class HiveChangeTests
     [Fact]
     public void AnySubsetOfChangesGivesItsOwnHiveAndHoney()
     {
-        var before = Template(Mine);
+        var before = Example();
         var after = LayoutStore.Clone(before);
         int[] slots = [0, 5, 10];
         HiveEdits.Place(after, Data, slots, "Bumble", true, 20);
@@ -80,7 +81,7 @@ public class HiveChangeTests
     [Fact]
     public void ASwapIsOneGroupAndAnUnrelatedChangeIsItsOwn()
     {
-        var before = Template(Mine);
+        var before = Example();
         var after = LayoutStore.Clone(before);
         int a = Array.FindIndex(before.Slots, s => s.Bee == "Tabby"), b = Array.FindIndex(before.Slots, s => s.Bee == "Buoyant");
         int c = Array.FindLastIndex(before.Slots, s => s.Bee == "Buoyant");
@@ -95,7 +96,7 @@ public class HiveChangeTests
         foreach (var g in groups) Assert.Equal(1, HiveChanges.Mix(before, after, g.Slots).Slots.Count(s => s.Bee == "Tabby"));
     }
 
-    [Fact]
+    [PrivateFact(PrivateFiles.Gear)]
     public void BeesOfANewComboAreOneGroup()
     {
         var before = Template(Mine);
@@ -112,7 +113,7 @@ public class HiveChangeTests
         if (groups.Count == 1) Assert.Equal(best.Honey / HoneyAnalysis.Honey(before, Data) - 1, adds[0], 9);
     }
 
-    [Fact]
+    [PrivateFact(PrivateFiles.Gear)]
     public void ChangesThatAddNothingAreTakenBackUnlessThePlayerAskedForThem()
     {
         var before = Template(Mine);
@@ -126,7 +127,7 @@ public class HiveChangeTests
         Assert.Equal([free], HiveChanges.Slots(before, kept));
     }
 
-    [Fact]
+    [PrivateFact(PrivateFiles.Gear)]
     public void BeesThatKeepTheirPlaceCostOneNewBeePerSlot()
     {
         var before = Template(Mine);

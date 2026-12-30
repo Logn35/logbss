@@ -25,6 +25,7 @@ public sealed class PlayerFiles
 
     public string Hives { get; }
     public string Settings { get; }
+    public string Updates => Path.Combine(Settings, "updates");
     public string Recent => Path.Combine(Settings, "recent.txt");
     public string Panes => Path.Combine(Settings, "panes.txt");
     /// <summary>The stats the player keeps beside the hive.</summary>

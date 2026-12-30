@@ -24,5 +24,6 @@
 
   <ItemGroup>
     <None Include="Layouts\**\*.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\report-*.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

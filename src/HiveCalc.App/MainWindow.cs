@@ -57,6 +57,11 @@ internal sealed partial class MainWindow : Form
         MainMenuStrip = menu;
         var footer = new StatusStrip { ShowItemToolTips = true };
         footer.Items.AddRange([status, unfilled, count, summary, warningCount]);
+        if (checkUpdates != null)
+        {
+            footer.Items.AddRange([updateStatus, updateAction]);
+            updateAction.Click += (_, _) => updateClick?.Invoke();
+        }
         hivePanel = BuildHive();
         comboFrame = BuildHiveCombos();
         tabs.Tab("Bees", beesPage = BuildBees()).Padding = new Padding(2);
@@ -82,6 +87,7 @@ internal sealed partial class MainWindow : Form
         };
         FormClosed += (_, _) =>
         {
+            closedForUpdate = true;
             foreach (var dialog in kept.Values) dialog.Dispose();
             revision++;
             combosPending?.Cancel();

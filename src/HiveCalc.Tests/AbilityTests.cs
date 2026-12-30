@@ -300,7 +300,7 @@ public class AbilityTests
     [Fact]
     public void HoneydayComparisonRetainsBoostAndCustomBonusWarnings()
     {
-        var layout = Template("Recommended - your gear");
+        var layout = Template("Recommended - Blue");
         Assert.Empty(Honeyday.ComparisonWarnings(Honeyday.Compare(layout, Data)));
         layout.Buffs["field_boost"] = new() { Amount = 4 };
         layout.Custom.Add(new() { Source = "Honeyday week", Stat = "Pollen", Op = EffectOp.Mul, Value = 1.25 });
@@ -312,7 +312,7 @@ public class AbilityTests
         Assert.All(Honeyday.Compare(layout, Data), row => Assert.False(row.UnknownBalloonGrowth));
     }
 
-    [Fact]
+    [PrivateFact(PrivateFiles.Gear)]
     public void WeekendMutationSearchOnlyKeepsAnEligibleBeequip()
     {
         var layout = Template("Recommended - your gear");

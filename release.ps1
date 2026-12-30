@@ -1,9 +1,14 @@
 # Builds release\HiveCalculator-<version>.zip, which runs on a PC without .NET. Fails if anything private is in it.
 [CmdletBinding()]
-param()
+param([switch]$Draft)
 
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
+if (!$Draft) {
+    $changed = git -C $root status --porcelain --untracked-files=no
+    if ($LASTEXITCODE -ne 0) { throw 'Could not check the Git working tree.' }
+    if ($changed) { throw 'Tracked files have uncommitted changes. Use -Draft for a test zip.' }
+}
 $release = Join-Path $root 'release'
 $stage = Join-Path $release 'stage'
 $folder = Join-Path $stage 'Hive Calculator'
@@ -12,11 +17,21 @@ $version = ([xml](Get-Content -LiteralPath (Join-Path $root 'src\Directory.Build
 $game = Get-Content -LiteralPath (Join-Path $root 'data\version.json') -Raw | ConvertFrom-Json
 if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'No version number in src\Directory.Build.props.' }
 
-if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
+function Remove-Stage {
+    $resolvedStage = (Resolve-Path -LiteralPath $stage).Path
+    if ($resolvedStage -ne [IO.Path]::GetFullPath((Join-Path $root 'release\stage')) -or
+        ((Get-Item -LiteralPath $release).Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+        ((Get-Item -LiteralPath $stage).Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'Unexpected release staging folder.' }
+    Remove-Item -LiteralPath $resolvedStage -Recurse -Force
+}
+if ((Test-Path -LiteralPath $release) -and ((Get-Item -LiteralPath $release).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+    throw 'Unexpected release folder.'
+}
+if (Test-Path -LiteralPath $stage) { Remove-Stage }
 New-Item -ItemType Directory -Force -Path $folder | Out-Null
 
 Write-Output "Building version $version..."
-dotnet publish $app -c Release -r win-x64 --self-contained true `
+dotnet publish $app -c Release -r win-x64 --self-contained true -m:4 -p:UpdateReleaseBuild=true `
     -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true `
     -p:DebugType=None -p:DebugSymbols=false "-p:PathMap=$root=/hive" -p:SatelliteResourceLanguages=en -o $folder
 if ($LASTEXITCODE -ne 0) { throw 'Publishing Hive Calculator failed.' }
@@ -44,11 +59,11 @@ foreach ($name in 'README.txt', 'CREDITS.txt') {
 }
 
 $zip = Join-Path $release "HiveCalculator-$version.zip"
-$draft = Join-Path $stage 'draft.zip'
+$stagedZip = Join-Path $stage 'draft.zip'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
-[IO.Compression.ZipFile]::CreateFromDirectory($folder, $draft, [IO.Compression.CompressionLevel]::Optimal, $true)
+[IO.Compression.ZipFile]::CreateFromDirectory($folder, $stagedZip, [IO.Compression.CompressionLevel]::Optimal, $true)
 
-& (Join-Path $root 'packaging\check-release.ps1') -Zip $draft -Root $root
-Move-Item -LiteralPath $draft -Destination $zip -Force
-Remove-Item -LiteralPath $stage -Recurse -Force
+& (Join-Path $root 'packaging\check-release.ps1') -Zip $stagedZip -Root $root
+Move-Item -LiteralPath $stagedZip -Destination $zip -Force
+Remove-Stage
 Write-Output "Ready: $zip, $([math]::Round((Get-Item -LiteralPath $zip).Length / 1MB)) MB"

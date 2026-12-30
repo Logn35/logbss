@@ -9,7 +9,7 @@ namespace HiveCalc.App;
 
 internal static class Program
 {
-    internal static readonly string Root = FindRoot();
+    internal static string Root => root.Value;
     internal static string Data => Path.Combine(Root, "data");
     internal static string Examples => Path.Combine(Root, "examples");
     /// <summary>Everything of the player. The checks point it at an empty folder.</summary>
@@ -19,6 +19,7 @@ internal static class Program
 
     internal static MainWindow? Window { get; set; }
     private static bool failing;
+    private static readonly Lazy<string> root = new(FindRoot);
 
     private static string FindRoot()
     {
@@ -31,6 +32,8 @@ internal static class Program
     [STAThread]
     private static int Main(string[] args)
     {
+        if (args.FirstOrDefault() == "--update-self-check") return UpdateRuntime.CheckCandidate(args);
+        if (args.FirstOrDefault() == "--update-install") return UpdateRuntime.Install(args);
         ApplicationConfiguration.Initialize();
         Application.SetDefaultFont(SystemFonts.MessageBoxFont!);
         bool capture = args.FirstOrDefault() == "--screenshot";
@@ -44,6 +47,30 @@ internal static class Program
         else Files = PlayerFiles.Inside(Path.Combine(Path.GetTempPath(), "hive-calculator-pictures"));
         try
         {
+            Version? updated = null;
+            string? updateNote = null;
+            FileStream? lease = null;
+            if (!capture && UpdateRuntime.Service.Enabled)
+            {
+                try
+                {
+                    lease = UpdateRuntime.Open(args, out updated, out updateNote, out bool relaunched);
+                    if (relaunched) { lease.Dispose(); return 0; }
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or System.Text.Json.JsonException)
+                {
+                    // For example README.txt was deleted: go on without updates.
+                    UpdateRuntime.Paused = !UpdateRuntime.Unfinished;
+                    if (!UpdateRuntime.Paused)
+                    {
+                        if (MessageBox.Show("Could not check or recover the installation. Open the release page for a fresh copy?",
+                            "Hive Calculator", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+                            UpdateRuntime.OpenPage(UpdateRuntime.Service.ReleasesPage);
+                        return 1;
+                    }
+                }
+            }
+            using var installation = lease;
             if (!Directory.Exists(Data))
                 throw new DirectoryNotFoundException("The folder \"data\" is missing. Unpack the whole zip first, then start the program from the unpacked folder.");
             using var engine = new Engine();
@@ -76,7 +103,9 @@ internal static class Program
             {
                 if (moved != null) MessageBox.Show(moved, "Hive Calculator", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 window.Start(args.FirstOrDefault());
+                window.Shown += (_, _) => window.StartUpdates(updated, updateNote);
                 Application.Run(window);
+                window.InstallOnExit();
             }
             return 0;
         }

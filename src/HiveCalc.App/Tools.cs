@@ -8,16 +8,16 @@ internal sealed partial class MainWindow
     private void WhatMatters()
     {
         CommitEdits();
-        using var dialog = Dialog("What I would lose without", 760, 550);
+        using var dialog = Dialog("Removal impact", 760, 550);
         var layout = LayoutStore.Clone(doc);
-        var list = new ReportList(("Without", 330), ("Honey per hour", 125), ("Loss", 115), ("Loss %", 90));
+        var list = new ReportList(("Removed", 330), ("Honey per hour", 125), ("Loss", 115), ("Loss %", 90));
         var note = Label("");
         static string Plain(HoneyChange r) => r.Group switch
         {
             "Remove beequip" => r.Name + " (beequip)",
-            "Remove mutations" => r.Name == "All" ? "All mutations" : r.Name + " (its mutations)",
-            "Remove gifted" => r.Name == "All" ? "All gifts" : r.Name + " being gifted",
-            "Replace with Diamond" => r.Name + " Bee, a Diamond Bee in its place",
+            "Remove mutations" => r.Name == "All" ? "All mutations" : r.Name + " (mutations)",
+            "Remove gifted" => r.Name == "All" ? "All gifted bonuses" : r.Name + " (gifted)",
+            "Replace with Diamond" => r.Name + " Bee (replaced with Diamond Bee)",
             _ => r.Group + " " + r.Name
         };
         RunOnShow(dialog, note, async token =>
@@ -25,7 +25,7 @@ internal sealed partial class MainWindow
             var rows = await Task.Run(() => HoneyAnalysis.WhatMattersMost(layout, Data, "honeyIndex", token), token);
             if (token.IsCancellationRequested) return;
             list.Rows(rows.Select((r, i) => new ReportRow(i.ToString(), [Plain(r), Number(r.After), Delta(r.Delta, "number"), Delta(r.Fraction, "%")])));
-            note.Text = rows.Count == 0 ? "This hive has nothing to remove." : $"Now {Number(rows[0].Before)} honey per hour. Each row changes one thing.";
+            note.Text = rows.Count == 0 ? "This hive has nothing to remove." : $"Current: {Number(rows[0].Before)} honey per hour. Each row is a separate change.";
         });
         dialog.Controls.Add(Stack((note, 0), (list.WholeRows(), 100), (Flow(Button("Close", dialog.Close)), 0)));
         ShowTool(dialog);
@@ -40,13 +40,13 @@ internal sealed partial class MainWindow
         var suite = new LinkLabel { Text = $"Part of {ProgramNames.Suite}, tools for Bee Swarm Simulator.", AutoSize = true };
         suite.Links.Add("Part of ".Length, ProgramNames.Suite.Length);
         suite.LinkClicked += (_, _) => UpdateRuntime.OpenPage(UpdateRuntime.Service.RepositoryPage);
-        var text = Label($"For Bee Swarm Simulator, game of {day(Data.GameDate)}\r\nGame data last changed {day(Data.DataVersion)}\r\n\r\nHoney numbers: {char.ToLowerInvariant(Tuning.Default[0]) + Tuning.Default[1..]}\r\n\r\n" +
-            "Made by players, not by the makers of the game. The game and its pictures belong to their owner.");
+        var text = Label($"For the Bee Swarm Simulator version of {day(Data.GameDate)}\r\nGame data last changed {day(Data.DataVersion)}\r\n\r\nHoney numbers: {char.ToLowerInvariant(Tuning.Default[0]) + Tuning.Default[1..]}\r\n\r\n" +
+            "Made by players and not affiliated with the makers of the game. The game and its pictures belong to their owner.");
         text.MaximumSize = new Size(dialog.Px(425), 0);
         text.Anchor = AnchorStyles.Top | AnchorStyles.Left;
         var close = Button("Close", dialog.Close);
         dialog.AcceptButton = dialog.CancelButton = close;
-        void Outside(string target) { try { OpenOutside(target); } catch (Exception ex) { Error("Could not open it.", ex); } }
+        void Outside(string target) { try { OpenOutside(target); } catch (Exception ex) { Error("Could not open the folder.", ex); } }
         dialog.Controls.Add(Stack((name, 0), (suite, 0), (text, 100), (Flow(Button("My hives folder", () => Outside(HivesFolder())), Button("Settings folder", () =>
         {
             try { Directory.CreateDirectory(Program.Files.Settings); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
@@ -66,7 +66,7 @@ internal sealed partial class MainWindow
             var after = engine.Calculate(doc);
             using var dialog = Dialog("Compare hives");
             var list = new ReportList(("Result or stat", 265), ("Other hive", 140), ("This hive", 140), ("Change", 130));
-            var changedOnly = Check("Only differences", true);
+            var changedOnly = Check("Differences only", true);
             void Populate()
             {
                 var main = new[] { "honeyIndex", "capacity", "fill", "convertMinutes", "bestGatherMinutes" }
@@ -83,7 +83,7 @@ internal sealed partial class MainWindow
             }
             changedOnly.CheckedChanged += (_, _) => Populate();
             Populate();
-            var use = Button("Keep comparing in the main window", () =>
+            var use = Button("Compare in main window", () =>
             {
                 otherHive = before;
                 otherName = other.Name;
@@ -96,7 +96,7 @@ internal sealed partial class MainWindow
                 (list.WholeRows(), 100), (Flow(changedOnly, use, Button("Close", dialog.Close)), 0)));
             ShowTool(dialog);
         }
-        catch (Exception ex) { Error("Could not compare the layouts.", ex); }
+        catch (Exception ex) { Error("Could not compare the hives.", ex); }
     }
 
     private void Analyse(bool swap)
@@ -154,11 +154,11 @@ internal sealed partial class MainWindow
             box.Text =
                 "Most stats use (base + flat) × (1 + percent bonus) × multipliers.\r\n" +
                 "Click a result to see where it comes from. \"Details...\" shows the calculation.\r\n" +
-                "A bee can take part in one active combo. The same combo counts once.\r\n" +
-                "Honey per hour is an estimate to compare hives with. Real honey may differ.\r\n\r\n" +
-                "What the number rests on\r\n" + Tuning.Basis(doc.Scenario) +
+                "A bee can be part of only one active combo. Each combo counts once.\r\n" +
+                "Honey per hour is an estimate for comparing hives. Actual honey may differ.\r\n\r\n" +
+                "Basis of the estimate\r\n" + Tuning.Basis(doc.Scenario) +
                 (Tuning.Checked(doc, Data) || doc.Scenario.OwnAdjustment == null && doc.Scenario.ActiveAdjustment().Field != null ? "" : " " + Tuning.NotChecked) +
-                " Differences between two hives are surer than the number itself. Hourly reports adjust one field at a time.\r\n\r\n" +
+                " Differences between two hives are more reliable than the number itself. Hourly reports calibrate one field at a time.\r\n\r\n" +
                 string.Join("\r\n\r\n", engine.Calculate(doc).Metrics.Where(m => m.Id != "honeyPerHour")
                     .OrderByDescending(m => m.Group == "Macro cycle").Select(m => $"{PlainName(m)}\r\n{ComboNames(m.Explanation)}"));
             box.SelectionStart = 0;

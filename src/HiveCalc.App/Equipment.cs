@@ -9,7 +9,7 @@ internal sealed partial class MainWindow
     private readonly Dictionary<string, ComboBox> gearBoxes = [];
     private readonly TextBox gearDetails = Details();
     private readonly ReportList amuletList = new(("Amulet", 90), ("Type", 200)) { AccessibleName = "Amulets", VisibleRows = 7 };
-    private readonly ComboBox amuletType = Pick(190), amuletFill = Pick(110, "My values", "Low", "Average", "Best");
+    private readonly ComboBox amuletType = Pick(190), amuletFill = Pick(110, "Custom", "Low", "Average", "Best");
     private readonly DataGridView amuletGrid = Grid(">Stat", "+Value");
     private readonly FlowLayoutPanel passives = Flow();
     private readonly ContextMenuStrip otherPassives = new();
@@ -60,7 +60,7 @@ internal sealed partial class MainWindow
     }
     private void SayLost(IEnumerable<BuffDef> lost)
     {
-        notice = (current, "Switched off: " + string.Join(", ", lost.Select(b => $"{b.Name} (needs {Equipped.Needs(b, Data)})")));
+        notice = (current, "Turned off: " + string.Join(", ", lost.Select(b => $"{b.Name} (requires {Equipped.Needs(b, Data)})")));
         status.Text = notice.Text;
     }
 
@@ -102,7 +102,7 @@ internal sealed partial class MainWindow
                 .Concat(Lines(g.Passive)).Concat(Lines(g.Tool)).Concat(Lines(g.Sprinkler))));
         foreach (var (slot, box) in gearBoxes)
         {
-            string text = Data.Gear.GetValueOrDefault(doc.Gear.GetValueOrDefault(slot) ?? "") is { } g ? string.Join(", ", g.Effects.Select(Description)) : "Nothing chosen";
+            string text = Data.Gear.GetValueOrDefault(doc.Gear.GetValueOrDefault(slot) ?? "") is { } g ? string.Join(", ", g.Effects.Select(Description)) : "None selected";
             scenarioHelp.SetToolTip(box, text);
         }
         gearDetails.Text = string.Join("\r\n\r\n", sections);
@@ -152,7 +152,7 @@ internal sealed partial class MainWindow
                     kind.Max ?? kind.Value, kind.Step ?? 0) });
             Sync(() => amuletGrid[1, i].Value = Amount(c.Stats[i].Value, kind.Op));
         };
-        amuletFill.AccessibleName = "Fill with";
+        amuletFill.AccessibleName = "Preset";
         amuletFill.SelectionChangeCommitted += (_, _) =>
         {
             int preset = amuletFill.SelectedIndex - 1;
@@ -160,12 +160,12 @@ internal sealed partial class MainWindow
             Change(() => c.Stats = Enumerable.Range(0, c.Stats.Count).Select(i => Roll(Template(d, c, i), preset)).ToList());
             Sync(RefreshAmulets);
         };
-        return Group("Amulets", Stack((amuletList, 0), (Fields(("Type", Line(amuletType)), ("Fill with", Line(amuletFill, Button("Details...", AmuletDetails)))), 0), (amuletGrid, 100), (passives, 0)));
+        return Group("Amulets", Stack((amuletList, 0), (Fields(("Type", Line(amuletType)), ("Preset", Line(amuletFill, Button("Details...", AmuletDetails)))), 0), (amuletGrid, 100), (passives, 0)));
     }
 
     private void AmuletDetails() => DetailsDialog("Amulets", string.Join("\r\n\r\n", doc.Amulets.Values.Select(a => (Choice: a, Def: Data.Amulets.GetValueOrDefault(a.Id))).Where(a => a.Def != null)
         .Select(a => string.Join("\r\n", new[] { a.Def!.Name }.Concat(a.Choice.Stats.Select((s, i) => Template(a.Def, a.Choice, i) is var t ?
-            $"{RollLabel(s)}   {Amount(s.Value, s.Op)}   (lowest {Amount(t.Min ?? t.Value, t.Op)}, highest {Amount(t.Max ?? t.Value, t.Op)})" : "")).Concat(a.Choice.Passives)))));
+            $"{RollLabel(s)}   {Amount(s.Value, s.Op)}   (minimum {Amount(t.Min ?? t.Value, t.Op)}, maximum {Amount(t.Max ?? t.Value, t.Op)})" : "")).Concat(a.Choice.Passives)))));
 
     private void TogglePassive(string p)
     {
@@ -238,11 +238,11 @@ internal sealed partial class MainWindow
             }
             else (cell.ReadOnly, cell.DisplayStyle) = (true, DataGridViewComboBoxDisplayStyle.Nothing);
             cell.Value = now;
-            cell.ToolTipText = fixedStat ? "Every one of these amulets has it." : blank ? "Choose a stat to add it." : "";
+            cell.ToolTipText = fixedStat ? "This amulet always has this stat." : blank ? "Choose a stat to add." : "";
             if (blank) { amuletGrid[1, row].ReadOnly = true; continue; }
             var kind = Template(def, c, i);
             amuletGrid[1, row].Value = Amount(c.Stats[i].Value, kind.Op);
-            amuletGrid[1, row].ToolTipText = $"Lowest {Amount(kind.Min ?? kind.Value, kind.Op)}, highest {Amount(kind.Max ?? kind.Value, kind.Op)}";
+            amuletGrid[1, row].ToolTipText = $"Minimum {Amount(kind.Min ?? kind.Value, kind.Op)}, maximum {Amount(kind.Max ?? kind.Value, kind.Op)}";
             amuletGrid[1, row].ReadOnly = kind.Min == kind.Max;
         }
         amuletGrid.ClearSelection();
@@ -264,7 +264,7 @@ internal sealed partial class MainWindow
             otherPassives.Items.Add(item);
         }
         Button others = null!;
-        others = Button("Others...", () => otherPassives.Show(others, new Point(0, others.Height)));
+        others = Button("More", () => otherPassives.Show(others, new Point(0, others.Height)));
         passives.Controls.Add(others);
     }
 }

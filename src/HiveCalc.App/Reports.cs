@@ -31,7 +31,7 @@ internal sealed partial class MainWindow
 
     private static string Corrections(Scenario s) =>
         (s.OwnAdjustment is { Hours: not 0 } ? $"{s.Field}. " : "") +
-        $"{Tuning.Basis(s)} Tokens picked up ×{s.PickupCorrection:0.###}, pollen ×{s.PollenCorrection:0.###}, conversion ×{s.ConversionEfficiency:0.###}";
+        $"{Tuning.Basis(s)} Token pickup ×{s.PickupCorrection:0.###}, pollen ×{s.PollenCorrection:0.###}, conversion ×{s.ConversionEfficiency:0.###}";
 
     private bool Corrected => doc.Scenario.OwnAdjustment != null;
 
@@ -69,10 +69,10 @@ internal sealed partial class MainWindow
     {
         // The choice is stored by path, so the hive needs a file.
         if (file == null && !Save(true)) return false;
-        using var dialog = Dialog("I use this hive now", 380, 170);
+        using var dialog = Dialog("Set as current hive", 380, 170);
         var since = new DateTimePicker { Format = DateTimePickerFormat.Custom, CustomFormat = "d MMM yyyy   HH:mm", AccessibleName = "Since",
             Value = DateTime.Now, Width = dialog.Px(170), Anchor = AnchorStyles.Left };
-        var words = Label($"Reports from this moment on belong to {doc.Name}.");
+        var words = Label($"Reports from this time on are assigned to {doc.Name}.");
         words.MaximumSize = new Size(dialog.Px(345), 0);
         var ok = Button("OK", () => { });
         ok.DialogResult = DialogResult.OK;
@@ -90,15 +90,17 @@ internal sealed partial class MainWindow
         using var dialog = Dialog("Hourly reports", 1060, 660);
         var list = new CheckedListBox { Dock = DockStyle.Fill, IntegralHeight = false, CheckOnClick = false, HorizontalScrollbar = true, AccessibleName = "Reports" };
         var grid = Grid("From the report", "+Value");
-        grid.Columns[0].FillWeight = 170;
-        var results = new ReportList(("Measure", 165), ("Calculator", 85), ("Report", 72), ("Spread", 75), ("Too high", 78), ("Sure?", 105));
-        var tunings = new ReportList(("Hour", 100), ("Honey now", 85), ("Stacks now", 85));
+        grid.Columns[0].FillWeight = 120;
+        grid.Columns[1].FillWeight = 116;
+        var results = new ReportList(("Measure", 158), ("Calculator", 96), ("Report", 72), ("Spread", 75), ("Error", 72), ("Conclusive", 107));
+        var tunings = new ReportList(("Hour", 100), ("Honey error", 85), ("Stack error", 85));
         var which = Combo();
-        which.Items.AddRange(["Ticked hours in one field", "Only the selected hour"]);
+        which.Items.AddRange(["Selected hours in one field", "Highlighted hour only"]);
         which.SelectedIndex = 0;
         var corrections = Label("");
         var note = Label("");
         var summaryNote = Label("");
+        summaryNote.Name = "reportSummary";
         var inUse = Label("");
         var show = new TabControl { Dock = DockStyle.Fill };
         // A message that has to survive the next comparison.
@@ -115,10 +117,10 @@ internal sealed partial class MainWindow
         HourlyReport? Selected() => list.SelectedIndex >= 0 ? shown[list.SelectedIndex] : null;
         List<HourlyReport> Used() => which.SelectedIndex == 1 ? (Selected() is { UseAsHour: true } one ? [one] : []) :
             [.. list.CheckedIndices.Cast<int>().Select(i => shown[i]).Where(r => r.UseAsHour)];
-        string Unsaved() => reportsUnreadable ? "The typed reports of this hive could not be read. New ones are not saved." :
-            file == null && reports.Count > 0 ? "Save the hive to keep its typed reports." : "";
-        string Title(HourlyReport r) => HourName(r) + (r.IsPartSession ? "  part session" : "") + (r.HiveChanged == true ? "  hive changed" : "") +
-            (r.Unread?.Count > 0 ? $"  {r.Unread.Count} not read" : "") + (r.Layout == null && r.HiveChanged != true && Library.Has(r) && Library.Hives.Count > 0 ? "  no hive" : "");
+        string Unsaved() => reportsUnreadable ? "Could not read the manually entered reports for this hive. New ones will not be saved." :
+            file == null && reports.Count > 0 ? "Save the hive to keep its manually entered reports." : "";
+        string Title(HourlyReport r) => HourName(r) + (r.IsPartSession ? "  partial session" : "") + (r.HiveChanged == true ? "  hive changed" : "") +
+            (r.Unread?.Count > 0 ? $"  {r.Unread.Count} unread" : "") + (r.Layout == null && r.HiveChanged != true && Library.Has(r) && Library.Hives.Count > 0 ? "  no hive assigned" : "");
 
         var paste = Button("Paste picture", () => { });
         var open = Button("Open picture...", () => { });
@@ -128,10 +130,10 @@ internal sealed partial class MainWindow
         var picture = Button("Show picture", () => { });
         var reportField = Button("Field...", () => { });
         var fieldName = Label("");
-        var adjust = Button("Adjust the calculator to my reports", () => { });
-        var reset = Button("Undo the adjustment", () => { });
-        var use = Button("I use this hive now...", () => { });
-        var undoUse = Button("Take back", () => { });
+        var adjust = Button("Calibrate from reports", () => { });
+        var reset = Button("Reset calibration", () => { });
+        var use = Button("Set as current hive...", () => { });
+        var undoUse = Button("Undo", () => { });
 
         int hourRow = grid.Rows.Add(ReportPicture.StartField, "");
         foreach (var group in ReportField.All.GroupBy(f => f.Group))
@@ -160,8 +162,8 @@ internal sealed partial class MainWindow
             fieldName.Text = Selected() is { } hour ? hour.Field ?? "Field not set" : "";
             undoUse.Visible = Library.Hives.Count > 0;
             int others = Library.Reports.Count - Library.Reports.Count(shown.Contains);
-            inUse.Text = (Library.Hives.Count == 0 ? "Tell the program which hive you use, then every report goes to its hive." :
-                $"In use since {Library.Hives[^1].From:d MMM HH:mm}: {Library.Hives[^1].Name}.") + (others > 0 ? $" {others} report{(others == 1 ? "" : "s")} of other hives not shown." : "");
+            inUse.Text = (Library.Hives.Count == 0 ? "Set your hive so that reports are assigned to the right one." :
+                $"In use since {Library.Hives[^1].From:d MMM HH:mm}: {Library.Hives[^1].Name}.") + (others > 0 ? $" {others} report{(others == 1 ? "" : "s")} for other hives not shown." : "");
         }
         async void Compare()
         {
@@ -190,20 +192,20 @@ internal sealed partial class MainWindow
             double? other = graphs.Average(g => g.OtherMinutesInHour);
             summaryNote.Text = (mixed ? $"{layout.Scenario.Field} only. " : "") +
                 (lost > 0 ? $"{lost} of {lost + bags.Sum(g => g.BagsHome!.Value)} bags lost. " : "") +
-                (other >= 10 ? $"{other:0.#} other min/h. " : "") + "Not yet means too few hours.";
+                (other >= 10 ? $"{other:0.#} other min/h. " : "") + "\"Not yet\" means there are too few hours.";
             results.Rows(rows.Select(r => new ReportRow(r.Id, [r.Name, Value(r.Predicted, r.Format), Value(r.Measured, r.Format),
                 r.Spread is double s ? "±" + Value(s, r.Format) : "", double.IsNaN(r.Ratio) ? "" : (r.Ratio - 1).ToString("+0%;-0%;0%"), r.Certain ? "Yes" : r.Predicted == r.Measured ? "" : "Not yet"],
                 Tip: $"{r.Name}, {r.Hours} hour{(r.Hours == 1 ? "" : "s")}\r\nCalculator {Value(r.Predicted, r.Format, true)}\r\nReport {Value(r.Measured, r.Format, true)}" +
-                    (r.Certain ? "" : "\r\nThe difference is within what hours normally differ. Too few hours to tell."), Inactive: !r.Certain)), ordered: true);
+                    (r.Certain ? "" : "\r\nThe difference is within the normal variation between hours. Too few hours to be conclusive."), Inactive: !r.Certain)), ordered: true);
             tunings.Rows(fits.Select(f => new ReportRow(f.Report.Id, [HourName(f.Report), Off(f.Own.Honey), Around(f.Own.Stacks)],
-                Tip: "Honey per working minute when known, otherwise per hour. Stacks: typical miss of the token rates.")), ordered: true);
+                Tip: "Honey per working minute when known, otherwise per hour. Stacks: typical error of the token rates.")), ordered: true);
             var unread = Selected()?.Unread?.Count ?? 0;
-            note.Text = tell.Length > 0 ? tell : shown.Count == 0 ? "Paste an hourly report picture of Revolution Macro with Ctrl+V, or drop one here. For another macro press New and type the values in." :
-                Selected()?.IsPartSession == true ? "Part session. Only complete hours count towards comparisons and adjustments." :
-                Selected()?.HiveChanged == true ? "The hive changed during this hour, so it is not compared." :
-                used.Any(r => string.IsNullOrWhiteSpace(r.Field)) ? "Set the field of each hour before adjusting." :
-                unread > 0 ? "Yellow values could not be read. Look at the picture and type them in." :
-                Selected()?.Doubtful?.Count > 0 ? "Yellow values do not fit the rest of the picture. Point at them to see why." : Unsaved();
+            note.Text = tell.Length > 0 ? tell : shown.Count == 0 ? "Paste (Ctrl+V) or drop a Revolution Macro hourly report picture here. For other macros, click New and enter the values." :
+                Selected()?.IsPartSession == true ? "Partial session. Only complete hours are used for comparison and calibration." :
+                Selected()?.HiveChanged == true ? "The hive changed during this hour, so the hour is not compared." :
+                used.Any(r => string.IsNullOrWhiteSpace(r.Field)) ? "Set the field of each hour before calibrating." :
+                unread > 0 ? "Yellow values could not be read. Check the picture and enter them." :
+                Selected()?.Doubtful?.Count > 0 ? "Yellow values do not match the rest of the picture. Point to one to see why." : Unsaved();
             tell = "";
         }
         static string Off(double? log) => log is double v ? (Math.Exp(v) - 1).ToString("+0%;-0%;0%") : "";
@@ -224,7 +226,7 @@ internal sealed partial class MainWindow
                 string? doubt = report?.Doubtful?.GetValueOrDefault(name);
                 cell.Style.BackColor = unread || doubt != null ? attention : Color.Empty;
                 cell.Style.ForeColor = unread || doubt != null ? attentionText : Color.Empty;
-                cell.ToolTipText = unread ? "Not readable in the picture." : doubt ?? "";
+                cell.ToolTipText = unread ? "Could not be read from the picture." : doubt ?? "";
             }
             filling = false;
         }
@@ -249,7 +251,7 @@ internal sealed partial class MainWindow
         {
             if (!Library.Has(report)) { reportsChanged = true; return; }
             try { Library.Save(report); }
-            catch (Exception ex) { Error("Could not store the report.", ex); }
+            catch (Exception ex) { Error("Could not save the report.", ex); }
         }
         bool AskField(HourlyReport report)
         {
@@ -265,7 +267,7 @@ internal sealed partial class MainWindow
             var cancel = Button("Cancel", () => { });
             cancel.DialogResult = DialogResult.Cancel;
             (ask.AcceptButton, ask.CancelButton) = (ok, cancel);
-            ask.Controls.Add(Stack((Label($"Where did you gather for {HourName(report)}?"), 0),
+            ask.Controls.Add(Stack((Label($"Which field did you gather in for {HourName(report)}?"), 0),
                 (Fields(("&Field", names)), 100), (Flow(ok, cancel), 0)));
             if (ask.ShowDialog(dialog) != DialogResult.OK) return false;
             report.Field = names.Text.Trim();
@@ -296,13 +298,13 @@ internal sealed partial class MainWindow
                     if (dialog.IsDisposed) return;
                     if (found.Page != ReportPage.Hour)
                     {
-                        said.Add(name + (found.Page == ReportPage.Other ? " is another page of the report. Only the page with honey and stacks is used." : " is not a complete hourly report of Revolution Macro. Other macros cannot be read. Press New and type the values in."));
+                        said.Add(name + (found.Page == ReportPage.Other ? " is a different report page. Only the page with honey and stacks can be used." : " is not a complete Revolution Macro hourly report. Pictures from other macros cannot be read. Click New and enter the values."));
                         continue;
                     }
                     var (result, report) = Library.Add(found, bytes, "picture");
                     last = report;
                     said.Add(HourName(report) + (result == ReportAdded.New ? " added." : result == ReportAdded.Completed ? " completed." : " is already in the list."));
-                    if (!ReportsOfThisHive().Contains(report)) said.Add($"It belongs to {report.Hive}.");
+                    if (!ReportsOfThisHive().Contains(report)) said.Add($"It is assigned to {report.Hive}.");
                 }
                 if (said.Count > 0) message = string.Join(" ", said.TakeLast(3)) is var text ? char.ToUpper(text[0]) + text[1..] : "";
             }
@@ -313,7 +315,7 @@ internal sealed partial class MainWindow
             if (grid.Rows.Cast<DataGridViewRow>().FirstOrDefault(r => r.Cells[1].Style.BackColor == attention) is { } first)
                 grid.FirstDisplayedScrollingRowIndex = Math.Max(0, first.Index - 3);
             bool attentionNeeded = last?.Unread?.Count > 0;
-            note.Text = attentionNeeded ? message + " Type in the yellow values." : message;
+            note.Text = attentionNeeded ? message + " Enter the yellow values." : message;
             tell = note.Text;
         }
 
@@ -342,7 +344,7 @@ internal sealed partial class MainWindow
                 {
                     time = new(time.Year, time.Month, time.Day, time.Hour, 0, 0);
                     if (!Library.Has(report)) { (report.Start, report.Id) = (time, ReportStore.IdOf(time)); reportsChanged = true; }
-                    else if (!Library.SetStart(report, time)) { MessageBox.Show(dialog, "There is already a report of that hour.", dialog.Text); }
+                    else if (!Library.SetStart(report, time)) { MessageBox.Show(dialog, "There is already a report for that hour.", dialog.Text); }
                 }
                 // Rebuilding the list from inside the grid's own event is not allowed.
                 dialog.BeginInvoke(() => Refill(report));
@@ -372,10 +374,10 @@ internal sealed partial class MainWindow
             filling = false;
             if (text.Length > 0 && !valid)
                 note.Text = field.Name.StartsWith("Bags ") ? "Enter a whole number of bags from 0 to 3600." :
-                    $"{grid[0, e.RowIndex].Value}: enter a number from 0" + (field.Max < 1e6 ? $" to {field.Max:0.##}." : ". K, M, B, T and Q are allowed.");
+                    $"{grid[0, e.RowIndex].Value}: enter a number from 0" + (field.Max < 1e6 ? $" to {field.Max:0.##}." : ". You can use K, M, B, T and Q.");
         };
 
-        void Paste() => Take(() => PicturesIn(Clipboard.GetDataObject()), "There is no picture on the clipboard.");
+        void Paste() => Take(() => PicturesIn(Clipboard.GetDataObject()), "The clipboard does not contain a picture.");
         paste.Click += (_, _) => Paste();
         dialog.KeyPreview = true;
         dialog.KeyDown += (_, e) =>
@@ -394,8 +396,8 @@ internal sealed partial class MainWindow
         };
         picture.Click += (_, _) => { if (Selected() is { } r && Library.PictureOf(r) is string path) OpenOutside(path); };
         reportField.Click += (_, _) => { if (Selected() is { } r && AskField(r)) Compare(); };
-        connect.Click += (_, _) => { SetUpDiscord(dialog); Buttons(); if (checkingInbox) note.Text = "Asking Discord..."; };
-        check.Click += (_, _) => { CheckInbox(byUser: true); Buttons(); note.Text = "Asking Discord..."; };
+        connect.Click += (_, _) => { SetUpDiscord(dialog); Buttons(); if (checkingInbox) note.Text = "Contacting Discord..."; };
+        check.Click += (_, _) => { CheckInbox(byUser: true); Buttons(); note.Text = "Contacting Discord..."; };
         void Arrived(string message)
         {
             if (!grid.IsCurrentCellInEditMode) Refill();
@@ -418,7 +420,7 @@ internal sealed partial class MainWindow
             grid.CancelEdit();
             if (Library.Has(report))
             {
-                if (MessageBox.Show(dialog, $"Delete the report of {HourName(report)} and its picture?", dialog.Text, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+                if (MessageBox.Show(dialog, $"Delete the report for {HourName(report)} and its picture?", dialog.Text, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
                 try { Library.Delete(report); }
                 catch (Exception ex) { Error("Could not delete the report.", ex); }
             }
@@ -440,11 +442,11 @@ internal sealed partial class MainWindow
             var used = selected.Where(r => ReportComparison.IsInField(r, current)).Select(Clone).ToList();
             if (used.Count == 0)
             {
-                tell = $"No ticked hours are in {current}.";
+                tell = $"No selected hours are in {current}.";
                 Compare();
                 return;
             }
-            if (used.Count != selected.Count && MessageBox.Show(dialog, $"Some hours are in another field. Use only {current}?",
+            if (used.Count != selected.Count && MessageBox.Show(dialog, $"Some selected hours are in other fields. Use only {current}?",
                 dialog.Text, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) { Compare(); return; }
             var token = cancellation.Token;
             Control[] inputs = [list, grid, which, paste, open, connect, check, add, import, delete, adjust, reset, use, undoUse, reportField];
@@ -461,8 +463,8 @@ internal sealed partial class MainWindow
                 string[] missing = [.. fit.Pickup == null ? ["token pickup (needs stacks)"] : Array.Empty<string>(),
                     .. fit.Pollen == null ? ["pollen (needs honey earned)"] : Array.Empty<string>(),
                     .. fit.Conversion == null ? ["conversion (needs honey while converting, minutes converting and a session of 2.5 hours)"] : Array.Empty<string>()];
-                message = fit.Hours == 0 ? "These hours have no values to adjust with." :
-                    missing.Length == 0 ? "" : "No fit for " + string.Join(", ", missing) + ".";
+                message = fit.Hours == 0 ? "These hours have no values to calibrate from." :
+                    missing.Length == 0 ? "" : "Could not calibrate " + string.Join(", ", missing) + ".";
             }
             catch (OperationCanceledException) { return; }
             catch (Exception ex) { message = ex.Message; }
@@ -473,10 +475,10 @@ internal sealed partial class MainWindow
         };
         reset.Click += (_, _) => { Correct(); Compare(); };
 
-        var left = Stack((Label("Tick hours to compare"), 0), (list, 100), (Flow(add, import, delete, picture), 0));
+        var left = Stack((Label("Select hours to compare"), 0), (list, 100), (Flow(add, import, delete, picture), 0));
         show.Tab("Calculator and reports", Stack((which, 0), (results.WholeRows(), 100), (summaryNote, 0)));
         show.Tab("Errors by hour", tunings.WholeRows());
-        var body = Table([22, 27, 51], [100]);
+        var body = Table([19, 30, 51], [100]);
         body.Controls.Add(left, 0, 0);
         body.Controls.Add(Stack((Flow(reportField, fieldName), 0), (grid, 100)), 1, 0);
         body.Controls.Add(show, 2, 0);
@@ -488,7 +490,7 @@ internal sealed partial class MainWindow
         try
         {
             Refill();
-            if (Library.Unreadable.Count > 0) note.Text = tell = "Not readable in the reports folder: " + string.Join(", ", Library.Unreadable.Take(3)) + ".";
+            if (Library.Unreadable.Count > 0) note.Text = tell = "Could not read in the reports folder: " + string.Join(", ", Library.Unreadable.Take(3)) + ".";
             ShowTool(dialog);
         }
         finally { InboxChecked -= Arrived; }

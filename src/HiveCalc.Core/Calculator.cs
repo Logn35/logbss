@@ -19,11 +19,12 @@ internal sealed partial class Calculation(HiveLayout layout, GameData data, stri
     internal CalcResult Run(bool scoreOnly = false, bool hourlyOnly = false)
     {
         result.Warnings.AddRange(data.LoadProblems);
-        if (layout.Notes?.EndsWith(LayoutStore.TuningReset, StringComparison.Ordinal) == true)
+        if (layout.Notes is { } notes && (notes.EndsWith(LayoutStore.TuningReset, StringComparison.Ordinal) ||
+            notes.EndsWith(LayoutStore.LegacyTuningReset, StringComparison.Ordinal)))
             result.Warnings.Add(LayoutStore.TuningReset);
-        if (Honeyday.EnteredTwice(layout)) result.Warnings.Add("Honeyday is on and also entered under Custom effects. It counts twice.");
+        if (Honeyday.EnteredTwice(layout)) result.Warnings.Add("Honeyday is on and also entered under Custom effects, so it counts twice.");
         else if (layout.Custom.Any(c => c.On && c.Source.Contains("Honeyday", StringComparison.OrdinalIgnoreCase)))
-            result.Warnings.Add("Honeyday is on through custom effects. The Field setting alone cannot turn it off.");
+            result.Warnings.Add("Honeyday is turned on by custom effects. The Honeyday setting alone cannot turn it off.");
         foreach (var match in ComboFinder.Find(layout, data, exclude: excludeCombo))
         {
             if (match.IsActive) result.Combos.Add(match);
@@ -110,7 +111,7 @@ internal sealed partial class Calculation(HiveLayout layout, GameData data, stri
         Dictionary<string, int> counts = [];
         int items = 0;
         if (layout.SlotCount is < 25 or > 50) result.Warnings.Add("Unlocked slot count should be 25 to 50.");
-        if (layout.BeequipLimit is < 11 or > 15) result.Warnings.Add("Beequip limit should be 11 to 15.");
+        if (layout.BeequipLimit is < 11 or > 15) result.Warnings.Add("Beequip slots should be 11 to 15.");
         for (int i = 0; i < layout.Slots.Length; i++)
         {
             var slot = layout.Slots[i];
@@ -163,6 +164,6 @@ internal sealed partial class Calculation(HiveLayout layout, GameData data, stri
                     label, "Beequip", i));
             }
         }
-        if (items > layout.BeequipLimit) result.Warnings.Add($"Total beequips {items} exceed the allowed {layout.BeequipLimit}.");
+        if (items > layout.BeequipLimit) result.Warnings.Add($"Total beequips: {items}. Only {layout.BeequipLimit} beequip slots are available.");
     }
 }

@@ -8,18 +8,18 @@ namespace HiveCalc.App;
 /// <summary>All combos with their honey, and the chosen one shown in the hive before it goes in.</summary>
 internal sealed partial class MainWindow
 {
-    private readonly ReportList combos = new(("Combo", 226), ("What it does", 232), ("Honey", 64)) { CheckBoxes = true, AccessibleName = "Combos" };
+    private readonly ReportList combos = new(("Combo", 226), ("Effect", 232), ("Honey", 64)) { CheckBoxes = true, AccessibleName = "Combos" };
     private readonly TextBox comboFilter = SearchBox("Find combo, bee or effect");
-    private readonly ComboBox comboShow = Pick(130, "Not in the hive", "All combos", "In the hive", "Not working", "Nearly complete", "Possible with my bees"),
+    private readonly ComboBox comboShow = Pick(130, "Not in the hive", "All combos", "In the hive", "Not working", "Nearly complete", "Possible with current bees"),
         comboGroup = Pick(105), comboOrder = Pick(90, "Best first", "By name", "By size");
-    private readonly Label ticked = Label("0 ticked"), comboProgress = Label("");
+    private readonly Label ticked = Label("0 selected"), comboProgress = Label("");
     private readonly HashSet<string> goals = [];
     private readonly ImageList shapes = new() { ColorDepth = ColorDepth.Depth32Bit }, squares = new() { ColorDepth = ColorDepth.Depth32Bit };
     private readonly ReportList hiveCombos = new(("Combo in this hive", 165), ("Honey", 60), ("Slots", 135)) { AccessibleName = "Combo in this hive" };
-    private readonly ReportList swaps = new(("Slot", 40), ("Now", 100), ("New", 110), ("", 90));
-    private readonly Label comboEffect = Label(""), comboBreaks = Label(""), comboHoney = Label(""), comboWhere = Label(""), comboProblem = Label(""), comboProblemName = Label("Now");
-    private const string ComboPlacementHint = "Move over the hive and click where it should go.";
-    private readonly Button putCombo = Button("Put at the best place", () => { });
+    private readonly ReportList swaps = new(("Slot", 40), ("Current", 100), ("New", 110), ("Change", 90));
+    private readonly Label comboEffect = Label(""), comboBreaks = Label(""), comboHoney = Label(""), comboWhere = Label(""), comboProblem = Label(""), comboProblemName = Label("Problem");
+    private const string ComboPlacementHint = "Point to a position in the hive and click to place the combo.";
+    private readonly Button putCombo = Button("Place automatically", () => { });
     private Control comboArea = null!;
     private GroupBox comboPanel = null!;
     private Dictionary<string, ComboMatch> closest = [];
@@ -95,17 +95,17 @@ internal sealed partial class MainWindow
             if (combos.Updating || syncing) return;
             if (e.Item.Checked) goals.Add(e.Item.Name);
             else goals.Remove(e.Item.Name);
-            ticked.Text = $"{goals.Count} ticked";
+            ticked.Text = $"{goals.Count} selected";
         };
         combos.Columns[2].TextAlign = HorizontalAlignment.Left;
-        scenarioHelp.SetToolTip(comboHoney, "Honey at the place shown, at the best place, or from a combo already in the hive.");
-        var arrange = Button("Arrange for ticked...", Arrange);
-        scenarioHelp.SetToolTip(arrange, "Moves your bees so that the ticked combos fit.");
+        scenarioHelp.SetToolTip(comboHoney, "Honey change at the position shown, at the best position, or from a combo already in the hive.");
+        var arrange = Button("Arrange selected...", Arrange);
+        scenarioHelp.SetToolTip(arrange, "Rearranges your bees to fit the selected combos.");
         comboArea = Stack((Flow(comboFilter, comboShow, comboGroup, comboOrder), 0), (combos.WholeRows(), 100), (Flow(arrange, ticked, comboProgress), 0));
 
         var facts = Table([0, 100], [0, 0, 0, 0, 0]);
         facts.Dock = DockStyle.Top;
-        foreach (var (row, (name, value)) in new[] { (comboProblemName, comboProblem), (Label("Effect"), comboEffect), (Label("Place"), comboWhere), (Label("Breaks"), comboBreaks), (Label("Honey"), comboHoney) }.Index())
+        foreach (var (row, (name, value)) in new[] { (comboProblemName, comboProblem), (Label("Effect"), comboEffect), (Label("Position"), comboWhere), (Label("Breaks"), comboBreaks), (Label("Honey"), comboHoney) }.Index())
         {
             name.Margin = value.Margin = new Padding(3, 3, 6, 3);
             name.Anchor = AnchorStyles.Left | AnchorStyles.Top;
@@ -120,7 +120,7 @@ internal sealed partial class MainWindow
         var table = swaps.WholeRows();
         table.Height = 128;
         table.Dock = DockStyle.Top;
-        comboPanel = Group("Combo", Stack((facts, 0), (table, 0), (Flow(putCombo, Button("Stop", StopCombo), Button("Details...", ComboDetails)), 0)), true);
+        comboPanel = Group("Combo", Stack((facts, 0), (table, 0), (Flow(putCombo, Button("Cancel", StopCombo), Button("Details...", ComboDetails)), 0)), true);
         comboPanel.Dock = DockStyle.None;
         comboPanel.SizeChanged += (_, _) =>
         {
@@ -258,7 +258,7 @@ internal sealed partial class MainWindow
                 Tip: $"{c.Name}\r\n{string.Join("\r\n", c.Text.Select(Times))}", Icon: c.Code)), ordered: true);
             foreach (ListViewItem item in combos.Items) item.Checked = goals.Contains(item.Name);
         });
-        ticked.Text = $"{goals.Count} ticked";
+        ticked.Text = $"{goals.Count} selected";
         FindCombos();
         ShowCombo();
     }
@@ -310,7 +310,7 @@ internal sealed partial class MainWindow
             while (await Task.WhenAny(work, Task.Delay(1000, token)) != work)
             {
                 if (token.IsCancellationRequested || IsDisposed) return;
-                comboProgress.Text = $"Honey: {found.Count} of {todo.Length}";
+                comboProgress.Text = $"Calculating honey: {found.Count} of {todo.Length}";
                 if (tabs.SelectedIndex == CombosTab) RefreshCombos();
             }
             await work;
@@ -319,7 +319,7 @@ internal sealed partial class MainWindow
             RefreshCombos();
         }
         catch (OperationCanceledException) { }
-        catch (Exception ex) { if (!token.IsCancellationRequested && !IsDisposed) status.Text = "Could not try the combos. " + ex.GetBaseException().Message; }
+        catch (Exception ex) { if (!token.IsCancellationRequested && !IsDisposed) status.Text = "Could not calculate the combos. " + ex.GetBaseException().Message; }
     }
 
     private volatile string? shownCombo;
@@ -443,17 +443,17 @@ internal sealed partial class MainWindow
         comboPanel.Text = combo.Name;
         comboEffect.Text = string.Join("\r\n", combo.Text.Select(Times));
         var problem = inactive.Find(x => x.Code == combo.Code);
-        comboProblem.Text = hoverPlace?.Reason ?? (off ? "Switched off in this hive" : problem?.Reason ?? "");
+        comboProblem.Text = hoverPlace?.Reason ?? (off ? "Turned off in this hive" : problem?.Reason ?? "");
         comboProblem.Visible = comboProblemName.Visible = comboProblem.Text.Length > 0;
         comboWhere.Text = (active?.SlotIndexes ?? hoverPlace?.Slots ?? trial?.Slots) is { } at ? "Slots " + string.Join(", ", at.Order().Select(i => i + 1)) :
             hive.PlacingCombo ? ComboPlacementHint : "";
         double now = Honey(result);
-        comboBreaks.Text = trial != null ? trial.Lost.Length == 0 ? "nothing" : ComboNames(trial.Lost) :
+        comboBreaks.Text = trial != null ? trial.Lost.Length == 0 ? "None" : ComboNames(trial.Lost) :
             hoverPlace is { Reason: null } ? "…" : "";
-        comboHoney.Text = active != null ? (gains.TryGetValue(combo.Code, out var g) ? Diff(g.Fraction) + " in the hive now" : "…") :
-            hoverPlace != null ? hoverPlace.Reason != null ? "" : trial == null ? "…" : PlaceHoney(trial, now, "at this place") :
-            best != null ? PlaceHoney(best, now, "at the best place") :
-            off ? "" : comboPlaces?.Length == 0 ? "Needs more unlocked slots" : searched ? "Works at no place of this hive" : "Finding the best place…";
+        comboHoney.Text = active != null ? (gains.TryGetValue(combo.Code, out var g) ? Diff(g.Fraction) + " in this hive" : "…") :
+            hoverPlace != null ? hoverPlace.Reason != null ? "" : trial == null ? "…" : PlaceHoney(trial, now, "at this position") :
+            best != null ? PlaceHoney(best, now, "at the best position") :
+            off ? "" : comboPlaces?.Length == 0 ? "Needs more unlocked slots" : searched ? "Cannot be placed in this hive" : "Finding the best position…";
         var count = doc.Slots.Take(doc.SlotCount).Where(s => s.Bee != null).CountBy(s => s.Bee!).ToDictionary();
         string Name(HiveSlot s, HiveSlot other) => s.Bee == null ? "empty" : ShortName(s.Bee) + (s.Mutation != other.Mutation && s.Mutation != null ? ", " + engine.MutationName(s.Mutation)!.Split(' ')[0] : "");
         int[] shape = hoverPlace?.Slots ?? trial?.Slots ?? [];
@@ -462,13 +462,13 @@ internal sealed partial class MainWindow
         {
             var a = doc.Slots[i];
             var b = shown?.Slots[i] ?? a;
-            string remark = a.Bee == b.Bee ? a.Mutation != b.Mutation ? "new mutation" : a.Gifted != b.Gifted ? "gift it" : "stays" : count.GetValueOrDefault(b.Bee ?? "") is int have and > 0 ?
-                Data.Bees.TryGetValue(b.Bee!, out var kind) && Unique(kind) || !shape.Contains(i) ? "moves" : $"you have {have}" : "new bee";
+            string remark = a.Bee == b.Bee ? a.Mutation != b.Mutation ? "New mutation" : a.Gifted != b.Gifted ? "Make gifted" : "No change" : count.GetValueOrDefault(b.Bee ?? "") is int have and > 0 ?
+                Data.Bees.TryGetValue(b.Bee!, out var kind) && Unique(kind) || !shape.Contains(i) ? "Move" : $"{have} in hive" : "New bee";
             return new ReportRow(i.ToString(), [(i + 1).ToString(), Name(a, b), Name(b, a), remark]);
         }), ordered: true);
-        putCombo.Text = off ? "Switch on" : "Put at the best place";
+        putCombo.Text = off ? "Turn on" : "Place automatically";
         putCombo.Enabled = off || active == null && comboPlaces is { Length: > 0 } && (!searched || best != null);
-        scenarioHelp.SetToolTip(putCombo, off ? "Switch this combo on in the hive." : "Show the best place. Click to put the combo there.");
+        scenarioHelp.SetToolTip(putCombo, off ? "Turn on this combo in this hive." : "Place this combo at the best position.");
         combosPage.PerformLayout();
         UpdateStatus();
     }
@@ -480,12 +480,12 @@ internal sealed partial class MainWindow
 
     private string ComboPlacementStatus()
     {
-        if (shownCombo == null) return "Choose a combo to see its effects.";
-        if (!hive.PlacingCombo) return "Esc clears the combo selection.";
-        if (hoverPlace is { Reason: not null } refused) return $"{refused.Reason}. Esc stops.";
+        if (shownCombo == null) return "Select a combo to see its effects.";
+        if (!hive.PlacingCombo) return "Press Esc to clear the selection.";
+        if (hoverPlace is { Reason: not null } refused) return $"{refused.Reason}. Press Esc to cancel.";
         if (hoverPlace is { } hover)
         {
-            const string click = "Click to put it here, Esc stops.";
+            const string click = "Click to place. Press Esc to cancel.";
             if (hover.Measured is not { } place) return click;
             var effects = new List<string>();
             double now = Honey(result);
@@ -493,7 +493,7 @@ internal sealed partial class MainWindow
             if (place.Lost.Length > 0) effects.Add("breaks " + ComboNames(place.Lost));
             return effects.Count == 0 ? click : $"{string.Join(", ", effects)}. {click}";
         }
-        return putWhenFound ? "Finding the best place. Esc stops." : ComboPlacementHint;
+        return putWhenFound ? "Finding the best position. Press Esc to cancel." : ComboPlacementHint;
     }
 
     private void StopCombo()
@@ -547,12 +547,12 @@ internal sealed partial class MainWindow
         var lines = new List<string> { ComboStatus(match, missing.Length == 0 && fits) };
         if (inactive.Find(x => x.Code == c.Code) is { } stopped) lines[0] = "Not working. " + stopped.Reason + ".";
         lines.AddRange(new[] { comboHoney.Text }.Where(t => t.Length > 1));
-        if (doc.AllowedCombos?.Contains(c.Code) == false) lines.Add("Switched off in this hive.");
+        if (doc.AllowedCombos?.Contains(c.Code) == false) lines.Add("Turned off in this hive.");
         if (!fits) lines.Add("This shape needs more unlocked slots.");
         lines.AddRange(c.Text.Select(Times));
-        if (c.Mutation != null) lines.Add($"Every bee in it needs {("AEIOU".Contains(c.Mutation[0]) ? "an" : "a")} {c.Mutation} mutation.");
+        if (c.Mutation != null) lines.Add($"Every bee in this combo needs {("AEIOU".Contains(c.Mutation[0]) ? "an" : "a")} {c.Mutation} mutation.");
         if (match != null) lines.AddRange(match.Requirements.Select(r => $"Slot {r.SlotIndex + 1} needs {r.Reason}."));
-        if (missing.Length > 0) lines.Add("Still missing: " + string.Join(", ", missing));
+        if (missing.Length > 0) lines.Add("Missing: " + string.Join(", ", missing));
         lines.Add("Bees: " + string.Join(", ", c.Slots.Select(s => (s.Gifted ? "Gifted " : "") + engine.BeeName(s.Bee))));
         DetailsDialog(c.Name, string.Join("\r\n", lines));
     }
@@ -601,7 +601,7 @@ internal sealed partial class MainWindow
         if (goals.Count == 0)
         {
             tabs.SelectedIndex = CombosTab;
-            if (MessageBox.Show(this, "No combos are ticked. Look for an order of your bees with as many combos as possible?",
+            if (MessageBox.Show(this, "No combos are selected. Find the arrangement of your bees with the most combos?",
                 "Arrange for combos", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
         }
         var layout = LayoutStore.Clone(doc);
@@ -611,8 +611,8 @@ internal sealed partial class MainWindow
         using var cancel = new CancellationTokenSource();
         var progress = new ProgressBar { Dock = DockStyle.Top, Maximum = 100 };
         var info = Details();
-        info.Text = $"Searching. {pins.Length} bees keep their place.\r\n" + string.Join("\r\n", codes.Select(id => Data.Combos.GetValueOrDefault(id)?.Name ?? id));
-        var apply = Button("Use arrangement", () => dialog.DialogResult = DialogResult.OK);
+        info.Text = ("Searching." + (pins.Length == 0 ? "" : pins.Length == 1 ? " 1 slot is locked." : $" {pins.Length} slots are locked.") + "\r\n") + string.Join("\r\n", codes.Select(id => Data.Combos.GetValueOrDefault(id)?.Name ?? id));
+        var apply = Button("Apply arrangement", () => dialog.DialogResult = DialogResult.OK);
         apply.Enabled = false;
         dialog.Controls.Add(Stack((progress, 0), (info, 100), (Flow(apply,
             Button("Cancel", () => dialog.DialogResult = DialogResult.Cancel)), 0)));
@@ -629,7 +629,7 @@ internal sealed partial class MainWindow
                 var active = best.Combos.Where(c => c.IsActive).ToArray();
                 var missing = codes.Except(active.Select(c => c.Code)).Select(id => Data.Combos.GetValueOrDefault(id)?.Name ?? id).ToArray();
                 info.Text = $"Active combos ({active.Length})\r\n" + string.Join("\r\n", active.Select(c => c.Name)) +
-                    (missing.Length == 0 ? "" : "\r\n\r\nStill missing\r\n" + string.Join("\r\n", missing));
+                    (missing.Length == 0 ? "" : "\r\n\r\nNot possible\r\n" + string.Join("\r\n", missing));
                 progress.Visible = false;
                 apply.Enabled = true;
             }

@@ -30,7 +30,7 @@ public static class Blooms
     public static bool AlreadyTuned(HiveLayout h) => h.Scenario.Field.Equals(TunedField, StringComparison.OrdinalIgnoreCase);
 
     public static string? Warning(HiveLayout h, GameData data) => !AlreadyTuned(h) || Counted(h, data).Length == 0 ? null :
-        $"Blooms may count twice. The calculator is matched to real hours in {TunedField}, and the usual blooms are already in those.";
+        $"Blooms may count twice. The calculator is calibrated with recorded hours from {TunedField}, which already include the usual blooms.";
 
     public static BloomRange WhatIf(HiveLayout h, GameData data, string buff, CancellationToken token = default)
     {

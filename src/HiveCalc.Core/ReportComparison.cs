@@ -195,10 +195,10 @@ public static class ReportComparison
             Add("honey", "Honey per hour", 60 * honey / minutes, MeasuredHoney(report));
             var graph = report.DigitisedFromGraph;
             double working = Sum("tripMinutes") + Sum("convertMinutes");
-            Add("working", "Honey per working min", honey / working, WorkingRate(report));
+            Add("working", "Honey per working minute", honey / working, WorkingRate(report));
             Add("other", "Other min per hour", 60 * (1 - working / minutes), graph.OtherMinutesInHour);
             Add("balloon", "Honey per balloon", Sum("balloonHoney") / cycles.Sum(c => c.Weight), report.AverageBalloonHoney);
-            Add("conversion", "Honey/s at the hive", Sum("convertMinutes") > 0 ? speed / Sum("convertMinutes") : Conversion(result), MeasuredConversion(report));
+            Add("conversion", "Honey per second at the hive", Sum("convertMinutes") > 0 ? speed / Sum("convertMinutes") : Conversion(result), MeasuredConversion(report));
             Add("convertMinutes", "Converting (min/h)", 60 * Sum("convertMinutes") / minutes, graph.ConvertMinutesInHour);
             // The report also has honey while travelling. The calculator only knows two places.
             Add("gatherShare", "Honey while gathering", honey > 0 ? cycles.Sum(c => c.Weight * HoneyAnalysis.Value(c.Result, "fieldHoneyShare") * HoneyAnalysis.Value(c.Result, "honeyPerCycle")) / honey : 0, graph.HoneyShareWhileGathering, "percent");

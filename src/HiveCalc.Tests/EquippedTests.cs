@@ -85,7 +85,7 @@ public class EquippedTests
         var hive = Hive();
         Assert.DoesNotContain(Calculator.Calculate(hive, Data).Warnings, w => w.Contains("Tide Blessing"));
         hive.Gear["collector"] = "dark-scythe";
-        Assert.Contains("Tide Blessing is on but needs Tide Popper.", Calculator.Calculate(hive, Data).Warnings);
+        Assert.Contains("Tide Blessing is on but requires Tide Popper.", Calculator.Calculate(hive, Data).Warnings);
     }
 
     [Fact]

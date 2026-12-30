@@ -9,7 +9,7 @@ internal sealed partial class MainWindow
     private enum Tool { Select, Gifted, Mutation, Erase }
     private readonly BeeList beeList = new() { AccessibleName = "Bees", Dock = DockStyle.Fill };
     private readonly TextBox beeSearch = SearchBox("Find bee or ability");
-    private readonly ComboBox beeColour = Pick(92, "All colours", "Blue", "Red", "Colourless"),
+    private readonly ComboBox beeColour = Pick(92, "All colors", "Blue", "Red", "Colorless"),
         beeRarity = Pick(92, "All rarities", "Common", "Rare", "Epic", "Legendary", "Mythic", "Event"), beeOrder = Pick(92, "By rarity", "By name", "Best first");
     private readonly CheckBox placeGifted = Check("Gifted");
     private readonly NumericUpDown placeLevel = Numeric(1, 25);
@@ -40,10 +40,10 @@ internal sealed partial class MainWindow
         giftedTool.Click += (_, _) => SetTool(Tool.Gifted);
         eraseTool.Click += (_, _) => SetTool(Tool.Erase);
         mutationTool.DropDownItems.AddRange(MutationItems(id => { brush = id; SetTool(Tool.Mutation); }));
-        (selectTool.ToolTipText, giftedTool.ToolTipText) = ("Select bees. Drag or Ctrl+click for several. (V)", "Click bees to make them gifted or not. (G)");
-        (mutationTool.ToolTipText, eraseTool.ToolTipText) = ("Choose one, then click bees. (M)", "Click bees to remove them. (E)");
+        (selectTool.ToolTipText, giftedTool.ToolTipText) = ("Select bees. Drag or Ctrl+click to select more. (V)", "Click bees to toggle gifted. (G)");
+        (mutationTool.ToolTipText, eraseTool.ToolTipText) = ("Choose a mutation, then click bees. (M)", "Click bees to remove them. (E)");
         var all = new ToolStripDropDownButton("All bees") { DisplayStyle = ToolStripItemDisplayStyle.Text };
-        all.DropDownItems.AddRange([Item("Gift all", () => GiftAll(true)), Item("Ungift all", () => GiftAll(false)), Item("Set all levels...", LevelAll), Item("Remove all", RemoveAll)]);
+        all.DropDownItems.AddRange([Item("Make all gifted", () => GiftAll(true)), Item("Make all ungifted", () => GiftAll(false)), Item("Set all levels...", LevelAll), Item("Remove all", RemoveAll)]);
         unlocked.AccessibleName = "Slots";
         unlocked.Width = 46;
         scenarioHelp.SetToolTip(unlocked, "Unlocked hive slots.");
@@ -80,7 +80,7 @@ internal sealed partial class MainWindow
             if (painting != null) return "";
             var slot = doc.Slots[i];
             if (slot.Bee == null) return $"Slot {i + 1} (empty)";
-            return $"Slot {i + 1}   {engine.BeeName(slot.Bee)}{(Data.Bees.ContainsKey(slot.Bee) ? "" : " (unknown, not counted)")}   Level {slot.Level}\n" +
+            return $"Slot {i + 1}   {engine.BeeName(slot.Bee)}{(Data.Bees.ContainsKey(slot.Bee) ? "" : " (unknown, not included)")}   Level {slot.Level}\n" +
                 (slot.Mutation == null ? "No mutation" : "Mutation: " + MutationText(slot.Mutation, slot.MutationValue)) + (slot.Beequip is { } item ? "\nBeequip: " + ItemName(item.Id) : "") +
                 (hive.ComboAt(i) is string code && Data.Combos.TryGetValue(code, out var combo) ? "\nCombo: " + combo.Name : "");
         };
@@ -137,9 +137,9 @@ internal sealed partial class MainWindow
         beeList.Picture = Face;
         beeList.Remark = id =>
         {
-            if (doc.Slots[hive.CursorIndex].Bee == id && hive.Selected.Count == 1) return ("here now", false);
+            if (doc.Slots[hive.CursorIndex].Bee == id && hive.Selected.Count == 1) return ("Current", false);
             return beeChoices.GetValueOrDefault(id) is not { } p ? ("", BeeReason(doc, [.. Selection], id) != null) :
-                p.Reason.Length > 0 ? ("in hive", true) : (double.IsNaN(p.Fraction) || !EnoughBees ? "" : Diff(p.Fraction), false);
+                p.Reason.Length > 0 ? ("In hive", true) : (double.IsNaN(p.Fraction) || !EnoughBees ? "" : Diff(p.Fraction), false);
         };
         foreach (var bee in Data.Bees.Values)
             beeRows[bee.Id] = new(bee.Id, bee.Name.Replace(" Bee", ""), $"{bee.Name}   {Plain(bee.Color)}, {bee.Rarity.ToLowerInvariant()}" + string.Concat(bee.GiftedEffects.Select(e => "\nGifted: " + Description(e))));
@@ -153,8 +153,8 @@ internal sealed partial class MainWindow
         }
         placeLevel.Width = 46;
         placeLevel.AccessibleName = "Level";
-        scenarioHelp.SetToolTip(placeGifted, "For the bees you place next.");
-        scenarioHelp.SetToolTip(placeLevel, "For the bees you place next.");
+        scenarioHelp.SetToolTip(placeGifted, "Applies to the bees you place next.");
+        scenarioHelp.SetToolTip(placeLevel, "Applies to the bees you place next.");
         placeGifted.CheckedChanged += (_, _) => PlaceAsChanged();
         placeLevel.ValueChanged += (_, _) => PlaceAsChanged();
         beeNoteFor.Margin = new Padding(3, 3, 3, 4);
@@ -199,7 +199,7 @@ internal sealed partial class MainWindow
     private long putAt = -1000;
     private int hovered = -1;
     private Control slotGroup = null!, placingGroup = null!, statsArea = null!;
-    private static string Plain(string colour) => colour == "Colorless" ? "colourless" : colour.ToLowerInvariant();
+    private static string Plain(string colour) => colour == "Colorless" ? "colorless" : colour.ToLowerInvariant();
 
     private void ArrangeBees(Arranged page)
     {
@@ -269,7 +269,7 @@ internal sealed partial class MainWindow
     private void NameSlots()
     {
         string where = hive.Selected.Count == 1 ? $"slot {hive.CursorIndex + 1}" : $"{hive.Selected.Count} slots";
-        beeNoteFor.Text = "Honey change if you place it in " + (hive.Selected.Count == 1 ? where : "these " + where);
+        beeNoteFor.Text = "Honey change when placed in " + (hive.Selected.Count == 1 ? where : "these " + where);
     }
 
     private void PutBee(HiveLayout h, int[] slots, string id) => HiveEdits.Place(h, Data, slots, id, placeGifted.Checked, (int)placeLevel.Value);
@@ -277,7 +277,7 @@ internal sealed partial class MainWindow
     {
         if (!Data.Bees.TryGetValue(id, out var kind) || !Unique(kind)) return null;
         int at = Array.FindIndex(h.Slots, 0, h.SlotCount, s => s.Bee == id);
-        return at >= 0 && !slots.Contains(at) ? $"Only one is allowed, and it is in slot {at + 1}." : slots.Length > 1 ? $"Only one {ShortName(id)} is allowed." : null;
+        return at >= 0 && !slots.Contains(at) ? $"Only one is allowed. It is already in slot {at + 1}." : slots.Length > 1 ? $"Only one {ShortName(id)} is allowed." : null;
     }
 
     private void PutSelected(string id)
@@ -329,12 +329,12 @@ internal sealed partial class MainWindow
     }
 
     private readonly Label placingKind = Label(""), placingBonus = Label(""), placingTokens = Label(""), placingCount = Label(""), placingSlot = Label(""), placingHoney = Label("");
-    private readonly Button putHere = Button("Put in slot 1", () => { });
+    private readonly Button putHere = Button("Place in slot 1", () => { });
     private Control BuildPlacing()
     {
         var facts = Table([0, 100], new float[5]);
         facts.Dock = DockStyle.Top;
-        foreach (var (row, (name, value)) in new[] { (Label("Kind"), placingKind), (Label("Gifted bonus"), placingBonus), (Label("Tokens"), placingTokens), (Label("In the hive"), placingCount), (placingSlot, placingHoney) }.Index())
+        foreach (var (row, (name, value)) in new[] { (Label("Type"), placingKind), (Label("Gifted bonus"), placingBonus), (Label("Tokens"), placingTokens), (Label("In hive"), placingCount), (placingSlot, placingHoney) }.Index())
         {
             name.Margin = value.Margin = new Padding(3, 3, 6, 4);
             name.Anchor = AnchorStyles.Left | AnchorStyles.Top;
@@ -342,7 +342,7 @@ internal sealed partial class MainWindow
             facts.Controls.Add(value, 1, row);
         }
         putHere.Click += (_, _) => { if (painting is { } id) PutSelected(id); };
-        var content = Stack((facts, 0), (Flow(putHere, Button("Stop placing", StopPlacing), Button("Details...", () => { if (painting is { } id) DetailsDialog(engine.BeeName(id), BeeText(id, placeGifted.Checked, null)); })), 0));
+        var content = Stack((facts, 0), (Flow(putHere, Button("Cancel", StopPlacing), Button("Details...", () => { if (painting is { } id) DetailsDialog(engine.BeeName(id), BeeText(id, placeGifted.Checked, null)); })), 0));
         var group = Group("Placing", content, true);
         group.Dock = DockStyle.None;
         group.SizeChanged += (_, _) =>
@@ -372,7 +372,7 @@ internal sealed partial class MainWindow
         string where = slots.Length == 1 ? $"slot {slots[0] + 1}" : $"{slots.Length} slots";
         placingSlot.Text = "In " + where;
         int selected = hive.Selected.Count;
-        putHere.Text = selected == 1 ? $"Put in slot {hive.CursorIndex + 1}" : $"Put in {selected} slots";
+        putHere.Text = selected == 1 ? $"Place in slot {hive.CursorIndex + 1}" : $"Place in {selected} slots";
         placingCount.Text = doc.Slots.Take(doc.SlotCount).Count(s => s.Bee == id).ToString();
         if (BeeReason(doc, slots, id) is { } why) { hive.Preview(null); status.Text = placingHoney.Text = why; return; }
         var other = LayoutStore.Clone(doc);
@@ -382,10 +382,10 @@ internal sealed partial class MainWindow
         double now = Honey(result);
         string[] had = [.. result.Combos.Where(c => c.IsActive).Select(c => c.Code)], has = [.. combos.Select(c => c.Code)];
         string Names(IEnumerable<string> codes) => string.Join(", ", codes.Select(c => Data.Combos[c].Name));
-        string effect = (now > 0 && !calculating ? Diff(honey / now - 1) : "") + (had.Except(has).Any() ? ", breaks " + Names(had.Except(has)) : "") + (has.Except(had).Any() ? ", makes " + Names(has.Except(had)) : "");
+        string effect = (now > 0 && !calculating ? Diff(honey / now - 1) : "") + (had.Except(has).Any() ? ", breaks " + Names(had.Except(has)) : "") + (has.Except(had).Any() ? ", completes " + Names(has.Except(had)) : "");
         placingHoney.Text = effect.Length == 0 ? "" : now > 0 && !calculating ? effect.Insert(effect.IndexOf('%') + 1, " honey per hour") : effect.TrimStart(',', ' ');
         string old = slots.Length == 1 && doc.Slots[slots[0]].Bee is { } b && b != id ? $" instead of {engine.BeeName(b)}" : "";
-        status.Text = $"{engine.BeeName(id)} in {where}{old}" + (effect.Length > 0 ? $": {effect.TrimStart(',', ' ')}" : "") + ".  Click to place it, Esc stops.";
+        status.Text = $"{engine.BeeName(id)} in {where}{old}" + (effect.Length > 0 ? $": {effect.TrimStart(',', ' ')}" : "") + ".  Click to place. Press Esc to cancel.";
     }
 
     private void GiftAll(bool gifted) => Change(() => HiveEdits.Gift(doc, Enumerable.Range(0, doc.SlotCount), gifted), true);
@@ -398,7 +398,7 @@ internal sealed partial class MainWindow
         var ok = Button("OK", () => dialog.DialogResult = DialogResult.OK);
         var cancel = Button("Cancel", () => dialog.DialogResult = DialogResult.Cancel);
         (dialog.AcceptButton, dialog.CancelButton, dialog.MinimumSize) = (ok, cancel, new Size(200, 120));
-        dialog.Controls.Add(Stack((Fields(("&Level of every bee", box)), 100), (Flow(ok, cancel), 0)));
+        dialog.Controls.Add(Stack((Fields(("&Level for all bees", box)), 100), (Flow(ok, cancel), 0)));
         dialog.Shown += (_, _) => box.Select(0, 3);
         if (ShowTool(dialog) != DialogResult.OK) return;
         Change(() => HiveEdits.Level(doc, Data, Enumerable.Range(0, doc.SlotCount), (int)box.Value), true);
@@ -436,6 +436,6 @@ internal sealed partial class MainWindow
                 doc.Slots[i] = slot;
             }
         }, true);
-        if (left.Length > 0) { notice = (current, $"Not pasted, only one is allowed: {string.Join(", ", left.Distinct())}."); status.Text = notice.Text; }
+        if (left.Length > 0) { notice = (current, $"Not pasted (only one of each allowed): {string.Join(", ", left.Distinct())}."); status.Text = notice.Text; }
     }
 }

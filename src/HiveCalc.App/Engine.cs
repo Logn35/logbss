@@ -67,10 +67,10 @@ internal sealed class Engine : IDisposable
         try { layout = LayoutStore.Load(path); }
         catch (InvalidDataException ex) when (ex.InnerException is JsonException json)
         {
-            throw new InvalidDataException($"The layout is incomplete or has invalid data near line {(json.LineNumber ?? 0) + 1}.", ex);
+            throw new InvalidDataException($"The hive file is incomplete or has invalid data near line {(json.LineNumber ?? 0) + 1}.", ex);
         }
         if (layout.SlotCount is < 25 or > 50)
-            throw new InvalidDataException("A layout needs between 25 and 50 unlocked slots.");
+            throw new InvalidDataException("A hive must have 25 to 50 unlocked slots.");
         if (layout.Custom.Any(c => !Enum.IsDefined(c.Op)))
             throw new InvalidDataException("One of the custom effects has an unknown type.");
         return layout;

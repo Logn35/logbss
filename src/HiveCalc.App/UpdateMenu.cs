@@ -53,11 +53,11 @@ internal sealed partial class MainWindow
         if (updated != null)
             ShowUpdate($"Updated to version {updated}", "Release notes", () => UpdateRuntime.OpenPage(UpdateRuntime.Service.ReleasePage(updated)));
         else if (note == "restore-failed")
-            ShowUpdate("Could not restore the previous version.", "Open releases", () => UpdateRuntime.OpenPage(UpdateRuntime.Service.ReleasesPage));
+            ShowUpdate("Could not restore the previous version.", "Open release page", () => UpdateRuntime.OpenPage(UpdateRuntime.Service.ReleasesPage));
         else if (note == "failed")
-            ShowUpdate("Could not install the update.", "Open releases", () => UpdateRuntime.OpenPage(UpdateRuntime.Service.ReleasesPage));
+            ShowUpdate("Could not install the update.", "Open release page", () => UpdateRuntime.OpenPage(UpdateRuntime.Service.ReleasesPage));
         else if (note == "busy")
-            ShowUpdate("Close the other copy before updating.");
+            ShowUpdate("Close the other Hive Calculator window before updating.");
         _ = CheckUpdates(false);
     }
 

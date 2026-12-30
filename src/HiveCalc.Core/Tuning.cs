@@ -3,16 +3,16 @@ namespace HiveCalc.Core;
 /// <summary>What the numbers rest on, in words for the player.</summary>
 public static class Tuning
 {
-    public const string Default = "Matched to real hours of two macro hives in Pine Tree Forest.";
-    public const string Own = "Adjusted to your own hourly reports.";
-    public const string NotChecked = "Not checked against real hours for this kind of hive.";
+    public const string Default = "Calibrated with recorded hours from two macro hives in Pine Tree Forest.";
+    public const string Own = "Calibrated from your hourly reports.";
+    public const string NotChecked = "Not verified with recorded hours for this type of hive.";
 
     public static string Basis(Scenario scenario)
     {
         var (field, adjustment) = scenario.ActiveAdjustment();
         if (field == null) return Default;
-        if (scenario.OwnAdjustment == null) return $"Adjusted in {field}, not checked in {scenario.Field}.";
-        return adjustment.Hours == 0 ? $"Manual adjustment in {field}." : Own;
+        if (scenario.OwnAdjustment == null) return $"Calibrated in {field}, not verified in {scenario.Field}.";
+        return adjustment.Hours == 0 ? $"Manual calibration for {field}." : Own;
     }
 
     public static string Source(Scenario scenario)
@@ -20,8 +20,8 @@ public static class Tuning
         var (field, _) = scenario.ActiveAdjustment();
         if (field == null) return Default;
         return scenario.OwnAdjustment == null
-            ? $"Adjustment borrowed from {field} for {scenario.Field}."
-            : $"Adjustment from {field} ({(scenario.OwnAdjustment.Hours == 0 ? "manual" : "hourly reports")}).";
+            ? $"Using the calibration from {field} for {scenario.Field}."
+            : $"Calibration for {field} ({(scenario.OwnAdjustment.Hours == 0 ? "manual" : "hourly reports")}).";
     }
 
     /// <summary>Short warning beside the hourly estimate on every tab.</summary>
@@ -30,7 +30,7 @@ public static class Tuning
         if (Checked(hive, data)) return "";
         var s = hive.Scenario;
         if (s.OwnAdjustment == null && s.ActiveAdjustment().Field != null) return Basis(s);
-        return s.Field == Blooms.TunedField ? NotChecked : $"Not checked in {s.Field}.";
+        return s.Field == Blooms.TunedField ? NotChecked : $"Not verified in {s.Field}.";
     }
 
     /// <summary>True for a mostly blue hive in the field of the real hours, or when the player adjusted it to reports of their own.</summary>

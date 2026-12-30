@@ -63,7 +63,7 @@ internal static class Program
                     UpdateRuntime.Paused = !UpdateRuntime.Unfinished;
                     if (!UpdateRuntime.Paused)
                     {
-                        if (MessageBox.Show("Could not check or recover the installation. Open the release page for a fresh copy?",
+                        if (MessageBox.Show("Could not check or repair the installation. Open the release page to download a new copy?",
                             ProgramNames.DisplayName, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
                             UpdateRuntime.OpenPage(UpdateRuntime.Service.ReleasesPage);
                         return 1;
@@ -72,16 +72,16 @@ internal static class Program
             }
             using var installation = lease;
             if (!Directory.Exists(Data))
-                throw new DirectoryNotFoundException("The folder \"data\" is missing. Unpack the whole zip first, then start the program from the unpacked folder.");
+                throw new DirectoryNotFoundException("The \"data\" folder is missing. Extract the entire zip file first, then start the program from the extracted folder.");
             using var engine = new Engine();
             if (engine.Data.Bees.Count == 0)
-                throw new InvalidDataException("The data of the game cannot be read. Unpack the zip again.\r\n\r\n" + string.Join("\r\n", engine.Data.LoadProblems.Take(5)));
+                throw new InvalidDataException("Could not read the game data. Extract the zip file again.\r\n\r\n" + string.Join("\r\n", engine.Data.LoadProblems.Take(5)));
             if (!capture) Files.CopyPreviousFolders();
             var moved = capture ? null : MoveOver();
             using var window = Window = new MainWindow(engine, capture);
             if (capture)
             {
-                if (args.Length < 3) throw new ArgumentException("--screenshot <layout> <png> [--tab name] [--size WxH]");
+                if (args.Length < 3) throw new ArgumentException("--screenshot <layout> <png> [--tab name] [--size WxH] [--dialog name] [--combo code]");
                 string Option(string name, string fallback) =>
                     Array.IndexOf(args, name) is int i && i >= 0 && i + 1 < args.Length ? args[i + 1] : fallback;
                 var size = Option("--size", "1366x768").ToLowerInvariant().Split('x');
@@ -89,9 +89,12 @@ internal static class Program
                 window.Location = new Point(-12000, -12000);
                 window.ShowInTaskbar = false;
                 window.Size = new Size(int.Parse(size[0], CultureInfo.InvariantCulture), int.Parse(size[1], CultureInfo.InvariantCulture));
+                Ui.ScreenArea = new Rectangle(window.Location, window.Size);
                 window.Show();
                 window.CaptureLayout(args[1], Option("--tab", "Bees"));
                 window.CaptureSelection(int.Parse(Option("--slot", "1"), CultureInfo.InvariantCulture));
+                if (Option("--combo", "") is { Length: > 0 } combo)
+                    window.CaptureCombo(combo, args.Contains("--verify-placement"));
                 Application.DoEvents();
                 window.Refresh();
                 using var bitmap = new Bitmap(window.Width, window.Height);
@@ -127,8 +130,8 @@ internal static class Program
             if (Files.MoveOver(Path.Combine(Root, "layouts"), shipped) is not { } moved) return null;
             string[] what = [.. new[] { moved.Hives == 0 ? "" : moved.Hives == 1 ? "1 hive" : $"{moved.Hives} hives",
                 moved.Beequips ? "your beequip list" : "", moved.Others == 0 ? "" : moved.Others == 1 ? "1 other file" : $"{moved.Others} other files" }.Where(t => t.Length > 0)];
-            string text = what.Length == 0 ? "" : $"Copied {string.Join(", ", what)} to {Files.Hives}. The old files stay where they are.";
-            if (moved.Failed.Count > 0) text += $"\r\n\r\nNot copied, tried again at the next start: {string.Join(", ", moved.Failed.Take(5))}";
+            string text = what.Length == 0 ? "" : $"Copied {string.Join(", ", what)} to {Files.Hives}. The original files were not changed.";
+            if (moved.Failed.Count > 0) text += $"\r\n\r\nCould not copy these files. The program will try again at the next start: {string.Join(", ", moved.Failed.Take(5))}";
             return text.Length == 0 ? null : text.Trim();
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
@@ -147,8 +150,8 @@ internal static class Program
             bool kept = Window?.KeepAfterError() == true;
             bool logged = WriteLog(ex);
             MessageBox.Show($"Something went wrong in {ProgramNames.DisplayName}.\r\n\r\n" + (ex?.Message ?? "") + "\r\n\r\n" +
-                (kept ? "Your unsaved work is kept. Save the hive now, or get it back at the next start." : "") +
-                (logged ? $"\r\nDetails for the maker, without your data: {Files.Log}" : ""), ProgramNames.DisplayName, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                (kept ? "Your unsaved work has been kept. Save the hive now, or recover it at the next start." : "") +
+                (logged ? $"\r\nError details for the developer, without your data: {Files.Log}" : ""), ProgramNames.DisplayName, MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
         finally { failing = false; }
     }

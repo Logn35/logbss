@@ -31,7 +31,7 @@ public static class ComboPlaces
     /// <returns>Why it does not work, leaving the hive unchanged, or null on success.</returns>
     public static string? Put(HiveLayout hive, GameData data, ComboDef combo, int[] place, bool gifted, int level)
     {
-        if (hive.AllowedCombos?.Contains(combo.Code) == false) return "Switched off in this hive";
+        if (hive.AllowedCombos?.Contains(combo.Code) == false) return "Turned off in this hive";
         var original = hive.Slots;
         var slots = (HiveSlot[])original.Clone();
         foreach (var (j, i) in place.Index())

@@ -7,9 +7,9 @@ namespace HiveCalc.App;
 internal sealed partial class MainWindow
 {
     private readonly TabControl advancedTabs = new() { Dock = DockStyle.Fill };
-    private readonly CheckBox returnFull = Check("Go home when the bag is full");
+    private readonly CheckBox returnFull = Check("Return when the bag is full");
     private readonly NumericUpDown fieldBoost = Numeric(0,4), practiceHits = Numeric(0,100);
-    private readonly CheckBox alt = Check("An alt with Fuzzy or Tadpole helps");
+    private readonly CheckBox alt = Check("Alt with Fuzzy or Tadpole Bee");
     private readonly Label driveBonus = Label("");
     private readonly Label bestMinutes = Label("");
     private readonly ComboBox field = Combo(true); // typed names of new fields are allowed
@@ -32,7 +32,7 @@ internal sealed partial class MainWindow
     private readonly ToolTip scenarioHelp = new() { AutoPopDelay = 20000 };
     private readonly Label boostWarning = Label("Balloon growth under a field boost is unknown.");
     private readonly NumericUpDown balloonHeight = Numeric(0, 1000, 3), bagHeight = Numeric(0, 1000, 3);
-    private readonly CheckBox average = Check("Count buffs by the share of time they are active"), atHive = Check("Show conversion speed at the hive");
+    private readonly CheckBox average = Check("Average buffs over their uptime"), atHive = Check("Show conversion speed at the hive");
     private readonly ComboBox boost = Combo(), colorGather = Combo(), abilities = Combo();
     private readonly CheckBox multiplication = Check("Level also multiplies the Gather Amount mutation");
     private readonly DataGridView custom = Grid("?On", "+Source", "+Stat", ">Type", "+Value");
@@ -80,7 +80,7 @@ internal sealed partial class MainWindow
         dupedShare.ValueChanged += (_, _) => Change(() => doc.Scenario.DupedCollectShare = (double)dupedShare.Value / 100);
         mapShare.ValueChanged += (_, _) => Change(() => doc.Scenario.MapCorruptionShare = (double)mapShare.Value / 100);
         pollination.ValueChanged += (_, _) => Change(() => doc.Scenario.PollinationFactor = (double)pollination.Value);
-        resetCorrections = Button("Undo the adjustment", () => Correct());
+        resetCorrections = Button("Reset calibration", () => Correct());
         void EditCorrection(Action edit)
         {
             Change(edit);
@@ -126,27 +126,29 @@ internal sealed partial class MainWindow
         Help(alt,HoneyModel.PollinationHelp);
         Help(beesmas,"Sets Festive Nymph, Robo Party and Cool Breeze together.");
         Help(honeydayScenario,"The weekend replaces the weekly pollen and conversion bonus.");
-        Help(mapShare,"Time that Map Corruption covers your field, independently of Glitch.");
-        var model = Fields(("Token Link strength (%)",linkShare),("Adjust tokens picked up (×)",pickupCorrection),("Adjust pollen (×)",pollenCorrection),
-            ("Adjust conversion (×)",conversionCorrection),("Other minutes per hour",otherMinutes),("Bags lost (%)",lostBags),
-            ("Digital copies collected (%)",dupedShare),("One hit in Target Practice (%)",practiceHits),
-            ("Lobbed tokens collected (%)",lobShare),("Flowers grown by an alt (×)",pollination),("Boosted balloon size (×)",balloonFactor),
-            ("Gold balloon capacity (×)",goldSize),("Gold chance (%)",goldChance),("Gold per level (%)",goldLevel),
+        Help(mapShare,"Share of time Map Corruption covers your field, independent of Glitch.");
+        var model = Fields(("Token Link strength (%)",linkShare),("Token pickup correction (×)",pickupCorrection),("Pollen correction (×)",pollenCorrection),
+            ("Conversion correction (×)",conversionCorrection),("Other minutes per hour",otherMinutes),("Bags lost (%)",lostBags),
+            ("Digital copies collected (%)",dupedShare),("Target Practice with one hit (%)",practiceHits),
+            ("Lobbed tokens collected (%)",lobShare),("Pollination by an alt (×)",pollination),("Boosted balloon size (×)",balloonFactor),
+            ("Gold balloon capacity (×)",goldSize),("Gold balloon chance (%)",goldChance),("Gold balloon chance per level (%)",goldLevel),
             ("Balloon height",balloonHeight),("Bag height",bagHeight));
-        Help(otherMinutes,"Time spent away from gathering and converting. Edit to replace the old walking estimate.");
-        Help(lostBags,"How often a full bag is lost on the way home. The hive balloon stays.");
-        Help(linkShare,"How many missed tokens a Link rescues. Pickup and pollen adjust with this choice.");
+        Help(balloonHeight,"Used to calculate flight distance for balloon conversion.");
+        Help(bagHeight,"Used to calculate flight distance for bag conversion.");
+        Help(otherMinutes,"Time spent neither gathering nor converting. Enter a value to replace the old walking estimate.");
+        Help(lostBags,"How often a full bag is lost on the way home. The hive balloon is kept.");
+        Help(linkShare,"Share of missed tokens a Token Link collects. Token pickup and pollen calibration change with it.");
         Help(pollination,HoneyModel.PollinationHelp);
-        Help(dupedShare,"Set to 0 if the player never stops for Digital copies.");
+        Help(dupedShare,"Set to 0 if you never stop for Digital copies.");
         Help(goldChance,"Gifted Buoyant chance doubles in a boosted field.");
-        foreach(var c in new[] {pickupCorrection,pollenCorrection,conversionCorrection}) Help(c,"Edits apply to this field. 1 leaves the estimate as it is. Hourly reports can set these numbers.");
+        foreach(var c in new[] {pickupCorrection,pollenCorrection,conversionCorrection}) Help(c,"Applies to this field. 1 leaves the estimate unchanged. Calibrate from reports sets these numbers.");
         foreach(var (color,control) in drives) {
             control.AccessibleName = Title(color) + " drives";
             Help(control, $"Digital Bee {color} drives installed, up to 500.");
         }
         advancedTabs.Tab("Estimates",ScrollPage(Stack((model,0),(average,0),(atHive,0),(resetCorrections,0))));
         advancedTabs.Tab("Custom effects",BuildCustom());
-        advancedTabs.Tab("Rules",ScrollPage(Stack((Fields(("4 field boosts",boost),("Matching colour",colorGather),("Ability scaling",abilities)),0),
+        advancedTabs.Tab("Rules",ScrollPage(Stack((Fields(("4 field boosts",boost),("Matching color",colorGather),("Ability scaling",abilities)),0),
             (multiplication,0),(unreleased,0),(Button("Stat sensitivity...",()=>Analyse(false)),0))));
         return Group("Field and trip", Stack((basic, 0), (returnFull, 0), (beesmas, 0), (alt, 0), (boostWarning, 0),
             (Flow(Button("Blooms...", OpenBlooms), Button("Compare Honeyday...", CompareHoneyday), Button("Advanced settings...", Advanced)), 0)), true);
@@ -166,7 +168,7 @@ internal sealed partial class MainWindow
     {
         ShowKept("Advanced settings", 610, 630, () => (advancedTabs, [Button("Restore defaults", () =>
         {
-            if (doc.Custom.Count > 0 && MessageBox.Show(advancedTabs.FindForm(), "Reset advanced settings and remove custom effects? Undo will restore them.",
+            if (doc.Custom.Count > 0 && MessageBox.Show(advancedTabs.FindForm(), "Reset advanced settings and remove custom effects? You can undo this.",
                 "Restore defaults", MessageBoxButtons.OKCancel) != DialogResult.OK) return;
             Change(() =>
             {

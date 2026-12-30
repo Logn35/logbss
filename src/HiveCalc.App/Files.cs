@@ -6,7 +6,7 @@ namespace HiveCalc.App;
 
 internal sealed partial class MainWindow
 {
-    private const string LayoutFilter = "Hive layouts (*.hive.json)|*.hive.json|JSON files (*.json)|*.json";
+    private const string LayoutFilter = "Hive files (*.hive.json)|*.hive.json|JSON files (*.json)|*.json";
     private static string Recovery => Program.Files.Recovery;
     private static string RecentList => Program.Files.Recent;
 
@@ -39,7 +39,7 @@ internal sealed partial class MainWindow
         recoveryTimer.Stop();
         if (!Dirty) return;
         try { LayoutStore.Save(Recovery, doc, backup: false); }
-        catch (Exception ex) { status.Text = $"Recovery copy failed. {ex.Message}"; }
+        catch (Exception ex) { status.Text = $"Could not save the recovery copy. {ex.Message}"; }
     }
 
     /// <summary>After an unexpected error. True when there was unsaved work and it is on disk.</summary>
@@ -103,7 +103,7 @@ internal sealed partial class MainWindow
             Reset(layout, template ? null : path, template);
             var bonus = Honeyday.CustomBonus(layout);
             if (bonus != HoneydayBonus.Off && MessageBox.Show(this,
-                $"This hive has a custom Honeyday bonus. Replace those two effects with {Honeyday.Names[(int)bonus]} in Field and buffs? This also replaces any existing Honeyday setting.",
+                $"This hive has a custom Honeyday bonus. Replace its two effects with the {Honeyday.Names[(int)bonus]} setting in Field and buffs? This also replaces any existing Honeyday setting.",
                 "Use the Honeyday setting", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
                 Change(() => Honeyday.ConvertCustom(doc));
@@ -116,7 +116,7 @@ internal sealed partial class MainWindow
         {
             string previous = SafeFile.BackupOf(path);
             if (!File.Exists(previous)) { Error($"Could not open {Path.GetFileName(path)}.", ex); return; }
-            if (MessageBox.Show(this, $"Could not open {Path.GetFileName(path)}.\r\n\r\n{ex.Message}\r\n\r\nOpen the version before the last save instead?", ProgramNames.DisplayName,
+            if (MessageBox.Show(this, $"Could not open {Path.GetFileName(path)}.\r\n\r\n{ex.Message}\r\n\r\nOpen the previously saved version instead?", ProgramNames.DisplayName,
                 MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes) Open(previous, true);
         }
     }
@@ -137,7 +137,7 @@ internal sealed partial class MainWindow
             path = save.FileName;
             if (InProgramExamples(path))
             {
-                MessageBox.Show(this, "The examples of the program stay as they are. Choose another folder.", ProgramNames.DisplayName, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(this, "The included examples cannot be overwritten. Choose another folder.", ProgramNames.DisplayName, MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return false;
             }
         }
@@ -156,7 +156,7 @@ internal sealed partial class MainWindow
             RefreshMine();
             return true;
         }
-        catch (Exception ex) { Error("Could not save the layout.", ex); return false; }
+        catch (Exception ex) { Error("Could not save the hive.", ex); return false; }
     }
 
     private string SafeName() => string.Join("_", (doc.Name ?? "Hive").Split(Path.GetInvalidFileNameChars()));
@@ -185,7 +185,7 @@ internal sealed partial class MainWindow
                     s.Mul.ToString("G"), Difference(s));
             status.Text = $"Saved {save.FileName}";
         }
-        catch (Exception ex) { Error("Could not export this layout.", ex); }
+        catch (Exception ex) { Error("Could not export the hive.", ex); }
     }
 
     private void Error(string title, Exception ex) => MessageBox.Show(this, title + "\r\n\r\n" + ex.Message,

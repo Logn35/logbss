@@ -41,7 +41,7 @@ public sealed partial class DiscordReports : IDisposable
 
     public DiscordReports(string token, string channel, HttpMessageHandler? handler = null, Func<TimeSpan, CancellationToken, Task>? wait = null)
     {
-        this.token = CleanToken(token) ?? throw new DiscordProblem("This does not look like a bot token. Copy it again on the Bot page.");
+        this.token = CleanToken(token) ?? throw new DiscordProblem("This does not look like a bot token. Copy it again from the Bot page.");
         this.channel = ChannelId(channel) ?? throw new DiscordProblem("This is not a channel link. Right-click the channel in Discord and choose Copy Link.");
         this.wait = wait ?? Task.Delay;
         // A redirect could lead away from the allowed addresses.
@@ -89,14 +89,14 @@ public sealed partial class DiscordReports : IDisposable
         string name = Text(info.RootElement, "name") is string s ? "#" + s : "The channel";
         using var recent = await Ask("/messages?limit=50", cancel);
         var messages = recent.RootElement.EnumerateArray().ToList();
-        if (messages.Count == 0) return $"{name} can be read. It has no messages yet.";
+        if (messages.Count == 0) return $"The bot can read {name}. There are no messages yet.";
         if (ContentHidden(messages)) throw HiddenContent();
         int reports = messages.SelectMany(Pictures).Count(p => p.CouldBeReport);
-        return $"{name} can be read. " + (reports > 0 ? $"Pictures that look like reports: {reports}." : "No report among its latest messages yet.");
+        return $"The bot can read {name}. " + (reports > 0 ? $"Pictures that look like reports: {reports}." : "There are no reports in the latest messages.");
     }
 
     private static DiscordProblem HiddenContent() =>
-        new("The bot sees the messages but not what is in them. Switch on Message Content Intent on the Bot page.");
+        new("The bot can see messages but not their content. Turn on Message Content Intent on the Bot page.");
 
     private static string? Text(JsonElement source, string name) =>
         source.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : null;
@@ -180,7 +180,7 @@ public sealed partial class DiscordReports : IDisposable
     }
 
     private static DiscordProblem Offline() => new("No connection to Discord.", temporary: true);
-    private static DiscordProblem NotUnderstood() => new("Discord sent an answer the program does not understand.", temporary: true);
+    private static DiscordProblem NotUnderstood() => new("Discord sent an unexpected response.", temporary: true);
 
     private async Task<JsonDocument> Ask(string what, CancellationToken cancel)
     {
@@ -188,12 +188,12 @@ public sealed partial class DiscordReports : IDisposable
         switch ((int)response.StatusCode)
         {
             case 200: break;
-            case 401: throw new DiscordProblem("Discord does not accept the bot token. Copy it again on the Bot page.");
+            case 401: throw new DiscordProblem("Discord rejected the bot token. Copy it again from the Bot page.");
             case 403: throw new DiscordProblem(what.Length == 0
-                ? "The bot may not see this channel. Invite it to the server. For a private channel also add it to the channel."
-                : "The bot may not read this channel. It needs View Channel and Read Message History.");
-            case 404: throw new DiscordProblem("Discord does not know this channel. Copy the channel link again.");
-            case >= 500: throw new DiscordProblem("Discord has a problem at the moment.", temporary: true);
+                ? "The bot cannot see this channel. Invite it to the server. For a private channel, also add it to the channel."
+                : "The bot cannot read this channel. It needs the View Channel and Read Message History permissions.");
+            case 404: throw new DiscordProblem("Discord could not find this channel. Copy the channel link again.");
+            case >= 500: throw new DiscordProblem("Discord is having problems at the moment.", temporary: true);
             default: throw new DiscordProblem($"Discord refused the request ({(int)response.StatusCode}).");
         }
         try
@@ -229,7 +229,7 @@ public sealed partial class DiscordReports : IDisposable
             double seconds = Seconds(response, "Retry-After") ?? Seconds(response, "X-RateLimit-Reset-After") ?? 5;
             response.Dispose();
             if (attempt >= 3 || seconds > 60)
-                throw new DiscordProblem("Discord asks to wait. The program tries again later.", temporary: true)
+                throw new DiscordProblem("Discord is limiting requests. The program will try again later.", temporary: true)
                     { RetryAfter = TimeSpan.FromSeconds(Math.Min(seconds, 86400)) };
             await wait(TimeSpan.FromSeconds(seconds + .1), cancel);
         }

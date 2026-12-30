@@ -42,7 +42,7 @@ public sealed class GameData
             }
             catch (JsonException ex) { data.LoadProblems.Add($"{file}, line {1 + ex.LineNumber}: {Reason(ex)}"); }
             catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException) { data.LoadProblems.Add($"{file} is missing."); }
-            catch (KeyNotFoundException) { data.LoadProblems.Add($"{file}: a list with its usual name is missing."); }
+            catch (KeyNotFoundException) { data.LoadProblems.Add($"{file}: an expected list is missing."); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
             {
                 data.LoadProblems.Add($"{file}: {ex.Message}");
@@ -65,7 +65,7 @@ public sealed class GameData
                     if (item is GearDef gear && slot != null) item = (T)(object)(gear with { Slot = slot });
                     var key = id(item);
                     if (string.IsNullOrWhiteSpace(key)) throw new JsonException("Empty identifier.");
-                    if (!table.TryAdd(key, item)) data.LoadProblems.Add($"{reading}, line {LineOf(element, 0)}: '{key}' is there twice.");
+                    if (!table.TryAdd(key, item)) data.LoadProblems.Add($"{reading}, line {LineOf(element, 0)}: '{key}' is listed twice.");
                 }
                 catch (JsonException ex)
                 {
@@ -90,7 +90,7 @@ public sealed class GameData
                 foreach (var row in root.EnumerateObject())
                     if (data.Beequips.TryGetValue(row.Name, out var item))
                         data.Beequips[row.Name] = item with { GoodRoll = row.Value.Deserialize<Dictionary<string, double>>(Json) };
-                    else data.LoadProblems.Add($"{reading}, line {LineOf(row.Value, 0)}: there is no beequip '{row.Name}'.");
+                    else data.LoadProblems.Add($"{reading}, line {LineOf(row.Value, 0)}: unknown beequip '{row.Name}'.");
             });
         Read("combos.json", root => Index(Rows(root, "combos"), data.Combos, x => x.Code));
         Read("amulets.json", root =>

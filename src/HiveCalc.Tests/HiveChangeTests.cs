@@ -108,7 +108,7 @@ public class HiveChangeTests
         var one = Assert.Single(groups, g => g.Combos.Contains(combo.Code));
         Assert.All(HiveChanges.Slots(before, best.Hive).Intersect(best.Slots), i => Assert.Contains(i, one.Slots));
         // One bee of each kind that may be there only once.
-        Assert.All(best.Hive.Slots.Where(s => s.Bee != null && Data.Bees[s.Bee].Rarity == "Event").CountBy(s => s.Bee), g => Assert.Equal(1, g.Value));
+        Assert.All(best.Hive.Slots.Where(s => s.Bee != null && Data.Bees[s.Bee].Rarity == "Event").CountBy(s => s.Bee!), g => Assert.Equal(1, g.Value));
         var adds = HiveChanges.Adds(before, best.Hive, groups, [.. groups.Select(_ => true)], Data);
         if (groups.Count == 1) Assert.Equal(best.Honey / HoneyAnalysis.Honey(before, Data) - 1, adds[0], 9);
     }

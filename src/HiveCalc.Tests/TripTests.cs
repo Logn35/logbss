@@ -190,8 +190,16 @@ public class TripTests
             File.WriteAllText(path, legacy.ToJsonString());
             var loaded = LayoutStore.Load(path);
             Assert.Equal(LayoutCorrections.None, LayoutCorrections.Of(loaded.Scenario));
-            Assert.Contains("Obsolete tuning", loaded.Notes);
-            Assert.Contains(Calculator.Calculate(loaded, Data).Warnings, w => w.Contains("Obsolete tuning"));
+            const string warning = "Outdated calibration removed. Using the default calibration.";
+            Assert.EndsWith(warning, loaded.Notes);
+            Assert.Contains(warning, Calculator.Calculate(loaded, Data).Warnings);
+
+            const string legacyNotes = "Original notes.\nObsolete tuning removed. Using standard report calibration.";
+            loaded.Notes = legacyNotes;
+            LayoutStore.Save(path, loaded);
+            var reloaded = LayoutStore.Load(path);
+            Assert.Equal(legacyNotes, reloaded.Notes);
+            Assert.Contains(warning, Calculator.Calculate(reloaded, Data).Warnings);
             Assert.Equal(.2, h.Scenario.PickupCorrection);
         }
         finally { File.Delete(path); }

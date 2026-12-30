@@ -35,10 +35,10 @@
       "src": "https://bee-swarm-simulator.fandom.com/wiki/Buffs_%26_Debuffs",
       "conf": "high",
       "comboModifiers": [
-        "HC309 +1 max (all colours)",
+        "HC309 +1 max (all colors)",
         "HC445 +3 max, duration x0.5",
         "HC448 +1% Pollen/stack, duration x0.75",
-        "HC490 +10% own colour Pollen/stack, duration x0.5",
+        "HC490 +10% own color Pollen/stack, duration x0.5",
         "HC319 +1 max",
         "HC415 +1 max"
       ]
@@ -64,10 +64,10 @@
       "src": "https://bee-swarm-simulator.fandom.com/wiki/Buffs_%26_Debuffs",
       "conf": "high",
       "comboModifiers": [
-        "HC309 +1 max (all colours)",
+        "HC309 +1 max (all colors)",
         "HC445 +3 max, duration x0.5",
         "HC448 +1% Pollen/stack, duration x0.75",
-        "HC490 +10% own colour Pollen/stack, duration x0.5",
+        "HC490 +10% own color Pollen/stack, duration x0.5",
         "HC320 +1 max",
         "HC408 +5% Unique Instant Conversion/stack",
         "King Beetle Amulet can roll +1 max"
@@ -94,10 +94,10 @@
       "src": "https://bee-swarm-simulator.fandom.com/wiki/Buffs_%26_Debuffs",
       "conf": "high",
       "comboModifiers": [
-        "HC309 +1 max (all colours)",
+        "HC309 +1 max (all colors)",
         "HC445 +3 max, duration x0.5",
         "HC448 +1% Pollen/stack, duration x0.75",
-        "HC490 +10% own colour Pollen/stack, duration x0.5"
+        "HC490 +10% own color Pollen/stack, duration x0.5"
       ]
     },
     {
@@ -1159,7 +1159,7 @@
       "maxStacks": 1,
       "durationSec": null,
       "inputs": "toggle",
-      "description": "Always on while a Star Amulet with this passive is worn. Do not count it twice if the amulet data already has it.",
+      "description": "Always active while a Star Amulet with this passive is equipped. Do not turn it on if the amulet already includes it.",
       "blueRelevant": true,
       "src": "https://bee-swarm-simulator.fandom.com/wiki/Buffs_%26_Debuffs",
       "conf": "high"
@@ -1178,7 +1178,7 @@
       "maxStacks": 1,
       "durationSec": null,
       "inputs": "toggle",
-      "description": "Always on while a Star Amulet with this passive is worn. Do not count it twice if the amulet data already has it.",
+      "description": "Always active while a Star Amulet with this passive is equipped. Do not turn it on if the amulet already includes it.",
       "blueRelevant": true,
       "src": "https://bee-swarm-simulator.fandom.com/wiki/Buffs_%26_Debuffs",
       "conf": "high"
@@ -1197,7 +1197,7 @@
       "maxStacks": 1,
       "durationSec": null,
       "inputs": "toggle",
-      "description": "Always on while a Star Amulet with this passive is worn. Do not count it twice if the amulet data already has it.",
+      "description": "Always active while a Star Amulet with this passive is equipped. Do not turn it on if the amulet already includes it.",
       "blueRelevant": false,
       "src": "https://bee-swarm-simulator.fandom.com/wiki/Buffs_%26_Debuffs",
       "conf": "high"
@@ -1216,7 +1216,7 @@
       "maxStacks": 1,
       "durationSec": null,
       "inputs": "toggle",
-      "description": "Always on while a Star Amulet with this passive is worn. Do not count it twice if the amulet data already has it.",
+      "description": "Always active while a Star Amulet with this passive is equipped. Do not turn it on if the amulet already includes it.",
       "blueRelevant": true,
       "src": "https://bee-swarm-simulator.fandom.com/wiki/Buffs_%26_Debuffs",
       "conf": "high"
@@ -1235,7 +1235,7 @@
       "maxStacks": 1,
       "durationSec": null,
       "inputs": "toggle",
-      "description": "Always on while a Star Amulet with this passive is worn. Do not count it twice if the amulet data already has it.",
+      "description": "Always active while a Star Amulet with this passive is equipped. Do not turn it on if the amulet already includes it.",
       "blueRelevant": false,
       "src": "https://bee-swarm-simulator.fandom.com/wiki/Buffs_%26_Debuffs",
       "conf": "high"
@@ -2425,7 +2425,7 @@
       "maxStacks": 1,
       "durationSec": 8,
       "inputs": "toggle",
-      "description": "Replaces the ordinary Cloud Boost.",
+      "description": "Replaces the regular Cloud Boost.",
       "blueRelevant": true,
       "src": "https://bee-swarm-simulator.fandom.com/wiki/Buffs_%26_Debuffs",
       "conf": "high",
@@ -4130,7 +4130,7 @@
       "maxStacks": 1,
       "durationSec": 900,
       "inputs": "toggle",
-      "description": "Given on every activation. Add the bonus of each sticker ever stacked (stickerStackItems in this file). 15 minutes +10s per stacked sticker, maximum 60 minutes at 270.",
+      "description": "Given on every activation. Add the bonus of each sticker ever stacked. 15 minutes +10s per stacked sticker, maximum 60 minutes at 270.",
       "blueRelevant": true,
       "src": "https://bee-swarm-simulator.fandom.com/wiki/Sticker_Stack",
       "conf": "medium",
@@ -4590,7 +4590,7 @@
       "maxStacks": 1,
       "durationSec": 3600,
       "inputs": "toggle",
-      "description": "The wiki's listed maximum with every sticker, hive skin, cub skin and voucher stacked. Includes the base; use it instead of base + items.",
+      "description": "The wiki's listed maximum with every sticker, hive skin, cub skin and voucher stacked. Includes the base; use it instead of the base and single stickers.",
       "blueRelevant": true,
       "src": "https://bee-swarm-simulator.fandom.com/wiki/Sticker_Stack",
       "conf": "medium",

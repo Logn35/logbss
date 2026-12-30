@@ -16,7 +16,7 @@ internal static class Metrics
         });
         double capacity = Stat("Capacity") * colored * Stat(field.Name + " Capacity");
         Add("capacity", "Capacity here", capacity, "number", "Capacity",
-            $"Capacity × (product over colours of 1 + nominal share × (colour capacity − 1)) × {field.Name} capacity. Colour factor {colored:G6}.");
+            $"Capacity × (product over colors of 1 + nominal share × (color capacity − 1)) × {field.Name} capacity. Color factor {colored:G6}.");
         Add("criticalChance", "Critical chance", Math.Clamp(Stat("Critical Chance"), 0, 1), "percent", "Critical", "Player chance, before personal bee effects.");
         Add("criticalPower", "Critical power", Stat("Critical Power"), "multiplier", "Critical", "Player critical hit multiplier.");
         double crit = BeeMath.ExpectedCrit(Stat("Critical Chance"), Stat("Critical Power"), Stat("Super-Crit Chance"), Stat("Super-Crit Power"));
@@ -29,8 +29,8 @@ internal static class Metrics
             double pollen = common * Stat(color + " Pollen");
             Add(id + "Pollen", color + " pollen", pollen, "multiplier", "Pollen", $"Pollen × {field.Name} pollen × {color} pollen, before crit.");
             double ability = pollen * Stat("Bee Ability Pollen");
-            Add(id + "Gather", color + " bee gather", pollen * Stat("Bee Gather Pollen"), "multiplier", "Pollen", "Colour result × Bee Gather Pollen, before bee class and crit.");
-            Add(id + "Ability", color + " bee ability", ability, "multiplier", "Pollen", "Colour result × Bee Ability Pollen, before bee class and crit.");
+            Add(id + "Gather", color + " bee gather", pollen * Stat("Bee Gather Pollen"), "multiplier", "Pollen", "Color result × Bee Gather Pollen, before bee class and crit.");
+            Add(id + "Ability", color + " bee ability", ability, "multiplier", "Pollen", "Color result × Bee Ability Pollen, before bee class and crit.");
             Add(id + "Bubble", color + " bubble", ability * Stat("Bubble Pollen"), "multiplier", "Pollen", "Bee ability result × Bubble Pollen.");
             var bomb = color == "White" ? "Buzz" : color;
             Add(id + "Bomb", color + " bomb", ability * Stat("Bomb Pollen") * Stat(bomb + " Bomb Pollen"), "multiplier", "Pollen",
@@ -38,7 +38,7 @@ internal static class Metrics
             double instant = StatRules.Combine(Stat($"Instant {color} Conversion"), Stat($"Instant {field.Name} Conversion"),
                 Stat("Instant Conversion"), Stat("Unique Instant Conversion"), Stat($"Unique Instant {color} Conversion"));
             Add(id + "Instant", color + " instant conversion", instant, "percent", "Conversion",
-                "Each of colour, field, general and individual unique bonuses converts its share of what remains.");
+                "Each of color, field, general and individual unique bonuses converts its share of what remains.");
         }
         double outside = r.Bees.Sum(b => b.Stats["Field Convert Per Second"]);
         double hive = r.Bees.Sum(b => b.Stats["Hive Convert Per Second"]);

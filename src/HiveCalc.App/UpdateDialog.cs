@@ -5,7 +5,7 @@ namespace HiveCalc.App;
 
 internal static class UpdateDialog
 {
-    internal const string AutomaticLabel = $"Tell me about new versions when {ProgramNames.DisplayName} starts";
+    internal const string AutomaticLabel = $"Check for updates when {ProgramNames.DisplayName} starts";
 
     internal static (string? Staged, string? Message) Show(Form owner, ReleaseUpdates service, Version current,
         UpdateOffer offer, Func<bool, bool> setAutomatic)
@@ -17,7 +17,7 @@ internal static class UpdateDialog
         var heading = Heading($"{ProgramNames.DisplayName} {offer.Version} is available", 1.45f);
         using var headingFont = heading.Font;
         heading.Margin = new Padding(0, 0, 0, 2);
-        var introduction = Label($"You have {current}. Your hives and reports are kept.");
+        var introduction = Label($"You have version {current}. Your hives and reports will be kept.");
         introduction.Margin = new Padding(1, 0, 0, 10);
 
         var box = new RichTextBox
@@ -138,7 +138,7 @@ internal static class UpdateDialog
             {
                 if (!downloading) return;
                 progress.Value = (int)(100 * p.Received / p.Total);
-                info.Text = p.Received == p.Total ? "Checking the download..." :
+                info.Text = p.Received == p.Total ? "Verifying the download..." :
                     $"Downloading {offer.Version}: {p.Received / 1048576.0:0.#} of {p.Total / 1048576.0:0.#} MB";
             });
             staged = await Task.Run(() => service.DownloadAsync(offer, UpdateRuntime.Folder, UpdateRuntime.SelfCheck, activity, cancel.Token));
@@ -148,7 +148,7 @@ internal static class UpdateDialog
                 ReleaseUpdates.RemoveDownload(Path.GetDirectoryName(staged)!);
                 staged = null;
             }
-            if (staged == null && !cancel.IsCancellationRequested) message = "Could not download or check the update.";
+            if (staged == null && !cancel.IsCancellationRequested) message = "Could not download or verify the update.";
             form.Close();
         };
         form.ShowDialog(owner);

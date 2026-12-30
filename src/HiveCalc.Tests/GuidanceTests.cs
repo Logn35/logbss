@@ -40,9 +40,9 @@ public class GuidanceTests
     {
         var hive = With(Hustle).Hive;
         Slot(hive, "Festive").Mutation = Mutation("Gather Amount");
-        Assert.Equal("Hive Hustle: Festive needs a Convert Rate mutation, it has Gather Amount.", ComboReasons.Inactive(hive, Data).Single().ToString());
+        Assert.Equal("Hive Hustle: Festive needs a Convert Rate mutation (has Gather Amount).", ComboReasons.Inactive(hive, Data).Single().ToString());
         Slot(hive, "Festive").Mutation = null;
-        Assert.Equal("Festive needs a Convert Rate mutation, it has none", ComboReasons.Inactive(hive, Data).Single().Reason);
+        Assert.Equal("Festive needs a Convert Rate mutation (has none)", ComboReasons.Inactive(hive, Data).Single().Reason);
         hive = With(Pop).Hive;
         Slot(hive, "Music").Mutation = null;
         Assert.StartsWith("Music needs an Energy mutation", ComboReasons.Inactive(hive, Data).Single().Reason);
@@ -149,7 +149,7 @@ public class GuidanceTests
         var hive = LayoutStore.Clone(target);
         foreach (var slot in hive.Slots) slot.Beequip = null;
         // Items of the wanted hive that the player lacks count as something to get.
-        Assert.Contains(UpgradePlanner.Rank(hive, target, Data, []), s => s.Kind == "Beequip" && s.Note == "Worn in the target hive");
+        Assert.Contains(UpgradePlanner.Rank(hive, target, Data, []), s => s.Kind == "Beequip" && s.Note == "Used in the target hive");
         target = LayoutStore.Clone(hive);
         Assert.DoesNotContain(UpgradePlanner.Rank(hive, target, Data, []), s => s.Kind == "Beequip");
         var drum = OwnedBeequip.New(Data.Beequips["Toy Drum"]);

@@ -11,7 +11,7 @@ internal sealed partial class MainWindow
         public string Change => Reason.Length != 0 ? Reason : double.IsNaN(Fraction) ? "" : Delta(Fraction,"%");
     }
     private readonly Dictionary<ComboBox, Dictionary<string, Preview>> previews = [];
-    private readonly CheckBox bestGear = Check("Best first in the lists");
+    private readonly CheckBox bestGear = Check("Sort by honey");
     private CancellationTokenSource? choicesPending;
     private bool choicesBusy;
 
@@ -64,18 +64,18 @@ internal sealed partial class MainWindow
     {
         if (item==null) return null;
         if(item.OwnedId!=null && (indices.Length>1 || OwnedBeequip.Worn(h,myItems).Any(p=>
-            !indices.Contains(p.Key) && p.Value.Item.OwnedId==item.OwnedId))) return "Another bee wears this copy";
-        if (!Data.Beequips.TryGetValue(item.Id,out var def)) return "Unknown to this version";
+            !indices.Contains(p.Key) && p.Value.Item.OwnedId==item.OwnedId))) return "Equipped on another bee";
+        if (!Data.Beequips.TryGetValue(item.Id,out var def)) return "Not recognized by this version";
         var worn=h.Slots.Take(h.SlotCount).Where((s,i)=>!indices.Contains(i) && s.Beequip!=null).ToArray();
         if (worn.Length+indices.Length>h.BeequipLimit) return "All beequip slots are in use";
         if (def.Limit is int max && worn.Count(s=>s.Beequip!.Id==item.Id)+indices.Length>max) return $"Limit of {max} already reached";
         foreach(int i in indices)
         {
             var s=h.Slots[i];
-            if(s.Bee==null) return "Pick a bee first";
+            if(s.Bee==null) return "Select a bee first";
             if(!Data.Bees.TryGetValue(s.Bee,out var wearer)) return "Unknown bee";
             var reason=def.Requires.Unmet(wearer,s,Data).FirstOrDefault();
-            if(reason!=null) return "Needs "+reason;
+            if(reason!=null) return "Requires "+reason;
         }
         return null;
     }
@@ -145,7 +145,7 @@ internal sealed partial class MainWindow
             }
         }
         catch(OperationCanceledException) { }
-        catch(Exception ex) { if (!IsDisposed && !cancel.IsCancellationRequested) status.Text="Could not estimate choices. "+ex.GetBaseException().Message; }
+        catch(Exception ex) { if (!IsDisposed && !cancel.IsCancellationRequested) status.Text="Could not calculate the honey changes. "+ex.GetBaseException().Message; }
         finally { if(!cancel.IsCancellationRequested) choicesBusy=false; }
     }
 }

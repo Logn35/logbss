@@ -5,7 +5,8 @@ namespace HiveCalc.Core;
 public static class LayoutStore
 {
     public const int CurrentVersion = 1;
-    internal const string TuningReset = "Obsolete tuning removed. Using standard report calibration.";
+    internal const string TuningReset = "Outdated calibration removed. Using the default calibration.";
+    internal const string LegacyTuningReset = "Obsolete tuning removed. Using standard report calibration.";
 
     public static void Save(string path, HiveLayout layout, bool backup = true)
     {
@@ -30,7 +31,7 @@ public static class LayoutStore
         ? p.Value.TryGetInt32(out int version) ? version : int.MaxValue : 0;
 
     private static InvalidDataException Newer(string path) => new(
-        $"{Path.GetFileName(path)} was made by a newer version of {ProgramNames.DisplayName}. Get that version to use it. The file stays as it is.");
+        $"{Path.GetFileName(path)} was created by a newer version of {ProgramNames.DisplayName}. Update the program to open it. The file was not changed.");
 
     public static HiveLayout Load(string path)
     {
@@ -64,7 +65,7 @@ public static class LayoutStore
 
     private static void Validate(HiveLayout? layout)
     {
-        if (layout == null) throw new InvalidDataException("This hive document is empty.");
+        if (layout == null) throw new InvalidDataException("This hive file is empty.");
         if (layout.FormatVersion > CurrentVersion)
             throw new InvalidDataException($"This hive needs a newer version of {ProgramNames.DisplayName}.");
         if (layout.Slots?.Any(s => s?.Beequip?.Potential is double stars &&
@@ -80,7 +81,7 @@ public static class LayoutStore
             layout.Amulets.Values.Any(x => x?.Id == null || x.Stats == null || x.Passives == null ||
                 x.Stats.Any(s => s?.Stat == null) || x.Passives.Contains(null!)) ||
             layout.Buffs.ContainsValue(null!) || layout.Gear.ContainsValue(null!))
-            throw new InvalidDataException("Invalid hive document. Expected 50 slots, scenario, gear, amulets, buffs and custom effects.");
+            throw new InvalidDataException("Invalid hive file. Expected 50 slots, scenario, gear, amulets, buffs and custom effects.");
     }
 }
 

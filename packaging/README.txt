@@ -1,57 +1,62 @@
 Hive Calculator {VERSION}
-for Bee Swarm Simulator, game of {GAMEDATE}
+for the Bee Swarm Simulator version of {GAMEDATE}
 Part of logbss, tools for Bee Swarm Simulator.
 https://github.com/Logn35/logbss
 
 This is a beta. The estimates are still being checked and will change.
 
 What it is
-  Put your hive in, with gear, amulets and buffs, and see its stats, combos
-  and an estimate of honey per hour. It compares hives, looks for better ones
-  and lists what to get next. It does not touch the game.
+  Enter your hive with its gear, amulets and buffs to see its stats, combos
+  and an estimate of honey per hour. The program compares hives, searches for
+  better ones and suggests upgrades. It does not interact with the game.
 
 How to start
-  1. Unpack the whole zip into a folder of its own.
-  2. Start HiveCalculator.exe. Nothing has to be installed.
-     It needs Windows 10 or 11, 64 bit.
+  1. Extract the entire zip file into its own folder.
+  2. Start HiveCalculator.exe. No installation is needed. It requires 64-bit
+     Windows 10 or 11.
   3. Choose "Set up my hive...", or open an example.
   Windows may say "Windows protected your PC", because the program is not
-  signed. "More info" and then "Run anyway" starts it. Only do that if you
-  trust the place you got it from.
+  signed. To start it, click "More info" and then "Run anyway". Only do this
+  if you trust the source of the download.
 
-What the numbers rest on
+How the numbers are estimated
   Stats and combos come from the game's own tables, as published by the wiki
   and by players. See CREDITS.txt.
   Honey per hour is an estimate. The built-in estimate was checked with blue
-  macro hives in Pine Tree Forest. Differences between two hives are surer
-  than the number itself.
-  In Hourly reports, set the field of each hour and adjust the field you
-  gather in. A hive keeps an adjustment for each field. A field without its
-  own adjustment borrows the one with the most hours and shows its source.
-  The hourly average shows a warning for unchecked hives and fields.
-  Advanced settings and Undo the adjustment apply to the current field.
-  You can read pictures from Revolution Macro or type values from other macros.
+  macro hives in Pine Tree Forest. Differences between two hives are more
+  reliable than the number itself.
+  In Hourly reports, set the field of each hour, then calibrate the field you
+  gather in. A hive keeps a separate calibration for each field. A field
+  without its own calibration uses the one with the most hours and shows its
+  source.
+  The hourly average shows a warning for hives and fields that have not been
+  verified.
+  Advanced settings and Reset calibration apply to the current field.
+  The program can read pictures from Revolution Macro. For other macros, enter
+  the values yourself.
   All examples are blue hives.
 
 Where your files are
   Your hives:      Documents\logbss\Hive Calculator
   Everything else: %LOCALAPPDATA%\logbss\Hive Calculator
-                   (settings, My beequips, reports, a copy after a crash)
-  On first start, Hive Calculator copies files from the previous version into these
-  folders. If the copy stops, the next start finishes it.
-  Help, About opens both folders. The save before the last one is kept as .bak.
-  Update checks ask GitHub about releases. They send no player files or hive
-  details. Use the Help menu or the checkbox in the update window to turn
-  startup checks off.
-  Only if you set up Discord yourself, the program
-  reads your reports from the channel you name.
+                   (settings, My beequips, reports, crash recovery copy)
+  On first start, Hive Calculator copies files from the previous version.
+  If copying is interrupted, it is completed at the next start.
+  You can open both folders from Help > About. The previous version of a saved
+  file is kept as .bak.
+  Update checks contact GitHub for new releases. They send no player files or
+  hive details. You can turn off startup checks in the Help menu or in the
+  update window.
+  The program reads reports from Discord only if you set it up, and only from
+  the channel you choose.
 
 How to update
-  Use Help, Check for updates to check now. Read what changed and choose
-  Update and restart to download and install. Later asks again at the next
-  daily check. Skip this version waits for a newer one. If the folder cannot
-  be updated, open the release page, unpack the new zip into its own folder
-  and start it from there.
+  To check now, choose Help > Check for updates. Read the release notes, then
+  click Update and restart to download and install the update. Later reminds
+  you at the next daily check. Skip this version hides the update until a
+  newer one is released. If the folder cannot be updated, open the release
+  page, extract the new zip file into its own folder and start the program
+  from there.
 
-How to remove it
+How to uninstall
   Delete the program folder and the two folders above.

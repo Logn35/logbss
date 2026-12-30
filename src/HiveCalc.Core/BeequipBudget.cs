@@ -32,7 +32,7 @@ public sealed record BeequipBudget(int Points, double MinimumStars, List<string>
                 s.MaxTotal is double cap && (step < 0 ? value < cap - 1e-8 : value > cap + 1e-8))
             {
                 string shown = s.Op == EffectOp.Pct ? $"{100 * value:0.##}%" : $"{value:G5}";
-                problems.Add($"{s.Stat} {shown} is outside the recorded range. Check the item");
+                problems.Add($"{s.Stat} {shown} is outside the recorded range. Check the beequip");
                 continue;
             }
             if ((s.BaseChance == 0 && s.BaseChanceMax > 0 && s.BaseMin != null) ||

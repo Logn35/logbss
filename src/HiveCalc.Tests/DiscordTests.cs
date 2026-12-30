@@ -92,29 +92,29 @@ public class DiscordTests
     public async Task TestSaysInPlainWordsWhatIsWrong()
     {
         server.Channels = HttpStatusCode.Unauthorized;
-        Assert.Contains("does not accept the bot token", await Problem());
+        Assert.Contains("rejected the bot token", await Problem());
         server.Channels = HttpStatusCode.Forbidden;
-        Assert.Contains("may not see this channel", await Problem());
+        Assert.Contains("cannot see this channel", await Problem());
         server.Channels = HttpStatusCode.NotFound;
-        Assert.Contains("does not know this channel", await Problem());
+        Assert.Contains("could not find this channel", await Problem());
         server.Channels = HttpStatusCode.OK;
         server.History = HttpStatusCode.Forbidden;
         Assert.Contains("Read Message History", await Problem());
         server.History = HttpStatusCode.OK;
-        Assert.Equal("#reports can be read. It has no messages yet.", await Client().Test());
+        Assert.Equal("The bot can read #reports. There are no messages yet.", await Client().Test());
         server.Post(now, content: "");
         server.Post(now, content: "", type: 7);
         Assert.Contains("Message Content Intent", await Problem());
         await Assert.ThrowsAsync<DiscordProblem>(() => Client().Since("0"));
         server.Post(now);
-        Assert.Contains("No report among its latest messages", await Client().Test());
+        Assert.Contains("There are no reports in the latest messages", await Client().Test());
         server.Report("0800", now);
         Assert.Contains("look like reports: 1", await Client().Test());
         server.Offline = true;
         Assert.Equal("No connection to Discord.", await Problem());
         server.Offline = false;
         server.Next.Enqueue(FakeDiscord.Json("<html>"));
-        Assert.Contains("does not understand", await Problem());
+        Assert.Contains("sent an unexpected response", await Problem());
     }
 
     private async Task<(InboxResult Result, string? Last)> Check(ReportLibrary library, string? last, DiscordReports? client = null)
@@ -205,7 +205,7 @@ public class DiscordTests
         var busy = FakeDiscord.Json("{\"retry_after\":1.5}", HttpStatusCode.TooManyRequests);
         busy.Headers.TryAddWithoutValidation("Retry-After", "2");
         server.Next.Enqueue(busy);
-        Assert.Contains("can be read", await Client().Test());
+        Assert.Contains("The bot can read #reports", await Client().Test());
         Assert.Equal(2.1, Assert.Single(waits).TotalSeconds, 3);
         Assert.Equal(3, server.Requests.Count);
 

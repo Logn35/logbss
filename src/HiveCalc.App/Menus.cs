@@ -58,13 +58,13 @@ internal sealed partial class MainWindow
             Item("Re&move bees", ClearSlots, Keys.Delete), Item("Select &all", SelectAllSlots, Keys.Control | Keys.A), null,
             Item("&Details...", BeeDetails, Keys.Alt | Keys.Enter, "Alt+Enter"));
 
-        var pin = Item("&Keep these bees here", TogglePins);
-        var bees = Add("&Hive", Item("&Gift all bees", () => GiftAll(true)), Item("&Ungift all bees", () => GiftAll(false)), Item("Set all &levels...", LevelAll),
+        var pin = Item("Loc&k in place", TogglePins);
+        var bees = Add("&Hive", Item("Make all bees &gifted", () => GiftAll(true)), Item("Make all bees &ungifted", () => GiftAll(false)), Item("Set all &levels...", LevelAll),
             Item("&Remove all bees", RemoveAll), null, Item("&Best bee for this slot", BestBee, Keys.Control | Keys.B), pin, Item("&Arrange for combos...", Arrange), null,
             Item("My bee&quips...", MyBeequips), Item("&Set up my hive...", SetUp));
         bees.DropDownOpening += (_, _) => pin.Checked = hive.Selected.All(hive.Pins.Contains);
 
-        Add("&Tools", Item("&Optimize...", Optimize, Keys.F5), Item("&What to get next...", Upgrades, Keys.F6), Item("What I would &lose without...", WhatMatters), null,
+        Add("&Tools", Item("&Optimize...", Optimize, Keys.F5), Item("&Upgrade suggestions...", Upgrades, Keys.F6), Item("Re&moval impact...", WhatMatters), null,
             Item("&Compare with another hive...", Compare), Item("Compare &Honeyday...", CompareHoneyday), Item("Stat &sensitivity...", () => Analyse(false)), null,
             Item("Hourly &reports...", CompareReport), Item("&Advanced settings...", Advanced));
 
@@ -106,7 +106,7 @@ internal sealed partial class MainWindow
             foreach (var option in beequip.Items.Cast<Option>().Where(o => o.Id != Unreleased && InvalidItem(doc, slots, SelectedItem(o.Id)) == null).Take(40))
                 equip.DropDownItems.Add(Item(option.Name.Replace("&", "&&"), () => Wear(option.Id)));
         };
-        var pin = Item("Keep this bee here", TogglePins);
+        var pin = Item("Lock in place", TogglePins);
         ToolStripItem[] forBees = [giftedItem, mutate, equip];
         var more = Item("Place more of this bee", PlaceMore);
         menu.Items.AddRange([.. forBees, Item("Best bee for this slot", BestBee, shown: "Ctrl+B"), more, new ToolStripSeparator(),
@@ -120,7 +120,7 @@ internal sealed partial class MainWindow
             foreach (var item in forBees) item.Enabled = any;
             more.Enabled = any;
             giftedItem.Checked = any && Occupied.All(x => x.Gifted);
-            pin.Text = hive.Selected.Count > 1 ? "Keep these bees here" : "Keep this bee here";
+            pin.Text = hive.Selected.Count > 1 ? "Lock in place" : "Lock in place";
             pin.Checked = hive.Selected.All(hive.Pins.Contains);
         };
         return menu;

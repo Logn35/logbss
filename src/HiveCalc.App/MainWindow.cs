@@ -163,7 +163,7 @@ internal sealed partial class MainWindow : Form
         if (Screen.PrimaryScreen?.WorkingArea is Rectangle area && (Width >= area.Width || Height >= area.Height))
             WindowState = FormWindowState.Maximized;
         if (path == null && File.Exists(Recovery) &&
-            MessageBox.Show(this, "Recover the unsaved layout from the previous session?", ProgramNames.DisplayName,
+            MessageBox.Show(this, "Recover the unsaved hive from the previous session?", ProgramNames.DisplayName,
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
         {
             Open(Recovery, true);
@@ -279,9 +279,9 @@ internal sealed partial class MainWindow : Form
     {
         var bees = doc.Slots.Take(doc.SlotCount).Where(b => b.Bee != null).ToArray();
         var colours = bees.CountBy(b => Data.Bees.GetValueOrDefault(b.Bee!)?.Color ?? "unknown").OrderByDescending(c => c.Value)
-            .Select(c => $"{c.Value} {(c.Key == "Colorless" ? "colourless" : c.Key.ToLowerInvariant())}");
+            .Select(c => $"{c.Value} {(c.Key == "Colorless" ? "colorless" : c.Key.ToLowerInvariant())}");
         count.Text = bees.Length == 0 ? "No bees" : bees.Length == 1 ? "1 bee" : $"{bees.Length} bees";
-        count.ToolTipText = $"{bees.Count(b => b.Gifted)} gifted, {bees.Select(b => b.Bee).Distinct().Count()} kinds\n{string.Join(", ", colours)}\nAverage level {bees.Select(b => b.Level).DefaultIfEmpty().Average():0.#}";
+        count.ToolTipText = $"{bees.Count(b => b.Gifted)} gifted, {bees.Select(b => b.Bee).Distinct().Count()} types\n{string.Join(", ", colours)}\nAverage level {bees.Select(b => b.Level).DefaultIfEmpty().Average():0.#}";
     }
 
     private Dictionary<string, HoneyChange> ComboGains(HiveLayout layout) =>
@@ -336,13 +336,15 @@ internal sealed partial class MainWindow : Form
         if (notice.For == current && notice.Text.Length > 0) { status.Text = notice.Text; return; }
         status.Text = startShown ? "" : tool switch
         {
-            Tool.Gifted => "Click bees or drag over them to make them gifted or not. Esc stops.",
-            Tool.Mutation => $"Click bees or drag over them to give them {BrushName}. Esc stops.",
-            Tool.Erase => "Click bees or drag over them to remove them. Esc stops.",
+            Tool.Gifted => "Click or drag over bees to toggle gifted. Press Esc to cancel.",
+            Tool.Mutation => brush == null
+                ? "Click or drag over bees to remove their mutation. Press Esc to cancel."
+                : $"Click or drag over bees to apply {BrushName}. Press Esc to cancel.",
+            Tool.Erase => "Click or drag over bees to remove them. Press Esc to cancel.",
             _ when tabs.SelectedIndex == CombosTab => ComboPlacementStatus(),
-            _ when tabs.SelectedIndex == ResultsTab => "Tick a stat to see it on the Bees tab.",
-            _ => hive.Selected.Count > 1 ? $"{hive.Selected.Count} slots selected. Changes go to all of them." :
-                tabs.SelectedIndex == BeesTab && doc.Slots.All(s => s.Bee == null) ? "Choose a bee in the list, then click slots to place it." :
+            _ when tabs.SelectedIndex == ResultsTab => "Select a stat's check box to show it on the Bees tab.",
+            _ => hive.Selected.Count > 1 ? $"{hive.Selected.Count} slots selected. Changes apply to all of them." :
+                tabs.SelectedIndex == BeesTab && doc.Slots.All(s => s.Bee == null) ? "Select a bee in the list, then click slots to place it." :
                 $"Slot {hive.CursorIndex + 1}" + (small ? "" : ".  Ctrl+click or drag to select more bees.")
         };
     }

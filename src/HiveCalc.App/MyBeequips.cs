@@ -24,14 +24,14 @@ internal sealed partial class MainWindow
         return Data.Beequips.TryGetValue(id,out var def) ? BeequipBudget.Average(def) : null;
     }
     private string ItemType() => SelectedItem(beequip.Id())?.Id ?? "";
-    private static string Estimate(string roll) => roll=="Real" ? "real stats" : roll.ToLowerInvariant()+" stats assumed";
+    private static string Estimate(string roll) => roll=="Real" ? "actual stats" : "assumed "+roll.ToLowerInvariant()+" stats";
     private void ItemOptions()
     {
         var worn=OwnedBeequip.Worn(doc,myItems);
         string? id=Shared(Selection.Where(i=>doc.Slots[i].Bee!=null).Select(i=>
             worn.TryGetValue(i,out var entry)?ItemKey(entry):doc.Slots[i].Beequip?.Id));
         var options=myItems.Select((item,i)=>new Option(ItemKey(item),
-            $"Mine: {ItemName(item.Item.Id)} ({Estimate(item.Roll)})"));
+            $"Owned: {ItemName(item.Item.Id)} ({Estimate(item.Roll)})"));
         beequip.Options(options.Concat(Data.Beequips.Values.Where(x=>unreleased.Checked || x.Released)
             .OrderBy(x=>x.Name).Select(x=>new Option(x.Id,x.Id==id ? x.Name : x.Name+" (not owned, average stats)")))
             .Append(new Option(Unreleased,unreleased.Checked ? "Hide unreleased beequips" : "Show unreleased beequips")),id);
@@ -44,8 +44,8 @@ internal sealed partial class MainWindow
         using var dialog=Dialog("My beequips",960,590);
         var items=Clone(myItems);
         var worn=OwnedBeequip.Worn(doc,items).ToDictionary(p=>ItemKey(p.Value),p=>p.Key);
-        var list=new ReportList(("Beequip",145),("Stats",165),("Worn by",130));
-        var rollsGrid=Grid("Stat","+Value","Lowest","Highest");
+        var list=new ReportList(("Beequip",145),("Stats",165),("Equipped on",130));
+        var rollsGrid=Grid("Stat","+Value","Minimum","Maximum");
         rollsGrid.Columns[0].FillWeight=210;
         rollsGrid.DefaultCellStyle.WrapMode=DataGridViewTriState.True;
         rollsGrid.AutoSizeRowsMode=DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
@@ -53,21 +53,21 @@ internal sealed partial class MainWindow
         type.Options(Data.Beequips.Values.Where(d=>unreleased.Checked || d.Released).OrderBy(d=>d.Name).Select(d=>new Option(d.Id,d.Name)),null,null);
         type.SelectedIndex=0;
         var quality=Combo();
-        quality.Items.AddRange(["Low","Average","Good roll","Real"]);
+        quality.Options([new("Low","Low"),new("Average","Average"),new("Good roll","Good roll"),new("Real","Actual")], null, null);
         var potential=Combo();
         potential.Options(Enumerable.Range(0,11).Select(n=>new Option(n.ToString(),$"{n/2d:0.#} stars")),"","Unknown");
         var info=Label("");
         var countLabel=Label("");
-        var title=Label("Select an item");
+        var title=Label("Select a beequip");
         string? selected=null;
         bool loading=false;
         OwnedBeequip? Entry()=>items.Find(x=>ItemKey(x)==selected);
         void Rows()
         {
-            countLabel.Text=items.Count==0 ? "Your list is empty. Choose an item under New item and press Add, then type its real values on the right." :
-                $"{items.Count} beequips, {items.Count(i=>i.Roll!="Real")} with assumed stats. Type the real values on the right.";
+            countLabel.Text=items.Count==0 ? "No beequips yet. Choose one under New beequip and click Add, then enter its actual values on the right." :
+                $"{items.Count} beequip{(items.Count==1 ? "" : "s")}, {items.Count(i=>i.Roll!="Real")} with assumed stats. Enter the actual values on the right.";
             list.Rows(items.Select((x,i)=>new ReportRow(ItemKey(x),[$"{i+1}. {ItemName(x.Item.Id)}",Estimate(x.Roll),
-                worn.TryGetValue(ItemKey(x),out int slot)?$"{engine.BeeName(doc.Slots[slot].Bee!).Replace(" Bee","")}, slot {slot+1}":"Not worn"])),true);
+                worn.TryGetValue(ItemKey(x),out int slot)?$"{engine.BeeName(doc.Slots[slot].Bee!).Replace(" Bee","")}, slot {slot+1}":"Not equipped"])),true);
         }
         void Editor()
         {
@@ -77,17 +77,17 @@ internal sealed partial class MainWindow
                 rollsGrid.Rows.Clear();
                 var entry=Entry();
                 potential.Enabled=quality.Enabled=entry!=null;
-                if(entry==null) {title.Text="Select an item";info.Text="";return;}
+                if(entry==null) {title.Text="Select a beequip";info.Text="";return;}
                 var q=entry.Item;
                 if (!Data.Beequips.TryGetValue(q.Id,out var def))
                 {
                     potential.Enabled=quality.Enabled=false;
                     title.Text=ItemName(q.Id);
-                    info.Text="This version does not know the item. It stays in your list and counts nothing.";
+                    info.Text="This version does not recognize this beequip. It stays in your list but has no effect.";
                     return;
                 }
                 title.Text=def.Name;
-                quality.SelectedItem=entry.Roll;
+                Choose(quality,entry.Roll);
                 Choose(potential,(q.Potential*2)?.ToString()??"");
                 foreach(var stat in def.Stats)
                 {
@@ -96,7 +96,7 @@ internal sealed partial class MainWindow
                         q.Values.TryGetValue(stat.Key,out double value)?Amount(value,stat.Op):"",Amount(lo,stat.Op),Amount(hi,stat.Op));
                     rollsGrid.Rows[r].Tag=stat;
                 }
-                info.Text=BeequipBudget.Calculate(q,def).Problems.FirstOrDefault() ?? "Leave a value empty if your item does not have it.";
+                info.Text=BeequipBudget.Calculate(q,def).Problems.FirstOrDefault() ?? "Leave a value blank if your beequip does not have that stat.";
             }
             finally { loading=false; }
         }
@@ -121,13 +121,14 @@ internal sealed partial class MainWindow
             items[items.IndexOf(entry)]=entry with {Roll=mode};
             Rows();
             info.Text=BeequipBudget.Calculate(entry.Item,Data.Beequips[entry.Item.Id]).Problems.FirstOrDefault() ??
-                "Leave a value empty if your item does not have it.";
+                "Leave a value blank if your beequip does not have that stat.";
         }
         quality.SelectionChangeCommitted+=(_,_)=>{
-            Modify(quality.Text,q=>{ if(quality.Text!="Real") q.Values=BeequipBudget.Preset(Data.Beequips[q.Id],quality.Text).Values; });
+            string roll=quality.Id();
+            Modify(roll,q=>{ if(roll!="Real") q.Values=BeequipBudget.Preset(Data.Beequips[q.Id],roll).Values; });
             Editor();
         };
-        potential.SelectionChangeCommitted+=(_,_)=>Modify(quality.Text,q=>q.Potential=int.TryParse(potential.Id(),out int n)?n/2d:null);
+        potential.SelectionChangeCommitted+=(_,_)=>Modify(quality.Id(),q=>q.Potential=int.TryParse(potential.Id(),out int n)?n/2d:null);
         rollsGrid.CellValueChanged+=(_,e)=>{
             if(loading || e.ColumnIndex!=1 || e.RowIndex<0 || rollsGrid.Rows[e.RowIndex].Tag is not BeequipStat stat) return;
             var v=rollsGrid[1,e.RowIndex].Value;
@@ -135,7 +136,7 @@ internal sealed partial class MainWindow
                 if(string.IsNullOrWhiteSpace(v?.ToString())) q.Values.Remove(stat.Key);
                 else if(Parse(v,out var n)) q.Values[stat.Key]=n/Scale(stat.Op);
             });
-            quality.SelectedIndex=3;
+            Choose(quality,"Real");
         };
         rollsGrid.CellValidating+=(_,e)=>{
             if(!loading && e.ColumnIndex==1 && !string.IsNullOrWhiteSpace(e.FormattedValue?.ToString()) && !Parse(e.FormattedValue,out double _))
@@ -145,7 +146,7 @@ internal sealed partial class MainWindow
             var copy=OwnedBeequip.New(Data.Beequips[type.Id()]);
             items.Add(copy); SelectCopy(copy);
         });
-        var remove=Button("Remove selected",()=>{
+        var remove=Button("Remove",()=>{
             if(Entry() is not {} entry) return;
             items.Remove(entry); SelectCopy(items.FirstOrDefault());
         });
@@ -154,12 +155,12 @@ internal sealed partial class MainWindow
         var save=Button("Save",()=>{
             rollsGrid.EndEdit();
             try {OwnedBeequip.Save(CaseFile,items,Data);}
-            catch(Exception ex){MessageBox.Show(dialog,ex.Message,"Check the inventory");return;}
+            catch(Exception ex){MessageBox.Show(dialog,ex.Message,"Could not save My beequips");return;}
             dialog.DialogResult=DialogResult.OK;
         });
         dialog.CancelButton=cancel;
         var content=Table([48,52],[100]);
-        content.Controls.Add(Stack((countLabel,0),(list.WholeRows(),100),(Fields(("New item",type)),0),(Flow(add,remove),0)),0,0);
+        content.Controls.Add(Stack((countLabel,0),(list.WholeRows(),100),(Fields(("New beequip",type)),0),(Flow(add,remove),0)),0,0);
         content.Controls.Add(Stack((title,0),(Fields(("Stats",quality),("Stars",potential)),0),(rollsGrid,100),(info,0)),1,0);
         dialog.Controls.Add(Stack((content,100),(Flow(save,cancel),0)));
         dialog.Shown+=(_,_)=>SelectCopy(items.FirstOrDefault());

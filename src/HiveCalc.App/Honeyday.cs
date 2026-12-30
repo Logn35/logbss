@@ -41,8 +41,8 @@ internal sealed partial class MainWindow
         CommitEdits();
         var layout = LayoutStore.Clone(doc);
         using var dialog = Dialog("Compare Honeyday", 790, 400);
-        var rows = new ReportList(("Honeyday", 110), ("Honey per hour", 120), ("Bag and balloon full", 130), ("Minutes to convert", 130), ("Best minutes in the field", 155));
-        var swaps = new ReportList(("Slot", 60), ("Now", 120), ("Try", 120), ("Mutation", 190), ("Honey per hour", 110));
+        var rows = new ReportList(("Honeyday", 110), ("Honey per hour", 120), ("Bag and balloon full", 130), ("Conversion time (min)", 130), ("Best gathering time (min)", 155));
+        var swaps = new ReportList(("Slot", 60), ("Current", 120), ("New", 120), ("Mutation", 190), ("Honey per hour", 110));
         var note = Label("");
         rows.VisibleRows = 3;
         RunOnShow(dialog, note, async token =>
@@ -56,8 +56,8 @@ internal sealed partial class MainWindow
             if (token.IsCancellationRequested) return;
             swaps.Rows(best.Select(s => new ReportRow($"{s.Slot} {s.To}", [(s.Slot + 1).ToString(), engine.BeeName(s.From), engine.BeeName(s.To),
                 MutationText(s.Mutation, s.MutationValue), Delta(s.Fraction, "%")])));
-            note.Text = WithWarnings(best.Count > 0 ? "Same level and gifted state. The beequip stays if the new bee may wear it." :
-                "No single swap gives more honey at the weekend.");
+            note.Text = WithWarnings(best.Count > 0 ? "Level and gifted status stay the same. The beequip is kept if the new bee can use it." :
+                "No single swap gives more honey during the weekend.");
         });
         dialog.Controls.Add(Stack((rows, 0), (Label("Best single swaps for the weekend"), 0), (swaps.WholeRows(), 100),
             (note, 0), (Flow(Button("Close", dialog.Close)), 0)));

@@ -94,7 +94,7 @@ internal sealed partial class MainWindow
         string message;
         try
         {
-            string token = Vault.Read() ?? throw new DiscordProblem("The stored token cannot be opened. Enter it again under Discord...");
+            string token = Vault.Read() ?? throw new DiscordProblem("Could not read the saved token. Click Discord... and enter it again.");
             using var client = new DiscordReports(token, Discord.Channel, Network());
             var settings = Discord;
             InboxResult found;
@@ -116,14 +116,14 @@ internal sealed partial class MainWindow
             // A refused token or channel stays refused. Do not keep knocking.
             else if (!problem.Temporary) inboxTimer.Stop();
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { message = "Could not store the reports. " + ex.Message; }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { message = "Could not save the reports. " + ex.Message; }
         finally { checkingInbox = false; }
         if (IsDisposed) return;
         if (message.Length > 0) status.Text = message;
         InboxChecked?.Invoke(message);
     }
 
-    private static string HourName(HourlyReport report) => report.Start is DateTime start ? start.ToString("d MMM HH:mm") : report.Id.StartsWith("undated_", StringComparison.Ordinal) ? "Hour not read" : report.Id;
+    private static string HourName(HourlyReport report) => report.Start is DateTime start ? start.ToString("d MMM HH:mm") : report.Id.StartsWith("undated_", StringComparison.Ordinal) ? "Unknown hour" : report.Id;
 
     /// <summary>Pixels of a PNG or JPEG file.</summary>
     private static Picture Decode(byte[] bytes)
@@ -177,15 +177,15 @@ internal sealed partial class MainWindow
         using var dialog = Dialog("Reports from Discord", 560, 430);
         var token = new TextBox { Dock = DockStyle.Fill, UseSystemPasswordChar = true, AccessibleName = "Bot token" };
         var channel = new TextBox { Dock = DockStyle.Fill, AccessibleName = "Channel link", Text = Discord.Channel };
-        var every = Check("Look for new reports every 5 minutes", !DiscordReady || Discord.On);
+        var every = Check("Check for new reports every 5 minutes", !DiscordReady || Discord.On);
         var note = Label("");
         note.Dock = DockStyle.Fill;
         string? Token() => token.Text.Trim().Length > 0 ? DiscordReports.CleanToken(token.Text) : Vault.Read();
-        void Hint() => token.PlaceholderText = Vault.Filled ? "Stored on this computer" : "";
+        void Hint() => token.PlaceholderText = Vault.Filled ? "Saved on this computer" : "";
 
-        Button page = Button("Open the developer page", () => OpenOutside("https://discord.com/developers/applications"));
-        Button invite = Button("Invite the bot...", () => { if (Token() is string t && DiscordReports.InviteLink(t) is string link) OpenOutside(link); });
-        Button test = Button("Test connection", () => { }), save = Button("Save", () => { }), forget = Button("Forget token", () => { });
+        Button page = Button("Open developer page", () => OpenOutside("https://discord.com/developers/applications"));
+        Button invite = Button("Invite bot", () => { if (Token() is string t && DiscordReports.InviteLink(t) is string link) OpenOutside(link); });
+        Button test = Button("Test connection", () => { }), save = Button("Save", () => { }), forget = Button("Delete token", () => { });
         void Refresh()
         {
             Hint();
@@ -204,7 +204,7 @@ internal sealed partial class MainWindow
         {
             Control[] inputs = [token, channel, test, save, forget];
             foreach (var c in inputs) c.Enabled = false;
-            note.Text = "Asking Discord...";
+            note.Text = "Contacting Discord...";
             string answer;
             try
             {
@@ -244,7 +244,7 @@ internal sealed partial class MainWindow
             Discord.On = false;
             SaveDiscord();
             token.Clear();
-            note.Text = "The token is gone from this computer. To make it useless everywhere, press Reset Token on the Bot page.";
+            note.Text = "The token was deleted from this computer. To invalidate it everywhere, click Reset Token on the Bot page.";
             Refresh();
         };
 
@@ -261,11 +261,11 @@ internal sealed partial class MainWindow
             steps.Controls.Add(count, 0, number - 1);
             steps.Controls.Add(control == null ? words : Stack((words, 0), (control, 0)), 1, number - 1);
         }
-        Step(1, "Make a bot: New Application, any name, then open its Bot page.", page);
-        Step(2, "On the Bot page press Reset Token, copy the token and paste it here.", token);
-        Step(3, "On the same page switch on Message Content Intent and save.");
-        Step(4, "Add the bot to your server. It can only see and read. A private channel needs the bot as a member.", invite);
-        Step(5, "In Discord right-click the channel with the reports, Copy Link, and paste it here.", channel);
+        Step(1, "Create a bot: click New Application, enter any name, then open its Bot page.", page);
+        Step(2, "On the Bot page, click Reset Token, copy the token and paste it here.", token);
+        Step(3, "On the same page, turn on Message Content Intent and save.");
+        Step(4, "Add the bot to your server. It can only view and read. For a private channel, add the bot as a member.", invite);
+        Step(5, "In Discord, right-click the reports channel, choose Copy Link and paste the link here.", channel);
         steps.Controls.Add(every, 1, 5);
         dialog.Controls.Add(Stack((steps, 0), (note, 100), (Flow(test, save, forget, Button("Close", dialog.Close)), 0)));
         dialog.FormClosing += (_, _) => { cancel.Cancel(); token.Clear(); };

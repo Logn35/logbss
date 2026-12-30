@@ -7,7 +7,7 @@ namespace HiveCalc.App;
 internal sealed partial class MainWindow
 {
     private readonly ReportList myStats = new(("My stats", 165), ("Value", 80), ("Change", 90)) { AccessibleName = "My stats" };
-    private readonly TextBox quickStat = SearchBox("Find a stat, such as instant conversion");
+    private readonly TextBox quickStat = SearchBox("Search stats, such as instant conversion");
     private List<string>? chosenStats;
 
     private Control BuildMyStats()
@@ -17,7 +17,7 @@ internal sealed partial class MainWindow
         myStats.DoubleClick += (_, _) => Open();
         myStats.KeyDown += (_, e) => { if (e.KeyCode == Keys.Enter) Open(); };
         var choose = Button("Choose...", () => { tabs.SelectedIndex = ResultsTab; resultsShow.SelectedIndex = 0; numbers.Focus(); });
-        scenarioHelp.SetToolTip(choose, "Choose or tick stats on the Results tab.");
+        scenarioHelp.SetToolTip(choose, "Select stats on the Results tab.");
         var row = Table([100, 0], [0]);
         row.Dock = DockStyle.Top;
         quickStat.Anchor = AnchorStyles.Left | AnchorStyles.Right;
@@ -38,7 +38,7 @@ internal sealed partial class MainWindow
         var all = search || MyStats().Any(k => k.StartsWith("game:")) ? figures.Concat(GameFigures()).ToList() : figures;
         var byKey = all.ToDictionary(f => f.Key);
         var shown = search ? all.Where(f => Named(f, quickStat.Text)) : MyStats().Select(byKey.GetValueOrDefault).OfType<Figure>();
-        myStats.Rows(shown.Select(f => new ReportRow(f.Key, [f.Key.StartsWith("game:") ? f.Name + ", game page" : f.Name, f.Text, f.Change], Tip: f.Tip)), ordered: true);
+        myStats.Rows(shown.Select(f => new ReportRow(f.Key, [f.Key.StartsWith("game:") ? f.Name + " (game stats)" : f.Name, f.Text, f.Change], Tip: f.Tip)), ordered: true);
     }
 
     private void KeepStat(string key, bool keep)
@@ -49,7 +49,7 @@ internal sealed partial class MainWindow
         else if (!chosenStats.Contains(key)) chosenStats.Add(key);
         RefreshMyStats();
         try { SafeFile.WriteLines(Program.Files.MyStats, chosenStats); }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { status.Text = "Could not store My stats. " + ex.Message; }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { status.Text = "Could not save My stats. " + ex.Message; }
     }
 
     private void ReadMyStats()

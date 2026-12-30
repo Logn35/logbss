@@ -18,7 +18,7 @@ public static partial class HoneyModel
         if (instant is < .47 or > .59) reasons.Add("instant share");
         if (layout.Slots.Take(layout.SlotCount).Any(s => s.Bee is string id && !Seen.Contains(id))) reasons.Add("untested bees");
         if (layout.Scenario.Field != Blooms.TunedField) reasons.Add("field");
-        return reasons.Count == 0 ? "" : "Less certain outside recorded hours (" + string.Join(", ", reasons) + ").";
+        return reasons.Count == 0 ? "" : "Less certain: outside the recorded conditions (" + string.Join(", ", reasons) + ").";
     }
 
     internal static double AdvanceBloat(double seconds, double elapsed, int stars = 0, double ordinary = 0,

@@ -6,9 +6,9 @@ public static partial class HoneyModel
     public const double DefaultCloudShare = 0, DefaultDupedCollectShare = 0.5, DefaultPollinationFactor = 1;
     // The user's own reports fit every strength equally well. See research/lab/fit08.fsx.
     public const double DefaultLinkShare = 0.25;
-    public const string LinkHelp = "The ability text says a Token Link collects every token. Reports of hives with many Links show far less. The cause is unknown. 100% follows the text, 0% means Links save nothing.";
-    public const string CloudHelp = "Assume 32%, 61% or 90% coverage with one, two or four clouds continuously in the field. Your own Windy clouds other fields. Gifted Windy doubles the boost from others or vials.";
-    public const string PollinationHelp = "1 assumes a field pollinated by a Fuzzy or Tadpole alt. Without an alt or Fuzzy, estimate 0.7 (flower size about 3.0–3.4 versus 4.6).";
+    public const string LinkHelp = "The ability text says a Token Link collects every token. Reports from hives with many Token Links show far fewer. The cause is unknown. 100% follows the ability text, 0% means Token Links collect no missed tokens.";
+    public const string CloudHelp = "Assumes 32%, 61% or 90% coverage with one, two or four clouds always in the field. Your own Windy Bee sends its clouds to other fields. A gifted Windy Bee doubles the boost from other players' clouds or vials.";
+    public const string PollinationHelp = "1 assumes a field pollinated by an alt with Fuzzy or Tadpole Bee. Without an alt or Fuzzy Bee, use about 0.7 (flower size about 3.0–3.4 instead of 4.6).";
     private const double SweepWidthTiles = 10, StudsPerTile = 4, TornadoFlowers = 49;
     private const int UnknownFieldFlowers = 700;
     // Target Practice gives Focus for a hit and Red Boost for a miss.

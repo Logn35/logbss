@@ -52,7 +52,7 @@ public static partial class HiveOptimizer
             {
                 if (start.Slots[i].Beequip==null) continue;
                 if(!worn.ContainsKey(i) && opt.Pinned.Contains(i))
-                    throw new ArgumentException($"Slot {i+1} is pinned with a beequip outside My beequips.");
+                    throw new ArgumentException($"Slot {i+1} is locked with a beequip that is not in My beequips.");
                 start.Slots[i].Beequip=worn.GetValueOrDefault(i)?.Item;
             }
         }
@@ -81,10 +81,10 @@ public static partial class HiveOptimizer
         cancellationToken.ThrowIfCancellationRequested();
         // Resolve ties by restart index, independently of worker completion order.
         var winner = results.MaxBy(x => x.Score);
-        if (winner.Slots == null) throw new ArgumentException("No legal hive found. Check bee limits, pins and beequip requirements.");
+        if (winner.Slots == null) throw new ArgumentException("No valid hive found. Check the bee limits, locked slots and beequip requirements.");
         start.Slots = winner.Slots;
         start.Name = "Optimized - " + layout.Name;
-        start.Notes = $"Optimized for {opt.Metric}{(opt.Scenarios.Length == 0 ? "" : " over Honeyday " + string.Join(", ", opt.Scenarios))}{(opt.LinkShares.Length == 0 ? "" : " at Token Link strength " + string.Join(", ", opt.LinkShares.Select(s => s.ToString("P0"))))} from {layout.Name} (seed {opt.Seed}).";
+        start.Notes = $"Optimized from {layout.Name}.";
         var result = Calculator.Calculate(start, data);
         return new(LayoutStore.Clone(start), result, winner.Score, initial, rules.NewBees(winner.Slots));
     }
@@ -113,7 +113,7 @@ public static partial class HiveOptimizer
             this.data = data;
             this.opt = opt;
             int open = ComboFinder.Open(start);
-            if (opt.Pinned.Any(i => i < 0 || i >= open)) throw new ArgumentException("Pinned slot outside the open hive.");
+            if (opt.Pinned.Any(i => i < 0 || i >= open)) throw new ArgumentException("A slot marked Lock in place is not available in this hive.");
             free = Enumerable.Range(0, open).Except(opt.Pinned).ToArray();
             string Id(string id) => data.Bees.TryGetValue(id, out var bee) ? bee.Id : throw new ArgumentException($"Unknown bee '{id}'.");
             foreach (var s in start.Slots.Take(open))
@@ -126,7 +126,7 @@ public static partial class HiveOptimizer
             // Values that no known roll gives are only a warning: they can come from a real item.
             if (opt.ReassignBeequips && (inventory.Length > start.BeequipLimit ||
                 inventory.GroupBy(q => q.Id).Any(g => g.Count() > data.Beequips[g.Key].Limit)))
-                throw new ArgumentException("The hive wears more beequips than allowed.");
+                throw new ArgumentException("The hive has more beequips than beequip slots.");
             owned = Counts(start.Slots);
             var allowed = opt.AllowedBees?.Select(Id).ToHashSet();
             min = opt.ChangeBees ? opt.Minimum.ToDictionary(x => Id(x.Key), x => x.Value) : new(owned);
@@ -138,14 +138,14 @@ public static partial class HiveOptimizer
                 max[b.Id] = Math.Min(limit, max.GetValueOrDefault(b.Id, open));
                 int pinned = opt.Pinned.Count(i => start.Slots[i].Bee == b.Id);
                 if (min.GetValueOrDefault(b.Id) < 0 || Math.Max(min.GetValueOrDefault(b.Id), pinned) > max[b.Id])
-                    throw new ArgumentException($"Incompatible bounds or pins for {b.Id}.");
+                    throw new ArgumentException($"The limits or locked slots for {b.Id} conflict.");
             }
             if (min.Sum(k => Math.Max(0, k.Value - owned.GetValueOrDefault(k.Key))) > opt.MaxNewBees ||
                 owned.Sum(k => Math.Max(0, k.Value - max[k.Key])) > opt.MaxNewBees)
-                throw new ArgumentException("Bee limits require more new bees than allowed.");
+                throw new ArgumentException("The bee limits require more new bees than the maximum.");
             int occupied = owned.Count == 0 && opt.ChangeBees ? Math.Min(opt.MaxNewBees, free.Length) : owned.Values.Sum();
             if (min.Values.Sum() > occupied || max.Values.Sum() < occupied)
-                throw new ArgumentException("Bee limits do not fit the occupied slots.");
+                throw new ArgumentException("The bee limits do not match the number of occupied slots.");
             types = max.Where(x => x.Value > 0).Select(x => x.Key).ToArray();
             mutations = data.Mutations.Values.GroupBy(m => m.Group)
                 .ToDictionary(g => g.Key, g => g.OrderByDescending(m => m.Op == EffectOp.Mul).First());

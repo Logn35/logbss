@@ -57,8 +57,8 @@ public class FieldAdjustmentTests
         Assert.True(Tuning.Checked(hive, Data));
         s.Field = Rose;
         Assert.Equal(1.25, s.PollenCorrection);
-        Assert.StartsWith("Adjustment borrowed from Pine Tree Forest", Tuning.Source(s));
-        Assert.Equal("Adjusted in Pine Tree Forest, not checked in Rose Field.", Tuning.Basis(s));
+        Assert.StartsWith("Using the calibration from Pine Tree Forest", Tuning.Source(s));
+        Assert.Equal("Calibrated in Pine Tree Forest, not verified in Rose Field.", Tuning.Basis(s));
         Assert.Equal(Tuning.Basis(s), Tuning.Warning(hive, Data));
         Assert.False(Tuning.Checked(hive, Data));
 
@@ -67,7 +67,7 @@ public class FieldAdjustmentTests
         Assert.Equal(Bamboo, s.ActiveAdjustment().Field);
         s.Field = Pine;
         Assert.Equal(1.25, s.PollenCorrection);
-        Assert.Equal("Adjustment from Pine Tree Forest (hourly reports).", Tuning.Source(s));
+        Assert.Equal("Calibration for Pine Tree Forest (hourly reports).", Tuning.Source(s));
     }
 
     [Fact]
@@ -168,7 +168,7 @@ public class FieldAdjustmentTests
         s.PickupCorrection = .6;
         Assert.Equal(new(.6, .8, .7), s.OwnAdjustment);
         Assert.False(Tuning.Checked(hive, Data));
-        Assert.Equal("Manual adjustment in Bamboo Field.", Tuning.Basis(s));
+        Assert.Equal("Manual calibration for Bamboo Field.", Tuning.Basis(s));
         s.UndoAdjustment();
         Assert.Null(s.OwnAdjustment);
         Assert.Equal(1.25, s.PollenCorrection);

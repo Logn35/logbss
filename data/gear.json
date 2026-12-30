@@ -491,7 +491,7 @@
       "effects": [],
       "passive": "Flames hit by the scoop become Dark Flames (lifespan reset, Flame Fuel reapplied). Each Dark Flame = 1 Dark Heat stack: first stack +10% Instant Red Ability Conversion and x1.05 Super-Crit Power, each further +1% and +x0.05, capping at 109% and x6 (100 stacks). Dark Flames deal +50% damage; touching one gives Scorching Star 33% more growth than a normal flame.",
       "cost": "2,500,000,000,000 Honey, 1,500 Red Extract, 150 Stinger, 100 Hard Wax, 50 Caustic Wax, 50 Super Smoothie, 3 Invigorating Vial; needs 250 Gifted Riley Bee quests, Red HQ",
-      "assumed": "13 pollen from every flower colour",
+      "assumed": "13 pollen from every flower color",
       "uncounted": "Dark Flames",
       "src": "https://bee-swarm-simulator.fandom.com/wiki/Dark_Scythe",
       "tool": {
@@ -1748,7 +1748,7 @@
           "value": 1.02
         }
       ],
-      "passive": "Combo Coconuts: every 40th coconut you drop is a Combo Coconut; catching kicks it again (speeds up, adds Coconut Combo stacks: 1 base, +1 new field, +1..4 by time since same field colour, +10 new player in new field colour; max 50 kicks). Buff: 25-75% Unique Instant Conversion, x1.2-x2 Pollen, +1-50% Red/Blue/White Pollen, Bee Attack and Honey From Tokens (the belt wiki page instead words all of these as x1.2-x2); reapplied to all catchers when it finally misses. Petal Storm: every 30th boost token (30s cooldown) fires 30 Petal Shurikens; each bee hit instantly converts 10,000 + 6% of its Convert Amount, + another 6% per Field Boost stack (changelog 2024-05-23; wiki belt page says +4% per stack). (needs Petal Belt owned)",
+      "passive": "Combo Coconuts: every 40th coconut you drop is a Combo Coconut; catching kicks it again (speeds up, adds Coconut Combo stacks: 1 base, +1 new field, +1..4 by time since same field color, +10 new player in new field color; max 50 kicks). Buff: 25-75% Unique Instant Conversion, x1.2-x2 Pollen, +1-50% Red/Blue/White Pollen, Bee Attack and Honey From Tokens (the belt wiki page instead words all of these as x1.2-x2); reapplied to all catchers when it finally misses. Petal Storm: every 30th boost token (30s cooldown) fires 30 Petal Shurikens; each bee hit instantly converts 10,000 + 6% of its Convert Amount, + another 6% per Field Boost stack (changelog 2024-05-23; wiki belt page says +4% per stack). (needs Petal Belt owned)",
       "cost": "7,500,000,000,000 Honey, 500 Coconut, 1,500 Tropical Drink, 200 Purple Potion, 200 Hard Wax, 3 Turpentine, 3 Refreshing Vial, Coconut Cave",
       "src": "https://bee-swarm-simulator.fandom.com/wiki/Coconut_Belt",
       "buffs": [

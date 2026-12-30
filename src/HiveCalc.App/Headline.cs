@@ -38,7 +38,7 @@ internal sealed partial class MainWindow
         unfilled.Click += (_, _) => FillIn();
         undoButton = Button("Undo", () => History(true));
         redoButton = Button("Redo", () => History(false));
-        var buttons = Flow(Button("Save", () => Save(false)), undoButton, redoButton, Button("What to get next...", Upgrades), Button("Optimize...", Optimize));
+        var buttons = Flow(Button("Save", () => Save(false)), undoButton, redoButton, Button("Upgrade suggestions...", Upgrades), Button("Optimize...", Optimize));
         buttons.WrapContents = false;
         // Keep the warning beside the average, or below it on narrow windows.
         var top = new Arranged(p =>
@@ -88,7 +88,7 @@ internal sealed partial class MainWindow
             text.Cursor = Cursors.Hand;
             text.Margin = new Padding(3, 3, 18, 3);
             text.Click += (_, _) => ShowNumber("metric:" + id);
-            scenarioHelp.SetToolTip(text, "Click to see where the number comes from.");
+            scenarioHelp.SetToolTip(text, "Click to see the source of this number.");
             grid.Controls.Add(text, i % 3, i / 3);
         }
         facts = grid;
@@ -110,7 +110,7 @@ internal sealed partial class MainWindow
             if (a.Gifted != b.Gifted) return slot + (b.Gifted ? "gifted" : "ungifted");
             if (a.Level != b.Level) return slot + $"level {b.Level}";
             if (a.Mutation != b.Mutation || a.MutationValue != b.MutationValue) return slot + MutationText(b.Mutation, b.MutationValue);
-            return slot + (b.Beequip == null ? "without beequip" : ItemName(b.Beequip.Id));
+            return slot + (b.Beequip == null ? "beequip removed" : ItemName(b.Beequip.Id));
         }
         foreach (var key in old.Gear.Keys.Union(doc.Gear.Keys))
             if (old.Gear.GetValueOrDefault(key) != doc.Gear.GetValueOrDefault(key))
@@ -133,10 +133,10 @@ internal sealed partial class MainWindow
             if (pairs.All(p => p.New.Bee == null)) return bees + "removed";
             if (pairs.Any(p => p.Old.Bee != p.New.Bee)) return null;
             if (pairs.All(p => p.Old.Gifted != p.New.Gifted) && pairs.All(p => p.New.Gifted)) return bees + "gifted";
-            if (pairs.All(p => p.Old.Gifted != p.New.Gifted) && pairs.All(p => !p.New.Gifted)) return bees + "not gifted";
+            if (pairs.All(p => p.Old.Gifted != p.New.Gifted) && pairs.All(p => !p.New.Gifted)) return bees + "ungifted";
             if (pairs.All(p => p.Old.Level != p.New.Level) && pairs.Select(p => p.New.Level).Distinct().Count() == 1) return bees + $"level {pairs[0].New.Level}";
             if (pairs.All(p => p.Old.Mutation != p.New.Mutation) && pairs.Select(p => p.New.Mutation).Distinct().Count() == 1)
-                return bees + (engine.MutationName(pairs[0].New.Mutation) ?? "without mutation");
+                return bees + (engine.MutationName(pairs[0].New.Mutation) ?? "mutation removed");
             return null;
         }
     }
@@ -155,17 +155,17 @@ internal sealed partial class MainWindow
             Delta(now - old, "number") + (old > 0 ? " (" + Delta(now / old - 1, "%") + ")" : "") + (compareWith.SelectedIndex > 0 ? " compared with " : ": ") + label;
         scenarioHelp.SetToolTip(lastEffect, lastEffect.Text);
         string caution = Metric("outsideSample") > 0 ? result.Metrics.First(m => m.Id == "outsideSample").Explanation : "";
-        perTrip.Text = $"Honey per trip: {Number(Metric("honeyPerCycle"))}" + (caution.Length > 0 ? ", less certain" : "");
-        scenarioHelp.SetToolTip(perTrip, caution.Length > 0 ? caution : "Click to see where the number comes from.");
+        perTrip.Text = $"Honey per trip: {Number(Metric("honeyPerCycle"))}" + (caution.Length > 0 ? " (less certain)" : "");
+        scenarioHelp.SetToolTip(perTrip, caution.Length > 0 ? caution : "Click to see the source of this number.");
         bool full = Metric("fullChance") > .5;
         foreach (var (id, text) in five) text.Text = id switch
         {
             "grossRate" => "Pollen per second: " + Number(Metric(id)),
             "fill" => full ? $"Bag is full after {Metric("fullMinutes"):0.0} min" : $"Bag and balloon after a trip: {Math.Min(1, Metric(id)) * 100:0}% full",
-            "convertMinutes" => $"Time at the hive to convert: {Metric(id):0.0} min",
-            "bestGatherMinutes" when doc.Scenario.GoHomeWhenFull => $"Time in the field: {Metric("tripMinutes"):0.0} min",
-            "bestGatherMinutes" => $"Best time in the field: {Metric(id):0.0} min",
-            _ => "Bag size in this field: " + Number(Metric(id))
+            "convertMinutes" => $"Conversion time: {Metric(id):0.0} min",
+            "bestGatherMinutes" when doc.Scenario.GoHomeWhenFull => $"Gathering time: {Metric("tripMinutes"):0.0} min",
+            "bestGatherMinutes" => $"Best gathering time: {Metric(id):0.0} min",
+            _ => "Capacity in this field: " + Number(Metric(id))
         };
         facts.Visible = known;
         ShowUnfilled();

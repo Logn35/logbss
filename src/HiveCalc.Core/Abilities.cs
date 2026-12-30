@@ -65,7 +65,7 @@ public static partial class HoneyModel
             .Select(t => Token(t, bee).Group)
             .Concat(bee.Passives.Where(p => gifted || !p.GiftedOnly).Select(p => p.Name));
         return names.Distinct(StringComparer.OrdinalIgnoreCase).Select(name => data.Uncounted.GetValueOrDefault(name) ??
-            (ModelledAbilities.Contains(name) ? null : new UncountedAbility(name, "No model yet."))).OfType<UncountedAbility>().ToList();
+            (ModelledAbilities.Contains(name) ? null : new UncountedAbility(name, "Not calculated yet."))).OfType<UncountedAbility>().ToList();
     }
 
     internal static IEnumerable<string> CoverageProblems(GameData data)

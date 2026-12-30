@@ -6,14 +6,14 @@ namespace HiveCalc.App;
 /// <summary>Every result and stat in one list, with the sources of the chosen one.</summary>
 internal sealed partial class MainWindow
 {
-    private readonly ReportList numbers = new(("Result or stat", 270), ("Value", 110), ("Change", 90)) { CheckBoxes = true, AccessibleName = "Results" };
-    private readonly TextBox numberSearch = SearchBox("Find a stat, such as instant conversion");
-    private readonly ComboBox resultsShow = Pick(140, "Results and stats", "Game stats", "Each bee", "Buff uptime", "Abilities", "Warnings");
+    private readonly ReportList numbers = new(("Result or stat", 310), ("Value", 94), ("Change", 96)) { CheckBoxes = true, AccessibleName = "Results" };
+    private readonly TextBox numberSearch = SearchBox("Search stats, such as instant conversion");
+    private readonly ComboBox resultsShow = Pick(140, "Results and stats", "Game stats", "Per bee", "Buff uptime", "Abilities", "Warnings");
     private const int GameView = 1;
     private readonly ReportList gameStats = new(("Stat", 210), ("Value", 100), ("Change", 90)) { CheckBoxes = true, AccessibleName = "Game stats" };
-    private readonly ComboBox gameWith = Pick(170, "no token buffs", "average while farming");
+    private readonly ComboBox gameWith = Pick(170, "No token buffs", "Average while farming");
     private readonly Label gameWithName = Label("With");
-    private readonly ReportList sources = new(("Where it comes from", 310), ("Amount", 125), ("Counts for", 225)) { AccessibleName = "Where it comes from" };
+    private readonly ReportList sources = new(("Source", 300), ("Amount", 150), ("Applies to", 210)) { AccessibleName = "Source" };
     private readonly ReportList beeStats = new(("Slot", 48), ("Bee", 160), ("Value", 112));
     private readonly ComboBox beeStat = Combo();
     private readonly ReportList uptimes = new(("Buff", 172), ("Amount", 72), ("Uptime", 72), ("Mode", 65));
@@ -24,16 +24,16 @@ internal sealed partial class MainWindow
 
     private static readonly Dictionary<string, string> PlainNames = new()
     {
-        ["honeyIndex"] = "Honey per hour", ["robust"] = "Cautious estimate", ["fill"] = "Bag and balloon after the trip", ["capacity"] = "Capacity in this field",
-        ["bestGatherMinutes"] = "Best minutes in the field", ["convertMinutes"] = "Minutes to convert", ["grossRate"] = "Pollen per second",
-        ["gatherShare"] = "Time spent gathering", ["pollenPerCycle"] = "Pollen converted per trip", ["balloonBags"] = "Balloon, counted in bags",
-        ["honeyPerCycle"] = "Honey per trip", ["cycleMinutes"] = "Whole trip with converting (min)", ["balloonsPerSecond"] = "Balloons per second",
+        ["honeyIndex"] = "Honey per hour", ["robust"] = "Cautious estimate", ["fill"] = "Bag and balloon fill", ["capacity"] = "Capacity in this field",
+        ["bestGatherMinutes"] = "Best gathering time (min)", ["convertMinutes"] = "Conversion time (min)", ["grossRate"] = "Pollen per second",
+        ["gatherShare"] = "Time spent gathering", ["pollenPerCycle"] = "Pollen converted per trip", ["balloonBags"] = "Balloon size in bags",
+        ["honeyPerCycle"] = "Honey per trip", ["cycleMinutes"] = "Trip + conversion (min)", ["balloonsPerSecond"] = "Balloons per second",
         ["bluePollen"] = "Blue pollen in this field", ["redPollen"] = "Red pollen in this field", ["whitePollen"] = "White pollen in this field",
-        ["honeyMultiplier"] = "Honey per pollen at the hive", ["bestHoneyPerHour"] = "Honey per hour at the best minutes"
+        ["honeyMultiplier"] = "Honey per pollen at the hive", ["bestHoneyPerHour"] = "Best honey per hour"
     };
     private static string PlainName(Metric m) => PlainNames.GetValueOrDefault(m.Id, m.Name);
 
-    private static readonly string[] Parts = ["Honey", "Instant conversion", "Critical", "Pollen", "Converting", "Tokens and balloons", "Capacity", "Attack", "Movement", "Fields", "Nectar", "Other", "More about the trip", "Game stats"];
+    private static readonly string[] Parts = ["Honey", "Instant conversion", "Critical", "Pollen", "Converting", "Tokens and balloons", "Capacity", "Attack", "Movement", "Fields", "Nectar", "Other", "Trip details", "Game stats"];
     private static readonly string[] First = ["honeyIndex", "fieldHoneyShare", "honeyPerCycle", "cycleMinutes", "robust", "bestHoneyPerHour", "blueInstant", "redInstant", "whiteInstant", "criticalChance",
         "criticalPower", "grossRate", "convertMinutes", "honeyMultiplier", "balloonsPerSecond", "capacity", "fill", "bestGatherMinutes"];
     private static string PartOf(Metric m) => m.Id switch
@@ -41,7 +41,7 @@ internal sealed partial class MainWindow
         "honeyIndex" or "fieldHoneyShare" or "honeyPerCycle" or "cycleMinutes" or "robust" or "bestHoneyPerHour" => "Honey",
         "blueInstant" or "redInstant" or "whiteInstant" or "instantShare" => "Instant conversion",
         "grossRate" => "Pollen", "convertMinutes" or "honeyMultiplier" => "Converting", "balloonsPerSecond" or "tokenLinks" => "Tokens and balloons", "fill" => "Capacity",
-        _ => m.Group is "Critical" or "Pollen" or "Capacity" or "Attack" or "Movement" or "Nectar" ? m.Group : m.Group == "Conversion" ? "Converting" : "More about the trip"
+        _ => m.Group is "Critical" or "Pollen" or "Capacity" or "Attack" or "Movement" or "Nectar" ? m.Group : m.Group == "Conversion" ? "Converting" : "Trip details"
     };
     private static string PartOf(StatTotal s) => s.Group switch
     {
@@ -75,13 +75,13 @@ internal sealed partial class MainWindow
         gameStats.SelectedIndexChanged += (_, _) => { if (!gameStats.Updating && gameStats.Selection != null) ShowSources(); };
         gameStats.ItemChecked += (_, e) => { if (!gameStats.Updating && !syncing) KeepStat(e.Item.Name, e.Item.Checked); };
         gameWith.AccessibleName = "With";
-        scenarioHelp.SetToolTip(gameWith, "The game shows no token buffs when you stand at the hive.");
+        scenarioHelp.SetToolTip(gameWith, "At the hive, the game shows stats without token buffs.");
         gameWith.SelectedIndexChanged += (_, _) => { RefreshNumbers(); RefreshMyStats(); };
         numberSearch.Dock = DockStyle.None;
         numberSearch.Width = 260;
         numberSearch.TextChanged += (_, _) => RefreshNumbers();
         beeStat.SelectedIndexChanged += (_, _) => RefreshBeeStats();
-        beeStat.AccessibleName = "Result of each bee";
+        beeStat.AccessibleName = "Result per bee";
         resultsShow.AccessibleName = "Show";
         Control[] views = [numbers.WholeRows(), gameStats.WholeRows(), Stack((beeStat, 0), (beeStats.WholeRows(), 100)), uptimes.WholeRows(), procs.WholeRows(), warnings.WholeRows()];
         var host = new Panel { Dock = DockStyle.Fill };
@@ -105,12 +105,12 @@ internal sealed partial class MainWindow
         foreach (var list in new[] { uptimes, procs, warnings, sources, beeStats })
             list.DoubleClick += (_, _) => { if (list.SelectedItems.Count > 0) DetailsDialog(list.SelectedItems[0].Text, list.SelectedItems[0].ToolTipText.ReplaceLineEndings("\r\n")); };
         var left = Stack((Flow(Label("Show"), resultsShow, numberSearch, with), 0), (host, 100),
-            (Flow(Button("Hourly reports...", CompareReport), Button("What I would lose without...", WhatMatters), Button("Export to CSV...", () => Export(false))), 0));
+            (Flow(Button("Hourly reports...", CompareReport), Button("Removal impact...", WhatMatters), Button("Export to CSV...", () => Export(false))), 0));
         var head = BuildFacts();
         var page = new Arranged(p =>
         {
             var size = p.ClientSize;
-            int width = resultsShow.SelectedIndex > GameView ? size.Width : size.Width * 52 / 100, top = head.GetPreferredSize(new(size.Width, 0)).Height + this.Px(4);
+            int width = resultsShow.SelectedIndex > GameView ? size.Width : size.Width * 55 / 100, top = head.GetPreferredSize(new(size.Width, 0)).Height + this.Px(4);
             head.SetBounds(0, 0, size.Width, top);
             left.SetBounds(0, top, width, size.Height - top);
             right.SetBounds(width + 4, top, Math.Max(0, size.Width - width - 4), size.Height - top);
@@ -131,7 +131,7 @@ internal sealed partial class MainWindow
         startMine.UseMnemonic = false;
         startSetUp = Button("Set up my hive...", SetUp);
         startChoose = Button("Choose a file...", () => ChooseMine(null));
-        welcome.Controls.AddRange([Heading("Which hive do you want to see?", 1.22f), startMine, startSetUp, startChoose, Button("Open an example...", OpenExample),
+        welcome.Controls.AddRange([Heading("Choose a hive", 1.22f), startMine, startSetUp, startChoose, Button("Open an example...", OpenExample),
             Button("Start with an empty hive", StartEmpty)]);
         RefreshMine();
         return welcome;
@@ -223,7 +223,7 @@ internal sealed partial class MainWindow
         {
             double? now = StatPage.Value(line, gameNow), before = old == null ? null : StatPage.Value(line, old);
             string text = StatPage.Text(line, now), change = before == null || StatPage.Text(line, before) == text ? "" : Delta(now!.Value - before.Value, text.EndsWith('%') ? "%" : "number");
-            return new Figure(line.Key, line.Name, line.Group, text, change, now is double v ? $"{line.Name}   {v:G}" : "Not known to the calculator");
+            return new Figure(line.Key, line.Name, line.Group, text, change, now is double v ? $"{line.Name}   {v:G}" : "Not available in the calculator");
         })];
     }
     private (CalcResult?, CalcResult?, int) gameKey;
@@ -245,13 +245,13 @@ internal sealed partial class MainWindow
         if (ChosenMetric?.Id is "blueInstant" or "redInstant" or "whiteInstant" && PlainColour(ChosenMetric.Id) is var colour)
         {
             double all = result.Stats.GetValueOrDefault("Instant Conversion")?.Total ?? 0, own = result.Stats.GetValueOrDefault($"Instant {colour} Conversion")?.Total ?? 0;
-            if (Math.Abs(1 - (1 - all) * (1 - own) - ChosenMetric.Value) < 1e-6) how = $"Of the pollen left after {Value(all, "%")}, another {Value(own, "%")} converts.";
+            if (Math.Abs(1 - (1 - all) * (1 - own) - ChosenMetric.Value) < 1e-6) how = $"After {Value(all, "%")} converts, another {Value(own, "%")} of the remaining pollen converts.";
         }
-        if (ChosenLine is { } line) how = line.Stats.Length == 0 ? "Not known to the calculator." : line.Stats.Length > 1 ?
-            $"Of the pollen left after {Value(gameNow.Stats.GetValueOrDefault(line.Stats[0])?.Total ?? 0, "%")}, another {Value(gameNow.Stats.GetValueOrDefault(line.Stats[1])?.Total ?? 0, "%")} converts." : "";
+        if (ChosenLine is { } line) how = line.Stats.Length == 0 ? "Not available in the calculator." : line.Stats.Length > 1 ?
+            $"After {Value(gameNow.Stats.GetValueOrDefault(line.Stats[0])?.Total ?? 0, "%")} converts, another {Value(gameNow.Stats.GetValueOrDefault(line.Stats[1])?.Total ?? 0, "%")} of the remaining pollen converts." : "";
         scenarioHelp.SetToolTip(numberHow, how);
         numberHow.Text = how.IndexOf(". ") is > 0 and int end ? how[..(end + 1)] : how;
-        string Counts(string stat, Contribution c) => !c.Active ? c.Note ?? "Not now" : !string.IsNullOrEmpty(c.Note) ? ComboNames(c.Note) :
+        string Counts(string stat, Contribution c) => !c.Active ? c.Note ?? "Inactive" : !string.IsNullOrEmpty(c.Note) ? ComboNames(c.Note) :
             stat is "Instant Conversion" or "Unique Instant Conversion" ? "all pollen" : new[] { "Blue", "Red", "White" }.FirstOrDefault(x => stat.EndsWith($"Instant {x} Conversion")) is { } only ? only.ToLowerInvariant() + " pollen" : "";
         bool one = ChosenMetric == null;
         // Largest source first within each stat. Flat amounts, percentages and multipliers follow each other.
@@ -322,7 +322,7 @@ internal sealed partial class MainWindow
             })));
         procs.Rows(result.Procs.Select((p, i) => new ReportRow(i.ToString(), [p.Source, p.Text], Tip: p.Text)));
         warnings.Rows(result.Warnings.Distinct().DefaultIfEmpty("No warnings").Select(w => new ReportRow(w,
-            [w.Replace("BalloonFieldBoostFactor", "the balloon size setting in Advanced")], Tip: w)));
+            [w], Tip: w)));
     }
 
     private void RefreshBeeStats()

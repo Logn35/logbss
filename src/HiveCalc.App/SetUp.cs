@@ -18,7 +18,7 @@ internal sealed partial class MainWindow
 
     private void ShowUnfilled()
     {
-        unfilled.Text = doc.Unfilled is { Count: > 0 } open && !startShown ? "Still to fill in: " + (open.Count < 3 ? NamesOf(open) : $"{NamesOf([SetupKeys.First(open.Contains)])} and {open.Count - 1} more") : "";
+        unfilled.Text = doc.Unfilled is { Count: > 0 } open && !startShown ? "Missing settings: " + (open.Count < 3 ? NamesOf(open) : $"{NamesOf([SetupKeys.First(open.Contains)])} and {open.Count - 1} more") : "";
         unfilled.ToolTipText = unfilled.Text.Length > 0 ? NamesOf(doc.Unfilled!) : "";
         unfilled.Visible = unfilled.Text.Length > 0;
     }
@@ -57,7 +57,7 @@ internal sealed partial class MainWindow
         mineOnceSaved = true;
         StartEmpty();
         Display(engine.Calculate(doc));
-        status.Text = "Choose a bee in the list, then click slots to place it. Save when you are done.";
+        status.Text = "Select a bee in the list, then click slots to place it. Save when you are done.";
         beeList.Focus();
     }
 
@@ -92,10 +92,10 @@ internal sealed partial class MainWindow
         var items = Ask("beequipSlots", 11, 15, layout.BeequipLimit);
         var where = Combo();
         where.Options(field.Items.Cast<string>().Select(f => new Option(f, f)), open.Contains("field") ? null : layout.Scenario.Field, null);
-        var goHome = Check("Go home when the bag is full", layout.Scenario.GoHomeWhenFull);
+        var goHome = Check("Return when the bag is full", layout.Scenario.GoHomeWhenFull);
         var trip = Ask("minutes", .1m, 1440, (decimal)layout.Scenario.GatherMinutes, 1);
         var blessed = Ask("blessing", 0, 100, layout.Buffs.GetValueOrDefault("balloon_blessing") is { On: true } b ? (decimal)b.Amount : 0);
-        var helper = Check("An alt with Fuzzy or Tadpole helps", layout.Scenario.PollinationFactor >= 1);
+        var helper = Check("Alt with Fuzzy or Tadpole Bee", layout.Scenario.PollinationFactor >= 1);
         scenarioHelp.SetToolTip(helper, HoneyModel.PollinationHelp);
         var gear = Data.Gear.Values.GroupBy(g => g.Slot).Where(g => g.Key.Length > 0).ToDictionary(g => g.Key, g =>
         {
@@ -106,10 +106,10 @@ internal sealed partial class MainWindow
         var summary = Label("");
         (string Title, Control Page)[] pages =
         [
-            ("Your hive", Fields(("&Name", name), ("&Unlocked hive slots (25 to 50)", slots), ("&Level of most bees", levels), ("&Beequip slots (11 to 15)", items))),
-            ("Where you gather", Stack((Fields(("&Field", where), ("&Minutes in the field per trip", trip), ("Balloon &Blessing (×)", blessed)), 0), (goHome, 0), (helper, 0), (Label(""), 100))),
-            ("What you wear", ScrollPage(Fields([.. gear.Select(g => (Title(g.Key), (Control)g.Value))]))),
-            ("Ready", summary)
+            ("Hive", Fields(("&Name", name), ("&Unlocked hive slots (25 to 50)", slots), ("Usual bee &level", levels), ("&Beequip slots (11 to 15)", items))),
+            ("Gathering", Stack((Fields(("&Field", where), ("&Gathering minutes per trip", trip), ("Balloon &Blessing (×)", blessed)), 0), (goHome, 0), (helper, 0), (Label(""), 100))),
+            ("Gear", ScrollPage(Fields([.. gear.Select(g => (Title(g.Key), (Control)g.Value))]))),
+            ("Finish", summary)
         ];
         bool[] skipped = new bool[SetupSteps.Length];
         var title = Label("");
@@ -142,11 +142,11 @@ internal sealed partial class MainWindow
             back.Enabled = step > 0;
             skip.Visible = step < SetupSteps.Length;
             bool last = step == pages.Length - 1;
-            next.Text = last ? "&Go to my hive" : "&Next >";
+            next.Text = last ? "&Finish" : "&Next >";
             if (!last) { pages[step].Page.SelectNextControl(null, true, true, true, false); return; }
             var missing = Missing();
-            summary.Text = (missing.Count == 0 ? "Everything is filled in." : $"Not filled in: {NamesOf(missing)}.\r\nA link at the bottom of the window brings you back to it.") +
-                "\r\n\r\nNext, choose a bee in the list and click its slots. Amulets, buffs and permanent bonuses are in Gear and in Field and buffs.";
+            summary.Text = (missing.Count == 0 ? "All settings are complete." : $"Missing settings: {NamesOf(missing)}.\r\nUse the link at the bottom of the main window to complete them.") +
+                "\r\n\r\nNext, select a bee in the list and click slots to place it. Amulets, buffs and permanent bonuses are on the Gear and Field and buffs tabs.";
             next.Focus();
         }
         back.Click += (_, _) => Show(step - 1);

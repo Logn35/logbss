@@ -10,16 +10,16 @@ internal sealed partial class MainWindow
     private readonly DataGridView permanent = Grid("?On", "Permanent", "+Amount", "Effect");
     private readonly TextBox buffFilter = SearchBox("Find buff");
     private readonly TextBox buffDetails = Details(), permanentDetails = Details();
-    private readonly ComboBox category = Pick(110), badges = Pick(120);
-    private readonly CheckBox autoStacks = Check("Estimate from my bees");
+    private readonly ComboBox category = Pick(110), badges = Pick(98);
+    private readonly CheckBox autoStacks = Check("Estimate automatically");
     private readonly CheckBox beesmas = Check("Beesmas");
     private readonly Label seasonHint = Label("");
-    private readonly ComboBox buffPreset = Pick(130, "Custom", "None", "Typical macro", "Everything maxed");
+    private readonly ComboBox buffPreset = Pick(130, "Custom", "None", "Typical macro", "All maxed");
     private readonly Label stickerCount = Label("");
     private static bool Dedicated(string id) => id is "honeyday" or "honeyday_week" or "balloon_blessing" or "field_boost"
         or "sticker_stack_base" or "sticker_stack_max" or "cloud_boost" or "cloud_boost_gifted" or "festive_nymph_blessing"
         or "robo_party_blessing" or "cool_breeze" || id.EndsWith("_drive_bee") || id.EndsWith("_passive") || id.StartsWith("bloom_");
-    private readonly CheckBox onlyOn = Check("Only what is on", true);
+    private readonly CheckBox onlyOn = Check("Active only", true);
     private static bool IsPermanent(BuffDef b) => b.Category == "Permanent";
     /// <summary>Stays when a preset is chosen: progress of the player, not something switched on for an hour.</summary>
     private static bool Lasting(BuffDef b) => IsPermanent(b) || b.Id is "polar_power" or "tabby_love";
@@ -52,9 +52,9 @@ internal sealed partial class MainWindow
         };
         buffFilter.Dock = DockStyle.None;
         buffFilter.Width = 130;
-        category.AccessibleName = "Kind";
+        category.AccessibleName = "Category";
         category.Options(Data.Buffs.Values.Where(b => !IsPermanent(b)).Select(b => b.Category).Distinct()
-            .Select(s => new Option(s, s)), "", "All kinds");
+            .Select(s => new Option(s, s)), "", "All categories");
         buffFilter.TextChanged += (_, _) => Populate(buffs);
         category.SelectedIndexChanged += (_, _) => Populate(buffs);
         onlyOn.CheckedChanged += (_, _) => Populate(buffs);
@@ -73,7 +73,7 @@ internal sealed partial class MainWindow
             Sync(() => RefreshBuffRows(buffs));
         };
         buffPreset.SelectionChangeCommitted += (_,_) => { if (buffPreset.SelectedIndex>0) PresetBuffs(buffPreset.SelectedIndex-1); };
-        scenarioHelp.SetToolTip(autoStacks, "For the selected buff. Grey numbers are estimates, type a number to use your own.");
+        scenarioHelp.SetToolTip(autoStacks, "Applies to the selected buff. Gray numbers are estimates. Enter a number to replace one.");
         return Group("Buffs", Stack((Flow(Label("Preset"), buffPreset, onlyOn), 0), (Flow(buffFilter, category), 0), (buffs, 100),
             (Flow(autoStacks, Button("Sticker Stack...", StickerStack), stickerCount, Button("Details...", () => DetailsDialog("Buff", buffDetails.Text))), 0)));
     }
@@ -82,8 +82,8 @@ internal sealed partial class MainWindow
     {
         var badge = Data.Buffs.Values.FirstOrDefault(b => b.Id.StartsWith("badge_"));
         string[] levels = badge == null ? [] : Input(badge).Choices ?? [];
-        badges.AccessibleName = "Badges, passes";
-        badges.Items.AddRange(["As chosen", "None", .. levels.Skip(1).Select(l => "All " + l)]);
+        badges.AccessibleName = "Badges and passes";
+        badges.Items.AddRange(["Custom", "None", .. levels.Skip(1).Select(l => "All " + l)]);
         badges.SelectedIndex = 0;
         badges.SelectionChangeCommitted += (_, _) =>
         {
@@ -106,8 +106,8 @@ internal sealed partial class MainWindow
             table.Controls.Add(box, i % 2 * 2 + 1, i / 2);
         }
         limit.Width = 46;
-        return Group("Permanent", Stack((Label("Drives in Digital Bee"), 0), (table, 0), (driveBonus, 0), (Flow(Label("Beequips I can equip"), limit), 0),
-            (Flow(Label("Badges, passes"), badges, Button("Choose...", Badges)), 0)), true);
+        return Group("Permanent", Stack((Label("Digital Bee drives"), 0), (table, 0), (driveBonus, 0), (Flow(Label("Beequip slots"), limit), 0),
+            (Flow(Label("Badges and passes"), badges, Button("Choose...", Badges)), 0)), true);
     }
     private void Badges() => ShowKept("Badges and passes", 640, 560, () => (permanent, [Button("Details...", () => DetailsDialog("Permanent bonus", permanentDetails.Text))]));
     private void RefreshBadges()
@@ -131,7 +131,7 @@ internal sealed partial class MainWindow
         grid.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
         grid.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
         grid.Columns[0].FillWeight = 30;
-        grid.Columns[2].MinimumWidth = this.Px(grid == permanent ? 88 : 50);
+        grid.Columns[2].MinimumWidth = this.Px(grid == permanent ? 88 : 57);
         grid.Columns[0].MinimumWidth = this.Px(30);
         grid.Columns[1].FillWeight = 150;
         grid.Columns[2].FillWeight = grid == permanent ? 100 : 55;
@@ -278,7 +278,7 @@ internal sealed partial class MainWindow
                 otherMinutes.Value = (decimal)Math.Clamp(60 * (1 - (Metric("tripMinutes") + Metric("convertMinutes")) / Metric("cycleMinutes")), 0, 59.99);
             bestMinutes.Text = doc.Scenario.GoHomeWhenFull
                 ? $"actual {result.Metrics.FirstOrDefault(m=>m.Id=="tripMinutes")?.Value:0.#} min"
-                : $"best {result.Metrics.FirstOrDefault(m=>m.Id=="bestGatherMinutes")?.Value:0.#}";
+                : $"best {result.Metrics.FirstOrDefault(m=>m.Id=="bestGatherMinutes")?.Value:0.#} min";
             alt.Checked = doc.Scenario.PollinationFactor >= 1;
         });
         if (buffs.IsCurrentCellInEditMode && buffs.CurrentCell is DataGridViewTextBoxCell { ReadOnly: false }) return;
@@ -362,7 +362,7 @@ internal sealed partial class MainWindow
         using var dialog = Dialog("Sticker Stack", 495, 530);
         var search = SearchBox("Find sticker or effect");
         var items = new CheckedListBox { Dock = DockStyle.Fill, CheckOnClick = true, HorizontalScrollbar = true };
-        var maximum = Check("I have all stickers", doc.Buffs.GetValueOrDefault("sticker_stack_max")?.On == true);
+        var maximum = Check("All stickers", doc.Buffs.GetValueOrDefault("sticker_stack_max")?.On == true);
         var chosen = doc.Stickers.ToHashSet();
         var countLabel = Label($"{chosen.Count} selected");
         bool filling = false;

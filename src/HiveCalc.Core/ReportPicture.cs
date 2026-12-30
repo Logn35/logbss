@@ -285,11 +285,11 @@ public static class ReportPicture
         List<ReportDoubt> doubts = [];
         void Doubt(string field, string reason) => doubts.Add(new(field, reason));
         // The macro counts the hour as part of the session.
-        if (!r.IsPartSession && r.HoneyEarned > r.SessionHoney * 1.01) Doubt("Honey earned", "More than the whole session.");
-        if (r.HourlyAverage * Math.Floor(r.SessionHours ?? 0) > r.SessionHoney * 1.02) Doubt("Hourly average", "Does not fit the session honey.");
-        if (r.SessionHoney > r.CurrentHoney * 1.01) Doubt("Session honey", "More than the honey you have. Normal after spending a lot.");
+        if (!r.IsPartSession && r.HoneyEarned > r.SessionHoney * 1.01) Doubt("Honey earned", "Higher than the session total.");
+        if (r.HourlyAverage * Math.Floor(r.SessionHours ?? 0) > r.SessionHoney * 1.02) Doubt("Hourly average", "Does not match the session honey.");
+        if (r.SessionHoney > r.CurrentHoney * 1.01) Doubt("Session honey", "Higher than your current honey. Normal after spending a lot.");
         if (!r.IsPartSession && r.HoneyEarned is > 0 and double honey && top is double height && Math.Abs(Math.Log(height * area * 3600 / honey)) > Math.Log(1.25))
-            Doubt("Honey earned", "Does not fit the honey graph.");
+            Doubt("Honey earned", "Does not match the honey graph.");
         var gathering = Gathering(p);
         if (!gathering.Contains(true)) return doubts;
         void Check(string buff, string field, double graph)

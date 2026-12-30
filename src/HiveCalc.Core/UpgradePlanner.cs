@@ -151,8 +151,8 @@ public static class UpgradePlanner
                 }
                 double after = HoneyAnalysis.Value(Calculator.Calculate(h, data), "honeyIndex");
                 worth[c.Code] = before > 0 ? after / before - 1 : 0;
-                if (todo.Count > 0) Test("combo:" + c.Code, "Combo", $"Finish {c.Name}: {string.Join(", ", todo)}", c.Name, worth[c.Code],
-                    note: "The bees already lie in the right shape");
+                if (todo.Count > 0) Test("combo:" + c.Code, "Combo", $"Complete {c.Name}: {string.Join(", ", todo)}", c.Name, worth[c.Code],
+                    note: "The bees are already in the right positions");
                 foreach (var (j, i) in c.SlotIndexes.Index()) h.Slots[i] = old[j];
             }
         }
@@ -169,8 +169,8 @@ public static class UpgradePlanner
                     var next = new HiveSlot { Bee = id, Level = old.Bee == null ? h.Slots.Max(s => s.Level) : old.Level };
                     if (old.Beequip is { } q && Fits(next, q)) next.Beequip = q;
                     h.Slots[i] = next;
-                    Test("bee:" + id, "Bee", $"{BeeName(id)} in {At(i)}, in place of {BeeName(old.Bee)}", combo?.Name, combo == null ? 0 : worth.GetValueOrDefault(combo.Code),
-                        combo?.Slots.Length ?? 1, note: combo?.Mutation == null ? "Counted without gift or mutation" : $"Later needs {ComboReasons.Article(combo.Mutation)} {combo.Mutation} mutation", slot: i);
+                    Test("bee:" + id, "Bee", $"{BeeName(id)} in {At(i)}, replacing {BeeName(old.Bee)}", combo?.Name, combo == null ? 0 : worth.GetValueOrDefault(combo.Code),
+                        combo?.Slots.Length ?? 1, note: combo?.Mutation == null ? "Calculated ungifted and without a mutation" : $"Will also need {ComboReasons.Article(combo.Mutation)} {combo.Mutation} mutation", slot: i);
                     h.Slots[i] = old;
                 }
             }
@@ -202,7 +202,7 @@ public static class UpgradePlanner
                 var combo = now?.Mutation != null ? now : unfinished.GetValueOrDefault(i) ??
                     (matched.TryGetValue(i, out int j) && goals.GetValueOrDefault(j) is { Mutation: not null } goal ? goal : null);
                 bool missing = combo != null && Group(old) != combo.Mutation;
-                string has = Group(old) is string g ? $"now {Roll(g, old)}" : "now none";
+                string has = Group(old) is string g ? $"currently {Roll(g, old)}" : "currently none";
                 int parts = combo == null ? 1 : Math.Max(1, combo.Slots.Count(s => slots.All(k => h.Slots[k].Bee != s.Bee || Group(h.Slots[k]) != combo.Mutation)));
                 foreach (var m in data.Mutations.Values)
                 {
@@ -213,7 +213,7 @@ public static class UpgradePlanner
                     h.Slots[i] = next;
                     Test("mutation:" + i, "Mutation", $"{BeeName(old.Bee)} in {At(i)}: {Roll(m.Group, next)}, {has}", missing ? combo!.Name : null,
                         missing ? worth.GetValueOrDefault(combo!.Code) : 0, parts,
-                        note: combo != null && !missing ? $"Must stay {combo.Mutation} for {combo.Name}" : "", slot: i);
+                        note: combo != null && !missing ? $"Must stay {combo.Mutation} to keep {combo.Name}" : "", slot: i);
                     h.Slots[i] = old;
                 }
             }
@@ -237,8 +237,8 @@ public static class UpgradePlanner
                         def.Limit is int max && slots.Count(k => k != i && h.Slots[k].Beequip?.Id == q.Id) >= max) continue;
                     h.Slots[i] = old.Copy();
                     h.Slots[i].Beequip = q;
-                    string instead = old.Beequip == null ? "" : $", in place of {data.Beequips.GetValueOrDefault(old.Beequip.Id)?.Name ?? old.Beequip.Id}";
-                    Test("item:" + q.Id, "Beequip", $"{def.Name} on {BeeName(old.Bee)} in {At(i)}{instead}", note: mine ? "You own it" : "Worn in the target hive", slot: i);
+                    string instead = old.Beequip == null ? "" : $", replacing {data.Beequips.GetValueOrDefault(old.Beequip.Id)?.Name ?? old.Beequip.Id}";
+                    Test("item:" + q.Id, "Beequip", $"{def.Name} on {BeeName(old.Bee)} in {At(i)}{instead}", note: mine ? "Owned" : "Used in the target hive", slot: i);
                     h.Slots[i] = old;
                 }
             }
@@ -260,10 +260,10 @@ public static class UpgradePlanner
                 (gone, extra) = ([.. gone.Except(extra)], [.. extra.Except(gone)]);
                 List<string> notes = [];
                 if (gear.Assumed != null) notes.Add("Assumed: " + gear.Assumed);
-                if (gone.Length > 0) notes.Add($"Not counted, {now!.Name} loses you: {string.Join(", ", gone)}");
-                if (extra.Length > 0) notes.Add($"Not counted, {gear.Name} also gives: {string.Join(", ", extra)}");
-                if (lost.Count > 0) notes.Add($"You lose {string.Join(", ", lost.Select(b => b.Name))}, which is counted");
-                Test("gear:" + gear.Slot, "Gear", gear.Name + (now != null ? $", in place of {now.Name}" : ""), note: string.Join(". ", notes),
+                if (gone.Length > 0) notes.Add($"Not included: you would lose {string.Join(", ", gone)} from {now!.Name}");
+                if (extra.Length > 0) notes.Add($"Not included: {gear.Name} also gives {string.Join(", ", extra)}");
+                if (lost.Count > 0) notes.Add($"You would lose {string.Join(", ", lost.Select(b => b.Name))} (included in the estimate)");
+                Test("gear:" + gear.Slot, "Gear", gear.Name + (now != null ? $", replacing {now.Name}" : ""), note: string.Join(". ", notes),
                     uncertain: gear.Assumed != null || gone.Length > 0);
                 h.Buffs = buffs;
                 if (old == null) h.Gear.Remove(gear.Slot); else h.Gear[gear.Slot] = old;
@@ -281,19 +281,19 @@ public static class UpgradePlanner
                     void Reroll(List<Effect> stats, string name)
                     {
                         h.Amulets[key] = new() { Id = old.Id, Passives = old.Passives, Stats = stats };
-                        Test("amulet:" + key, "Amulet", name, note: "A reroll changes all stats, only this one is counted");
+                        Test("amulet:" + key, "Amulet", name, note: "A reroll changes all stats. Only this one is included");
                         h.Amulets[key] = old;
                     }
                     var roll = e with { Value = ((e.Min ?? e.Value) + (e.Max ?? e.Value)) / 2, Group = 0 };
                     // The game rolls a fixed number of stats from each group, so only a stat of the same group can make room.
                     var same = old.Stats.Index().Where(s => s.Item.Stat.Length > 0 && GroupOf(s.Item) == e.Group).ToArray();
                     if (same.Length < (def.Groups.FirstOrDefault(g => g.Group == e.Group)?.Select ?? 0))
-                        Reroll([.. old.Stats, roll], $"{def.Name} that also has {e.Stat}");
+                        Reroll([.. old.Stats, roll], $"{def.Name} with added {e.Stat}");
                     else foreach (var (index, stat) in same)
                     {
                         List<Effect> stats = [.. old.Stats];
                         stats[index] = roll;
-                        Reroll(stats, $"{def.Name} with {e.Stat}, in place of {stat.Stat}");
+                        Reroll(stats, $"{def.Name} with {e.Stat}, replacing {stat.Stat}");
                     }
                 }
             }

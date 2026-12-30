@@ -152,7 +152,7 @@ public class HoneyTests
             Metric(r, "storageRate") / Metric(r, "capacity"), 10);
         hive.Buffs["field_boost"] = new();
         Assert.Equal(0.3, Metric(Calculate(), "goldBalloonShare"), 9);
-        Assert.Contains(Calculate().Warnings, w => w.Contains("BalloonFieldBoostFactor"));
+        Assert.Contains(Calculate().Warnings, w => w.Contains("Boosted balloon size is still 1"));
         hive.Scenario.BalloonFieldBoostFactor = 1.2;
         hive.Scenario.GoldBalloonSizeFactor = 3;
         Assert.Empty(Calculate().Warnings);

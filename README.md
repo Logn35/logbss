@@ -8,17 +8,17 @@ logbss is a small set of free tools for Bee Swarm Simulator.
 
 ## Hive Calculator
 
-A Windows program for Bee Swarm Simulator. Put your hive in, with gear, amulets and buffs, and see its stats, its combos and an estimate of honey per hour. It also compares hives, looks for better ones and lists what to get next. It never touches the game.
+A Windows program for Bee Swarm Simulator. Enter your hive with its gear, amulets and buffs to see its stats, combos and an estimate of honey per hour. The program compares hives, searches for better ones and suggests upgrades. It does not interact with the game.
 
-**This is a beta.** The estimates are still being checked against real hourly reports and will change.
+**This is a beta.** The estimates are still being checked against recorded hours and will change.
 
-### How far to trust the numbers
+### How the numbers are estimated
 
-Stats and combos come from the game's own tables, as published by the wiki and by players. Honey per hour is an estimate. The built-in estimate was checked with blue macro hives in **Pine Tree Forest only**. In Hourly reports, set the field of each hour and adjust the field you gather in. Each hive keeps its adjustment for each field. A field without its own adjustment borrows the one backed by the most hours and says where it came from. The hourly average shows a warning for unchecked hives and fields. Advanced settings and Undo the adjustment apply to the current field.
+Stats and combos come from the game's own tables, as published by the wiki and by players. Honey per hour is an estimate. The built-in estimate was checked with blue macro hives in **Pine Tree Forest only**. In Hourly reports, set the field of each hour, then calibrate the field you gather in. Each hive keeps a separate calibration for each field. A field without its own calibration uses the one with the most hours and shows its source. The hourly average shows a warning for hives and fields that have not been verified. Advanced settings and Reset calibration apply to the current field.
 
 #### Working time and lost bags
 
-Hourly reports compares honey per hour and per working minute. Green means gathering and yellow means converting. The working rate leaves out grey time and the honey made during it. Adjusting uses this rate when available. With only older totals it can still fit by the hour. If you type the minutes without the honey shares, the calculator assumes all honey was made while working.
+Hourly reports compares honey per hour and per working minute. Green means gathering and yellow means converting. The working rate leaves out gray time and the honey made during it. Calibration uses this rate when available. With only older totals the program can still calibrate by the hour. If you enter the minutes without the honey shares, the calculator assumes all honey was made while working.
 
 Each field keeps its average other minutes per hour and the fraction of full bags lost across its reports. A full bag that empties without a visible conversion soon afterwards counts as a likely loss. A blank count means the picture was unclear. Losing a bag leaves the hive balloon intact. The estimate applies the lost fraction to returning bag pollen and the time needed to convert it.
 
@@ -35,7 +35,7 @@ dotnet test src/HiveCalc.Tests
 ```
 
 The version number is in `src/Directory.Build.props`. Versions below 1.0.0 are
-betas. Do not tick "pre-release" on GitHub for them: Hive Calculator skips pre-releases
+betas. Do not select "pre-release" on GitHub for them: Hive Calculator skips pre-releases
 when it looks for updates.
 
 ### Giving out an update

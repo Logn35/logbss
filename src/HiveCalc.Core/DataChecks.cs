@@ -88,7 +88,7 @@ public static class DataChecks
         foreach (var t in data.Tokens.Values)
             if (t.Use <= 0 || t.Try < 0 || t.Success is <= 0 or > 1 || t.Lifespan < 0)
                 errors.Add($"{t.Name}: invalid token timing.");
-        foreach (var f in data.Fields.Values.Where(f => f.Colour != null && !StatRules.Colors.Contains(f.Colour))) errors.Add($"{f.Name}: colour must be Blue, Red or White.");
+        foreach (var f in data.Fields.Values.Where(f => f.Colour != null && !StatRules.Colors.Contains(f.Colour))) errors.Add($"{f.Name}: color must be Blue, Red or White.");
         foreach (var f in data.Fields.Values)
         {
             if (f.FlowerCount <= 0) errors.Add($"{f.Name}: missing flower count.");

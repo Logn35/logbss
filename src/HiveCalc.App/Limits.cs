@@ -26,7 +26,7 @@ internal sealed partial class MainWindow
     {
         using var dialog = Dialog("Limits", 660, 520);
         var find = SearchBox("Find bee");
-        var grid = Grid("Bee", "In hive", "+At least", "+At most");
+        var grid = Grid("Bee", "In hive", "+Minimum", "+Maximum");
         grid.Columns[0].FillWeight = 170;
         var owned = doc.Slots.Take(doc.SlotCount).Where(s => s.Bee != null).CountBy(s => s.Bee!).ToDictionary();
         foreach (var b in Data.Bees.Values.OrderByDescending(b => owned.ContainsKey(b.Id)).ThenBy(b => b.Name))
@@ -41,15 +41,15 @@ internal sealed partial class MainWindow
             grid.CurrentCell = null;
             foreach (DataGridViewRow row in grid.Rows) row.Visible = row.Cells[0].Value!.ToString()!.Contains(find.Text.Trim(), StringComparison.OrdinalIgnoreCase);
         };
-        var leave = new CheckedListBox { Dock = DockStyle.Fill, CheckOnClick = true, IntegralHeight = false, AccessibleName = "Combos to leave out" };
+        var leave = new CheckedListBox { Dock = DockStyle.Fill, CheckOnClick = true, IntegralHeight = false, AccessibleName = "Combos to exclude" };
         var left = LeftOut;
         foreach (var c in Data.Combos.Values.OrderByDescending(c => left.Contains(c.Code)).ThenBy(c => c.Name)) leave.Items.Add(new Option(c.Code, c.Name), left.Contains(c.Code));
-        var ownedOnly = Check("Only beequips I own", OwnedOnly);
+        var ownedOnly = Check("Owned beequips only", OwnedOnly);
         ownedOnly.Enabled = caseError == null;
-        var honeydays = Check("Good for Honeyday off, week and weekend together", limits.Honeydays);
-        var keep = Check(hive.Selected.Count == 1 ? "Keep the selected bee" : $"Keep the {hive.Selected.Count} selected bees", limits.KeepSelected);
+        var honeydays = Check("Balance all Honeyday settings", limits.Honeydays);
+        var keep = Check(hive.Selected.Count == 1 ? "Lock the selected bee" : $"Lock the {hive.Selected.Count} selected bees", limits.KeepSelected);
         var pins = hive.Pins.Where(i => i < doc.SlotCount).Order().Select(i => i + 1).ToArray();
-        var kept = Label(pins.Length == 0 ? "" : $"Kept in place: slot {string.Join(", ", pins)}");
+        var kept = Label(pins.Length == 0 ? "" : $"Locked slots: {string.Join(", ", pins)}");
         kept.Visible = pins.Length > 0;
         var problem = Label("");
         var ok = Button("OK", () =>
@@ -62,11 +62,11 @@ internal sealed partial class MainWindow
                     string text = row.Cells[column].Value?.ToString()?.Trim() ?? "";
                     if (text.Length == 0) continue;
                     if (int.TryParse(text, out int n) && n >= 0 && n <= doc.SlotCount) target[(string)row.Tag!] = n;
-                    else { problem.Text = $"{row.Cells[0].Value}: use a number from 0 to {doc.SlotCount}, or leave it empty."; return; }
+                    else { problem.Text = $"{row.Cells[0].Value}: enter a number from 0 to {doc.SlotCount}, or leave it blank."; return; }
                 }
             if (least.Where(l => most.TryGetValue(l.Key, out int top) && top < l.Value).Select(l => l.Key).FirstOrDefault() is { } wrong)
             {
-                problem.Text = $"{Data.Bees[wrong].Name}: at least is more than at most.";
+                problem.Text = $"{Data.Bees[wrong].Name}: the minimum is greater than the maximum.";
                 return;
             }
             limits.Least.Clear();
@@ -89,7 +89,7 @@ internal sealed partial class MainWindow
         dialog.CancelButton = cancel;
         var body = Table([56, 44], [100]);
         body.Controls.Add(Stack((find, 0), (grid, 100)), 0, 0);
-        body.Controls.Add(Stack((Label("Combos to leave out"), 0), (leave, 100)), 1, 0);
+        body.Controls.Add(Stack((Label("Combos to exclude"), 0), (leave, 100)), 1, 0);
         dialog.Controls.Add(Stack((body, 100), (Flow(ownedOnly, keep, honeydays), 0), (kept, 0), (problem, 0), (Flow(ok, clear, cancel), 0)));
         if (captureTool == "limits") ShowTool(dialog);
         else dialog.ShowDialog(owner);

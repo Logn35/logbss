@@ -6,7 +6,7 @@ namespace HiveCalc.Core;
 /// time that the player stands in it. FillCalibration absorbs flower size, coverage and unmodelled sources.</summary>
 public readonly partial record struct LinkCalibration(double Strength, double PickupPerSecond, double MarkContactShare, double FillCalibration)
 {
-    public const string Help = "Token pickup and pollen are matched to real hours of two macro hives in Pine Tree Forest, again for every strength of the Links.";
+    public const string Help = "Token pickup and pollen are calibrated with recorded hours from two macro hives in Pine Tree Forest, separately for each Token Link strength.";
 
     /// <summary>The constants for a strength. Linear between the fitted rows.</summary>
     public static LinkCalibration For(double strength)

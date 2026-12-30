@@ -40,21 +40,21 @@ public static class ComboReasons
             }
         // Name the other combo once, with the bees they share.
         foreach (var other in position.Where(owner.ContainsKey).GroupBy(i => owner[i]))
-            problems.Add($"{string.Join(" and ", other.Select(i => Name(layout.Slots[i].Bee!, data)).Distinct())} already " +
-                $"{(other.Select(i => layout.Slots[i].Bee).Distinct().Count() > 1 ? "work" : "works")} in {other.Key}");
+            problems.Add($"{string.Join(" and ", other.Select(i => Name(layout.Slots[i].Bee!, data)).Distinct())} " +
+                $"{(other.Select(i => layout.Slots[i].Bee).Distinct().Count() > 1 ? "are" : "is")} already used in {other.Key}");
         return problems;
     }
 
     /// <summary>What this slot still lacks for its place in the combo, or null. For example
-    /// "Festive needs a Convert Rate mutation, it has Gather Amount".</summary>
+    /// "Festive needs a Convert Rate mutation (has Gather Amount)".</summary>
     public static string? Problem(HiveSlot slot, ComboSlot need, ComboDef combo, GameData data)
     {
         string bee = Name(need.Bee, data);
-        if (slot.Bee != need.Bee) return slot.Bee == null ? $"{bee} is missing" : $"{bee} is missing, {Name(slot.Bee, data)} sits there";
+        if (slot.Bee != need.Bee) return slot.Bee == null ? $"{bee} is missing" : $"{bee} is missing ({Name(slot.Bee, data)} is in its slot)";
         List<string> wants = [];
         string? group = Group(slot.Mutation, data);
         if (combo.Mutation != null && group != combo.Mutation)
-            wants.Add($"needs {Article(combo.Mutation)} {combo.Mutation} mutation, it has {group ?? "none"}");
+            wants.Add($"needs {Article(combo.Mutation)} {combo.Mutation} mutation (has {group ?? "none"})");
         if (need.Gifted && !slot.Gifted) wants.Add("must be gifted");
         return wants.Count == 0 ? null : bee + " " + string.Join(" and ", wants);
     }

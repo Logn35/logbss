@@ -19,12 +19,12 @@ internal sealed partial class MainWindow
         blooms.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
         blooms.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
         blooms.Columns[0].FillWeight = 135; // room for "(uncommon)"
-        blooms.Columns[1].HeaderCell.ToolTipText = "Part of the hour in which you hold petals. Your own guess.";
-        blooms.Columns[2].HeaderCell.ToolTipText = "How many petals you hold on average during that time, up to 100.";
+        blooms.Columns[1].HeaderCell.ToolTipText = "Share of the hour you hold petals. Enter your own estimate.";
+        blooms.Columns[2].HeaderCell.ToolTipText = "Average number of petals held during that time, up to 100.";
         for (int i = FirstWhatIf; i < blooms.ColumnCount; i++)
         {
             blooms.Columns[i].DefaultCellStyle.ForeColor = SystemColors.GrayText;
-            blooms.Columns[i].HeaderCell.ToolTipText = $"Honey per hour if you held {Blooms.Petals:0} petals for this part of the hour. Not a prediction.";
+            blooms.Columns[i].HeaderCell.ToolTipText = $"Honey per hour with {Blooms.Petals:0} petals held for this share of the hour. Not a prediction.";
         }
         blooms.CellValueChanged += (_, e) =>
         {
@@ -88,9 +88,9 @@ internal sealed partial class MainWindow
         var here = blooms.Rows.Cast<DataGridViewRow>().Select(r => (BloomDef)r.Tag!).ToArray();
         var half = here.Where(b => BloomNumbers(b) is var (a, p) && (a > 0) != (p > 0)).Select(b => b.Name).ToArray();
         bloomHint.Text = here.Length == 0 ? "No blooms are known for this field." :
-            half.Length > 0 ? $"{string.Join(", ", half)}: fill in both numbers, or it is not counted." :
-            "0 means not counted. How often blooms appear is not known." +
-            $"\r\nWhat if: honey per hour with {Blooms.Petals:0} petals for that part of the hour. Not a prediction.";
+            half.Length > 0 ? $"{string.Join(", ", half)}: enter both numbers, or the bloom is not included." :
+            "0 means not included. How often blooms appear is unknown." +
+            $"\r\nWhat if: honey per hour with {Blooms.Petals:0} petals for that share of the hour. Not a prediction.";
         string? twice = Blooms.Warning(doc, Data);
         bloomWarning.Text = twice ?? "";
         bloomWarning.Visible = twice != null;
@@ -123,7 +123,7 @@ internal sealed partial class MainWindow
                     {
                         double honey = ranges[r].With[i], without = ranges[r].Without;
                         blooms[FirstWhatIf + i, r].Value = Number(honey) + (without > 0 ? "\n" + Delta(honey / without - 1, "%") : "");
-                        blooms[FirstWhatIf + i, r].ToolTipText = $"Not a prediction. Compared with no {((BloomDef)blooms.Rows[r].Tag!).Name} petals.";
+                        blooms[FirstWhatIf + i, r].ToolTipText = $"Not a prediction. Compared with having no {((BloomDef)blooms.Rows[r].Tag!).Name} petals.";
                     }
             });
             FitBlooms();

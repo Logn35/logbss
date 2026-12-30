@@ -52,14 +52,14 @@ internal sealed partial class Calculation
             bool auto = c.Auto && HoneyModel.SupportsAuto(id);
             string? reason = !c.On || !auto && c.Amount <= 0 || b.Name == omit ? "Disabled" :
                 suppressed.TryGetValue(id, out var other) ? $"Replaced by {other}" : null;
-            if (id.EndsWith("_passive")) reason = "Counted from the equipped amulet only";
+            if (id.EndsWith("_passive")) reason = "Included only from the equipped amulet";
             bool bloom = data.Blooms.TryGetValue(id, out var petals);
             if (petals != null && petals.In(layout.Scenario.Field) == null) reason ??= $"Does not grow in {layout.Scenario.Field}";
             if (id.EndsWith("_drive_bee") && !result.Bees.Any(x => x.Bee == "Digital")) reason = "Requires Digital Bee";
             if (id == "tabby_blessing" && (!choices.TryGetValue("tabby_love", out var love) || !love.On ||
                 love.Amount < 1000 || !result.Bees.Any(bee => bee.Bee == "Tabby")))
                 reason = "Requires Tabby Bee and 1000 Tabby Love";
-            if (reason == null && !layout.Allows(b)) result.Warnings.Add($"{b.Name} is on but needs {Equipped.Needs(b, data)}.");
+            if (reason == null && !layout.Allows(b)) result.Warnings.Add($"{b.Name} is on but requires {Equipped.Needs(b, data)}.");
 
             bool colorBoost = b.Name is "Blue Boost" or "Red Boost" or "White Boost";
             double extra = result.Value($"Max {b.Name} Stacks") + (colorBoost ? result.Value("Max Color Boost Stacks") : 0);
@@ -75,7 +75,7 @@ internal sealed partial class Calculation
             double amount = Math.Clamp(c.Amount, lo, max ?? double.MaxValue);
             bool useUptime = layout.Scenario.TimeAveraged || bloom || clouds > 0 && id is "cloud_boost" or "cloud_boost_gifted";
             double uptime = !auto && useUptime ? Math.Clamp(c.Uptime, 0, 1) : 1;
-            if (uptime == 0) reason = "Zero uptime";
+            if (uptime == 0) reason = "0% uptime";
             var state = new BuffState(reason == null, amount, max, seconds, uptime, reason) { Auto = auto };
             byName[b.Name] = result.BuffStates[id] = state;
             if (id == "x2_convert_speed") continue; // Hive throughput only, outside the displayed Convert Rate.

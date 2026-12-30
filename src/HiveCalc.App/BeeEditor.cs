@@ -5,10 +5,10 @@ namespace HiveCalc.App;
 
 internal sealed partial class MainWindow
 {
-    private readonly ComboBox mutation = Pick(148), beequip = Pick(190), stars = Pick(52), preset = Pick(104, "My values", "Low", "Average", "Good roll", "Best possible");
+    private readonly ComboBox mutation = Pick(148), beequip = Pick(190), stars = Pick(52), preset = Pick(104, "Custom", "Low", "Average", "Good roll", "Best possible");
     private readonly CheckBox gifted = Check("Gifted");
     private readonly NumericUpDown level = Numeric(1, 25), mutationValue = Numeric(0, 1000, 2);
-    private readonly DataGridView rolls = Grid("Stat", "+Value", "Lowest", "Highest");
+    private readonly DataGridView rolls = Grid("Stat", "+Value", "Minimum", "Maximum");
     private readonly CheckBox unreleased = Check("Show unreleased beequips");
     private const string Unreleased = "!unreleased";
     private readonly Label budget = Label("");
@@ -19,7 +19,7 @@ internal sealed partial class MainWindow
     {
         removeBee = Button("Remove bee", ClearSlots);
         placeMore = Button("Place more", PlaceMore);
-        scenarioHelp.SetToolTip(placeMore, "Place this bee in other slots too.");
+        scenarioHelp.SetToolTip(placeMore, "Place this bee in more slots.");
         level.Width = 46;
         level.AccessibleName = "Level";
         var levelName = Label("Level");
@@ -49,8 +49,8 @@ internal sealed partial class MainWindow
         };
         beequip.SelectionChangeCommitted += (_, _) => Wear(beequip.Id());
         rolls.Columns[0].FillWeight = 200;
-        rolls.Columns[1].HeaderCell.ToolTipText = "Leave it empty if the item does not have this stat.";
-        rolls.Columns[2].HeaderCell.ToolTipText = rolls.Columns[3].HeaderCell.ToolTipText = "Lowest first roll and highest value with upgrades.";
+        rolls.Columns[1].HeaderCell.ToolTipText = "Leave blank if the beequip does not have this stat.";
+        rolls.Columns[2].HeaderCell.ToolTipText = rolls.Columns[3].HeaderCell.ToolTipText = "Lowest base roll and highest value after upgrades.";
         rolls.CellValueChanged += (_, e) =>
         {
             if (syncing || e.RowIndex < 0 || e.ColumnIndex != 1 || rolls.Rows[e.RowIndex].Tag is not BeequipStat stat) return;
@@ -73,9 +73,9 @@ internal sealed partial class MainWindow
             ShowBudget();
         };
         preset.SelectionChangeCommitted += (_, _) => { if (preset.SelectedIndex > 0) ApplyRolls(preset.SelectedIndex == 4 ? "Theoretical maximum" : preset.Text); };
-        preset.AccessibleName = "Fill with";
+        preset.AccessibleName = "Preset";
         stars.AccessibleName = "Stars";
-        scenarioHelp.SetToolTip(stars, "Stars of this item in the game. Only used to check the values.");
+        scenarioHelp.SetToolTip(stars, "The beequip's stars in the game. Only used to check the values.");
         stars.Options(Enumerable.Range(0, 11).Select(i => new Option(i.ToString(), $"{i / 2d:0.#}")), "", "");
         stars.SelectionChangeCommitted += (_, _) =>
         {
@@ -83,7 +83,7 @@ internal sealed partial class MainWindow
             Change(() => { foreach (var s in Occupied) if (s.Beequip != null) s.Beequip.Potential = value; }, true);
         };
         budget.ForeColor = SystemInformation.HighContrast ? SystemColors.WindowText : Color.Firebrick;
-        slotRolls = Line(Label("Fill with"), preset, Label("Stars"), stars);
+        slotRolls = Line(Label("Preset"), preset, Label("Stars"), stars);
         var bottom = Table([0, 0], [0]);
         bottom.Dock = DockStyle.Top;
         bottom.Controls.Add(slotRolls, 0, 0);
@@ -144,7 +144,7 @@ internal sealed partial class MainWindow
         bool tooLow = Occupied.Any(s => s.Beequip is { } q && q.Potential is double value &&
             value < BeequipBudget.Calculate(q, def).MinimumStars);
         string issue = costs.SelectMany(b => b.Problems).FirstOrDefault() ?? "";
-        if (tooLow) issue = "An item with these stars cannot have these values.";
+        if (tooLow) issue = "A beequip with this many stars cannot have these values.";
         budget.Text = issue;
         beesPage.PerformLayout();
     }
@@ -247,7 +247,7 @@ internal sealed partial class MainWindow
             .Concat(def.GiftedEffects.Select(e => "Gifted: " + Description(e)))
             .Concat(def.Tokens).Concat(def.Passives.Select(p => $"{p.Name}   {p.Text}"))
             .Concat(HoneyModel.Uncounted(def, gifted, item, Data)
-                .Select(u => $"{(u.Partial ? "Partly counted" : "Not counted")}: {u.Ability}. {u.Reason}")));
+                .Select(u => $"{(u.Partial ? "Partly included" : "Not included")}: {u.Ability}. {u.Reason}")));
 
     private void BeeDetails()
     {

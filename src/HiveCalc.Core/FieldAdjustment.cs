@@ -4,13 +4,38 @@ namespace HiveCalc.Core;
 
 /// <summary>Hours is zero for manual settings, null for older fits whose sample size was not saved.</summary>
 public sealed record FieldAdjustment(double Pickup = 1, double Pollen = 1, double Conversion = 1,
-    HoneyRange? Range = null, int? Hours = 0)
+    HoneyRange? Range = null, int? Hours = 0, double? OtherMinutes = null, double? LostShare = null)
 {
     internal static readonly FieldAdjustment None = new();
 }
 
 public sealed partial class Scenario
 {
+    // Six full training hours, rounded to the nearest minute and pooled by bag.
+    public const double DefaultOtherMinutes = 7;
+    public const double DefaultLostShare = 2d / 48;
+
+    // Layouts saved before working time used a fixed walk plus percentage overhead.
+    public bool LegacyTiming { get; set; }
+
+    [JsonIgnore]
+    public double? OtherMinutes
+    {
+        get => ActiveAdjustment().Adjustment.OtherMinutes ?? (LegacyTiming ? null : DefaultOtherMinutes);
+        set => SetManual(ActiveAdjustment().Adjustment with { OtherMinutes = value });
+    }
+
+    [JsonIgnore]
+    public double LostShare
+    {
+        get => BagLostOnReturn ? 1 : ActiveAdjustment().Adjustment.LostShare ?? (LegacyTiming ? 0 : DefaultLostShare);
+        set
+        {
+            BagLostOnReturn = false;
+            SetManual(ActiveAdjustment().Adjustment with { LostShare = value });
+        }
+    }
+
     private Dictionary<string, FieldAdjustment>? adjustments;
     private FieldAdjustment legacyAdjustment = FieldAdjustment.None;
 

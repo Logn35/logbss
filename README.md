@@ -4,7 +4,15 @@ A Windows program for Bee Swarm Simulator. Put your hive in, with gear, amulets 
 
 ## How far to trust the numbers
 
-Stats and combos come from the game's own tables, as published by the wiki and by players. Honey per hour is an estimate. The built-in estimate was checked with blue macro hives in **Pine Tree Forest only**. In Hourly reports, set the field of each hour and adjust the field you gather in. Each hive keeps its adjustment for each field. A field without its own adjustment borrows the one backed by the most hours and says where it came from. The likely range is wider when the hive or field has no matching hours. Advanced settings and Undo the adjustment apply to the current field.
+Stats and combos come from the game's own tables, as published by the wiki and by players. Honey per hour is an estimate. The built-in estimate was checked with blue macro hives in **Pine Tree Forest only**. In Hourly reports, set the field of each hour and adjust the field you gather in. Each hive keeps its adjustment for each field. A field without its own adjustment borrows the one backed by the most hours and says where it came from. The hourly average shows a warning for unchecked hives and fields. Advanced settings and Undo the adjustment apply to the current field.
+
+### Working time and lost bags
+
+Hourly reports compares honey per hour and per working minute. Green means gathering and yellow means converting. The working rate leaves out grey time and the honey made during it. Adjusting uses this rate when available. With only older totals it can still fit by the hour. If you type the minutes without the honey shares, the calculator assumes all honey was made while working.
+
+Each field keeps its average other minutes per hour and the fraction of full bags lost across its reports. A full bag that empties without a visible conversion soon afterwards counts as a likely loss. A blank count means the picture was unclear. Losing a bag leaves the hive balloon intact. The estimate applies the lost fraction to returning bag pollen and the time needed to convert it.
+
+New hives start with 7 other minutes per hour and about 4% of bags lost, from six full hours in Pine Tree Forest (7.4 minutes on average and two likely losses in 48 returns). These are starting estimates for one play style. Older files keep their old timing and loss settings until you adjust them. Change either under **Advanced settings > Estimates**. Opening an old picture again fills missing readings and keeps values already entered.
 
 ## Building
 

@@ -25,15 +25,21 @@ public class OtherPlayersTests
     {
         var blue = Template("Recommended - Blue");
         Assert.True(Tuning.Checked(blue, Data));
+        Assert.Empty(Tuning.Warning(blue, Data));
 
         Assert.True(Tuning.Checked(new(), Data)); // nothing to say about an empty hive
         blue.Scenario.Field = "Rose Field";
         Assert.False(Tuning.Checked(blue, Data));
+        Assert.Equal("Not checked in Rose Field.", Tuning.Warning(blue, Data));
         Assert.False(Tuning.Checked(Red(), Data));
         var red = Red();
         Assert.Equal(Tuning.Default, Tuning.Basis(red.Scenario));
         red.Scenario.PollenCorrection = 1.234;
         Assert.Equal(("Manual adjustment in Rose Field.", false), (Tuning.Basis(red.Scenario), Tuning.Checked(red, Data)));
+        Assert.NotEmpty(Tuning.Warning(red, Data));
+        red.Scenario.UndoAdjustment();
+        red.Scenario.Field = "Pine Tree Forest";
+        Assert.Equal(Tuning.NotChecked, Tuning.Warning(red, Data));
     }
 
     [PrivateFact(PrivateFiles.Mine)]

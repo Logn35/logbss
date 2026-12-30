@@ -39,14 +39,22 @@ public sealed record LayoutCorrections(double? Pickup, double? Pollen, double? C
 {
     public HoneyRange? Range { get; init; }
     public int Hours { get; init; }
+    public double? OtherMinutes { get; init; }
+    public double? LostShare { get; init; }
     public static LayoutCorrections None => new(1, 1, 1);
-    public static LayoutCorrections Of(Scenario s) => new(s.PickupCorrection, s.PollenCorrection, s.ConversionEfficiency) { Range = s.ReportRange };
+    public static LayoutCorrections Of(Scenario s)
+    {
+        var a = s.ActiveAdjustment().Adjustment;
+        return new(a.Pickup, a.Pollen, a.Conversion) { Range = a.Range, OtherMinutes = a.OtherMinutes, LostShare = a.LostShare };
+    }
 
     public void Apply(Scenario scenario)
     {
-        if (Pickup == null && Pollen == null && Conversion == null) return;
+        if (Pickup == null && Pollen == null && Conversion == null && OtherMinutes == null && LostShare == null) return;
         var own = scenario.OwnAdjustment ?? FieldAdjustment.None;
-        scenario.SetAdjustment(new(Pickup ?? own.Pickup, Pollen ?? own.Pollen, Conversion ?? own.Conversion, Range, Hours));
+        scenario.SetAdjustment(new(Pickup ?? own.Pickup, Pollen ?? own.Pollen, Conversion ?? own.Conversion, Range, Hours,
+            OtherMinutes ?? own.OtherMinutes, LostShare ?? own.LostShare));
+        if (LostShare.HasValue) scenario.BagLostOnReturn = false;
     }
 }
 
@@ -129,6 +137,7 @@ public static class ReportComparison
     {
         var h = Conditions(layout, report);
         tuning?.Apply(h.Scenario);
+        double conditionsLoss = h.Scenario.LostShare;
         bool observed = report.Trips is { Count: > 0 };
         bool restart = report.SessionHours is > 0 and <= 1;
         if (restart) previous = null;
@@ -158,7 +167,7 @@ public static class ReportComparison
             h.Buffs["balloon_blessing"] = new() { On = blessing > 0, Amount = blessing };
             h.Buffs["bubble_bloat"] = new() { On = seconds > 0, Amount = seconds / 3600 };
             if (trip?.BlueExtract is bool extract) h.Buffs["blue_extract"] = new() { On = extract };
-            h.Scenario.BagLostOnReturn = trip?.BagLostOnReturn ?? layout.Scenario.BagLostOnReturn;
+            if (observed) h.Scenario.LostShare = trip?.BagLostOnReturn is bool lost ? (lost ? 1 : 0) : conditionsLoss;
             var r = Calculator.Calculate(h, data);
             double minutes = HoneyAnalysis.Value(r, "cycleMinutes");
             yield return (r, observed ? 1 : Math.Min(1, (duration - elapsed) / minutes));
@@ -184,10 +193,13 @@ public static class ReportComparison
                 if (measured is double value) rows.Add(new(id, name, predicted, value, format));
             }
             Add("honey", "Honey per hour", 60 * honey / minutes, MeasuredHoney(report));
+            var graph = report.DigitisedFromGraph;
+            double working = Sum("tripMinutes") + Sum("convertMinutes");
+            Add("working", "Honey per working min", honey / working, WorkingRate(report));
+            Add("other", "Other min per hour", 60 * (1 - working / minutes), graph.OtherMinutesInHour);
             Add("balloon", "Honey per balloon", Sum("balloonHoney") / cycles.Sum(c => c.Weight), report.AverageBalloonHoney);
             Add("conversion", "Honey/s at the hive", Sum("convertMinutes") > 0 ? speed / Sum("convertMinutes") : Conversion(result), MeasuredConversion(report));
-            var graph = report.DigitisedFromGraph;
-            Add("convertMinutes", "Minutes converting per hour", 60 * Sum("convertMinutes") / minutes, graph.ConvertMinutesInHour);
+            Add("convertMinutes", "Converting (min/h)", 60 * Sum("convertMinutes") / minutes, graph.ConvertMinutesInHour);
             // The report also has honey while travelling. The calculator only knows two places.
             Add("gatherShare", "Honey while gathering", honey > 0 ? cycles.Sum(c => c.Weight * HoneyAnalysis.Value(c.Result, "fieldHoneyShare") * HoneyAnalysis.Value(c.Result, "honeyPerCycle")) / honey : 0, graph.HoneyShareWhileGathering, "percent");
             foreach (var (id, mean) in Stacks(report))
@@ -197,13 +209,19 @@ public static class ReportComparison
         return rows;
     }
 
+    public static double? WorkingRate(HourlyReport report) =>
+        !report.IsPartSession && report.DigitisedFromGraph is { OtherMinutesInHour: >= 0 and < 60 and double other } graph
+            ? report.HoneyEarned * graph.WorkingHoneyShare / (60 - other) : null;
+
     /// <summary>How far a tuning is from one report. Null where the report has nothing to compare.</summary>
     public static TuningError Error(HiveLayout layout, GameData data, HourlyReport report, LayoutCorrections? tuning = null)
     {
         var cycles = Cycles(layout, data, report, tuning: tuning).ToList();
         var result = cycles[0].Result;
         double Sum(string id) => cycles.Sum(c => c.Weight * HoneyAnalysis.Value(c.Result, id));
-        double? honey = MeasuredHoney(report) is > 0 and double measured ? Math.Log(60 * Sum("honeyPerCycle") / Sum("cycleMinutes") / measured) : null;
+        double? honey = WorkingRate(report) is > 0 and double rate
+            ? Math.Log(Sum("honeyPerCycle") / (Sum("tripMinutes") + Sum("convertMinutes")) / rate)
+            : report.DigitisedFromGraph.OtherMinutesInHour == null && MeasuredHoney(report) is > 0 and double measured ? Math.Log(60 * Sum("honeyPerCycle") / Sum("cycleMinutes") / measured) : null;
         var stacks = PickupErrors(result, report);
         return new(honey, stacks.Count == 0 ? null : Math.Sqrt(stacks.Average(s => s.LogRatio * s.LogRatio)));
     }
@@ -225,11 +243,20 @@ public static class ReportComparison
         return errors;
     }
 
-    /// <summary>Pickup from the stacks, then conversion from the speed at the hive, then pollen from the honey of the hour.</summary>
+    /// <summary>Pickup from the stacks, then conversion from the speed at the hive, then pollen from working minutes when available.</summary>
     public static LayoutCorrections Fit(HiveLayout layout, GameData data, IReadOnlyCollection<HourlyReport> reports,
         CancellationToken cancellationToken = default)
     {
         reports = reports.Where(r => r.UseAsHour && IsInField(r, layout.Scenario.Field)).ToList();
+        var times = reports.Where(r => r.DigitisedFromGraph.OtherMinutesInHour is >= 0 and < 60).ToList();
+        var bags = reports.Where(r => r.DigitisedFromGraph.LostShare.HasValue).ToList();
+        double? other = times.Average(r => r.DigitisedFromGraph.OtherMinutesInHour);
+        double? loss = other.HasValue ? Scenario.DefaultLostShare : null;
+        if (bags.Count > 0)
+        {
+            double lost = bags.Sum(r => (double)r.DigitisedFromGraph.BagsLost!.Value);
+            loss = lost / (lost + bags.Sum(r => (double)r.DigitisedFromGraph.BagsHome!.Value));
+        }
         var work = reports.Select(r => (Report: r, Layout: Conditions(layout, r))).ToArray();
         void Use(LayoutCorrections corrections) { foreach (var w in work) corrections.Apply(w.Layout.Scenario); }
         List<CalcResult> Run()
@@ -239,6 +266,11 @@ public static class ReportComparison
         }
 
         Use(LayoutCorrections.None);
+        foreach (var w in work)
+        {
+            if ((w.Report.DigitisedFromGraph.LostShare ?? loss) is double rate) w.Layout.Scenario.LostShare = rate;
+            if (other.HasValue) w.Layout.Scenario.OtherMinutes = other;
+        }
         double Loss(double log)
         {
             Use(new(Math.Exp(log), null, null));
@@ -255,19 +287,25 @@ public static class ReportComparison
         double? conversion = speeds.Count > 0 ? Math.Exp(speeds.Average(x => Math.Log(x.Measured!.Value / x.Model))) : null;
         Use(new(null, null, conversion ?? 1));
 
+        // Never mix elapsed-hour errors into a working-minute fit. Older
+        // typed reports with only a total still support an hourly-only fit.
+        bool working = reports.Any(r => WorkingRate(r) > 0);
+        double? Target(HourlyReport r) => working || r.DigitisedFromGraph.OtherMinutesInHour.HasValue ? WorkingRate(r) : r.HoneyEarned;
+        double Predicted(CalcResult r) => working ? HoneyAnalysis.Value(r, "honeyPerCycle") /
+            (HoneyAnalysis.Value(r, "tripMinutes") + HoneyAnalysis.Value(r, "convertMinutes")) : HoneyAnalysis.Value(r, "honeyIndex");
         double Honey(double log)
         {
             Use(new(null, Math.Exp(log), null));
-            return Run().Zip(work, (r, w) => w.Report.HoneyEarned is > 0 and double honey ? Math.Log(HoneyAnalysis.Value(r, "honeyIndex") / honey) : 0).Sum();
+            return Run().Zip(work, (r, w) => Target(w.Report) is > 0 and double honey ? Math.Log(Predicted(r) / honey) : 0).Sum();
         }
         double? pollen = null;
         double low = Math.Log(0.001), high = Math.Log(1000);
         // Early returns make honey non-monotone near the first full bag.
-        if (reports.Any(r => r.HoneyEarned > 0) && double.IsFinite(Honey(0)))
+        if (reports.Any(r => Target(r) > 0) && double.IsFinite(Honey(0)))
             pollen = Math.Exp(Minimize(log => Math.Abs(Honey(log)), low, high));
         var used = pickupHours.Concat(speeds.Select(x => x.Report))
-            .Concat(pollen == null ? [] : reports.Where(r => r.HoneyEarned > 0)).Distinct();
-        return new(pickup, pollen, conversion) { Range = HoneyRange.FromReports(reports), Hours = used.Count() };
+            .Concat(pollen == null ? [] : reports.Where(r => Target(r) > 0)).Concat(times).Concat(bags).Distinct();
+        return new(pickup, pollen, conversion) { Range = HoneyRange.FromReports(reports), Hours = used.Count(), OtherMinutes = other, LostShare = loss };
     }
 
     // The loss need not have one minimum: scan first, then refine by golden section.

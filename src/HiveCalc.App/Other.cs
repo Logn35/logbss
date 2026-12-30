@@ -22,6 +22,7 @@ internal sealed partial class MainWindow
         mapShare = Numeric(0, 100), pollination = Numeric(0, 100, 2);
     private readonly NumericUpDown pickupCorrection = Numeric(0, 1000, 3), pollenCorrection = Numeric(0, 1000, 3),
         conversionCorrection = Numeric(0, 1000, 3);
+    private readonly NumericUpDown otherMinutes = Numeric(0, 59.99m, 2), lostBags = Numeric(0, 100, 1);
     private Button resetCorrections = null!;
     private readonly Dictionary<string, NumericUpDown> drives = new()
     {
@@ -85,6 +86,8 @@ internal sealed partial class MainWindow
             Change(edit);
             resetCorrections.Enabled = Corrected;
         }
+        otherMinutes.ValueChanged += (_, _) => EditCorrection(() => doc.Scenario.OtherMinutes = (double)otherMinutes.Value);
+        lostBags.ValueChanged += (_, _) => EditCorrection(() => doc.Scenario.LostShare = (double)lostBags.Value / 100);
         pickupCorrection.ValueChanged += (_, _) => EditCorrection(() => doc.Scenario.PickupCorrection = (double)pickupCorrection.Value);
         pollenCorrection.ValueChanged += (_, _) => EditCorrection(() => doc.Scenario.PollenCorrection = (double)pollenCorrection.Value);
         conversionCorrection.ValueChanged += (_, _) => EditCorrection(() => doc.Scenario.ConversionEfficiency = (double)conversionCorrection.Value);
@@ -125,10 +128,13 @@ internal sealed partial class MainWindow
         Help(honeydayScenario,"The weekend replaces the weekly pollen and conversion bonus.");
         Help(mapShare,"Time that Map Corruption covers your field, independently of Glitch.");
         var model = Fields(("Token Link strength (%)",linkShare),("Adjust tokens picked up (×)",pickupCorrection),("Adjust pollen (×)",pollenCorrection),
-            ("Adjust conversion (×)",conversionCorrection),("Digital copies collected (%)",dupedShare),("One hit in Target Practice (%)",practiceHits),
+            ("Adjust conversion (×)",conversionCorrection),("Other minutes per hour",otherMinutes),("Bags lost (%)",lostBags),
+            ("Digital copies collected (%)",dupedShare),("One hit in Target Practice (%)",practiceHits),
             ("Lobbed tokens collected (%)",lobShare),("Flowers grown by an alt (×)",pollination),("Boosted balloon size (×)",balloonFactor),
             ("Gold balloon capacity (×)",goldSize),("Gold chance (%)",goldChance),("Gold per level (%)",goldLevel),
             ("Balloon height",balloonHeight),("Bag height",bagHeight));
+        Help(otherMinutes,"Time spent away from gathering and converting. Edit to replace the old walking estimate.");
+        Help(lostBags,"How often a full bag is lost on the way home. The hive balloon stays.");
         Help(linkShare,"How many missed tokens a Link rescues. Pickup and pollen adjust with this choice.");
         Help(pollination,HoneyModel.PollinationHelp);
         Help(dupedShare,"Set to 0 if the player never stops for Digital copies.");
@@ -150,6 +156,7 @@ internal sealed partial class MainWindow
     private int AdvancedChanges()
     {
         var defaults = NewScenario();
+        defaults.LegacyTiming = doc.Scenario.LegacyTiming;
         return typeof(Scenario).GetProperties().Count(p=>p.CanWrite && !Daily.Contains(p.Name) &&
             !(p.Name == nameof(Scenario.PollinationFactor) && doc.Scenario.PollinationFactor is .7 or 1) &&
             JsonSerializer.Serialize(p.GetValue(doc.Scenario)) != JsonSerializer.Serialize(p.GetValue(defaults))) +
@@ -276,6 +283,8 @@ internal sealed partial class MainWindow
         mapShare.Value = (decimal)Math.Clamp(doc.Scenario.MapCorruptionShare * 100, 0, 100);
         linkShare.Value = (decimal)Math.Clamp(doc.Scenario.LinkShare * 100, 0, 100);
         pollination.Value = (decimal)Math.Clamp(doc.Scenario.PollinationFactor, 0, 100);
+        if (doc.Scenario.OtherMinutes is double other) otherMinutes.Value = (decimal)other;
+        lostBags.Value = (decimal)(100 * doc.Scenario.LostShare);
         pickupCorrection.Value = (decimal)Math.Clamp(doc.Scenario.PickupCorrection, 0, 1000);
         pollenCorrection.Value = (decimal)Math.Clamp(doc.Scenario.PollenCorrection, 0, 1000);
         conversionCorrection.Value = (decimal)Math.Clamp(doc.Scenario.ConversionEfficiency, 0, 1000);

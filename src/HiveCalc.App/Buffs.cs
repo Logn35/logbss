@@ -274,6 +274,8 @@ internal sealed partial class MainWindow
             driveBonus.Text = HoneyModel.AllDrivesInstalled(doc) ? (doc.Slots.Take(doc.SlotCount).Any(s=>s.Bee=="Digital") ?
                 "All installed, bonus active" : "Add Digital Bee for the bonus") : "";
             driveBonus.Visible = driveBonus.Text.Length > 0;
+            if (doc.Scenario.OtherMinutes == null && Metric("cycleMinutes") > 0)
+                otherMinutes.Value = (decimal)Math.Clamp(60 * (1 - (Metric("tripMinutes") + Metric("convertMinutes")) / Metric("cycleMinutes")), 0, 59.99);
             bestMinutes.Text = doc.Scenario.GoHomeWhenFull
                 ? $"actual {result.Metrics.FirstOrDefault(m=>m.Id=="tripMinutes")?.Value:0.#} min"
                 : $"best {result.Metrics.FirstOrDefault(m=>m.Id=="bestGatherMinutes")?.Value:0.#}";

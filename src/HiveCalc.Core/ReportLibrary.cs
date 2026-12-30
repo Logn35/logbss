@@ -70,11 +70,11 @@ public sealed class ReportLibrary
         if (Reports.FirstOrDefault(r => r.Id == report.Id || report.Start != null && r.Start == report.Start) is { } old)
         {
             int filled = 0;
-            foreach (string name in old.Unread?.ToArray() ?? [])
+            foreach (string name in (old.Unread ?? []).Concat(["Other minutes", "Bags brought home", "Bags lost"]).Distinct().ToArray())
                 if (ReportField.All.FirstOrDefault(f => f.Name == name) is { } field && field.Get(report) is double value && field.Get(old) == null)
                 {
                     field.Set(old, value);
-                    old.Unread!.Remove(name);
+                    old.Unread?.Remove(name);
                     filled++;
                 }
             if (filled == 0) return (ReportAdded.AlreadyThere, old);

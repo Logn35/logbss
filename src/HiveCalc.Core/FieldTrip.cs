@@ -31,7 +31,7 @@ public static partial class HoneyModel
         public readonly double InstantShare => Fill * Minutes * 60 + Instant > 0 ? Instant / (Fill * Minutes * 60 + Instant) : 0;
         public readonly double Hourly => Honey * 60 / Duration;
         public readonly double FieldHourly => Field * 60 / Duration;
-        public readonly string Description => $"One trip takes {Duration:F1} min: {Minutes:F1} gathering, {Convert:F1} converting, {WalkingMinutes} walking and {OverheadShare:P0} lost time. " +
+        public readonly string Description => $"One trip takes {Duration:F1} min: {Minutes:F1} gathering, {Convert:F1} converting, {Duration - Minutes - Convert:F1} other. " +
             (FullChance > 0 ? $"Bag full after {FullMinutes:F1} min on {FullChance:P0} of trips." : "Bag never filled.");
     }
 
@@ -41,6 +41,14 @@ public static partial class HoneyModel
         double scale, double capacity, double storage, double gain, double bagRate, double balloonRate,
         double bagValue, double balloonValue, double instantValue, double hpp, double tokens)
     {
+        private readonly double? other = layout.Scenario.OtherMinutes;
+        private readonly double retained = 1 - Math.Clamp(layout.Scenario.LostShare, 0, 1);
+
+        // The same ratio applies to seconds (bloat decay) and minutes (hourly yield).
+        private double Duration(double work, double unit) => other is double minutes
+            ? work / (1 - Math.Clamp(minutes, 0, 59.99) / 60)
+            : (work + WalkingMinutes * unit) / (1 - OverheadShare);
+
         // The plots show roughly 25–56 s from full to empty, including the walk.
         // Only the first ~15 s are still green (gathering). Travel is charged separately.
         private const int Samples = 7, ReturnDelay = 15;
@@ -185,10 +193,10 @@ public static partial class HoneyModel
                 {
                     double balloon = Math.Max(0, air.Home + air.Flying);
                     double field = instant * instantValue + tokens * elapsed + converted * hpp;
-                    double returned = layout.Scenario.BagLostOnReturn ? 0 : bag;
+                    double returned = bag * retained;
                     bool valid = (returned <= 0 || bagRate > 0) && (balloon <= 0 || balloonRate > 0);
                     double convert = valid ? (returned > 0 ? returned / bagRate : 0) + (balloon > 0 ? balloon / balloonRate : 0) : 0;
-                    double away = (elapsed + convert + WalkingMinutes * 60) / (1 - OverheadShare) - elapsed;
+                    double away = Duration(elapsed + convert, 60) - elapsed;
                     c.NextBloat += AdvanceBloat(flow[elapsed - 1].Bloat, away);
                     c.Limit = target / 60d;
                     c.Minutes += elapsed;
@@ -234,7 +242,7 @@ public static partial class HoneyModel
                 c.Collected /= c.Minutes;
                 c.Minutes /= 60 * Samples;
                 c.Convert /= 60 * Samples;
-                c.Duration = (c.Minutes + c.Convert + WalkingMinutes) / (1 - OverheadShare);
+                c.Duration = Duration(c.Minutes + c.Convert, 1);
                 c.Storage = storage / gain + capacity / (60 * c.Minutes);
                 c.Honey /= Samples;
                 c.Field /= Samples;

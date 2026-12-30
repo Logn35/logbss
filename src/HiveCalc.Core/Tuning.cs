@@ -24,6 +24,15 @@ public static class Tuning
             : $"Adjustment from {field} ({(scenario.OwnAdjustment.Hours == 0 ? "manual" : "hourly reports")}).";
     }
 
+    /// <summary>Short warning beside the hourly estimate on every tab.</summary>
+    public static string Warning(HiveLayout hive, GameData data)
+    {
+        if (Checked(hive, data)) return "";
+        var s = hive.Scenario;
+        if (s.OwnAdjustment == null && s.ActiveAdjustment().Field != null) return Basis(s);
+        return s.Field == Blooms.TunedField ? NotChecked : $"Not checked in {s.Field}.";
+    }
+
     /// <summary>True for a mostly blue hive in the field of the real hours, or when the player adjusted it to reports of their own.</summary>
     public static bool Checked(HiveLayout hive, GameData data)
     {

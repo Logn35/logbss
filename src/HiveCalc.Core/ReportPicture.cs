@@ -137,7 +137,7 @@ public static class ReportPicture
     private static bool Near(Rgb a, Rgb b) => Math.Abs(a.R - b.R) + Math.Abs(a.G - b.G) + Math.Abs(a.B - b.B) < 75;
 
     // research/reports/read_graph.py explains the places.
-    private const int X0 = 129, X1 = 1217, HoneyX0 = 141, HoneyBottom = 398, HoneyTop = 157;
+    private const int X0 = 129, X1 = 1217, HoneyX0 = 138, HoneyBottom = 397, HoneyTop = 157;
     private const double LineGap = (X1 - X0) / 12.0;
 
     /// <summary>Returns the honey per second at the top of the honey graph.</summary>
@@ -150,34 +150,88 @@ public static class ReportPicture
         // The row icons prove that the rows are where they should be.
         double? Uptime(int row, Rgb icon) => gathered == 0 || !Near(p[45, row - 14], icon) ? null :
             Math.Round(Enumerable.Range(0, gathering.Length).Count(i => gathering[i] && p[X0 + i, row].R > 100) / (double)gathered, 3);
-        graph.GatherShare = Math.Round(gathered / (double)gathering.Length, 3);
         graph.MelodyUptime = Uptime(1575, new(255, 255, 255));
         graph.BearMorphUptime = Uptime(1622, new(180, 110, 60));
         graph.BabyLoveUptime = Uptime(1668, new(139, 226, 244));
 
-        double converting = 0, inField = 0;
-        area = 0;
-        int seconds = 0;
-        for (int x = HoneyX0; x < X1; x++)
-        {
-            int y = HoneyTop;
-            while (y < HoneyBottom && p[x, y] is var c && c.Max - c.Min <= 25 && c.Max <= 140) y++;
-            var fill = p[x, Math.Min(HoneyBottom - 2, y + 4)];
-            int height = HoneyBottom - y;
-            area += height;
-            if (fill.R > fill.B + 30 && fill.R > fill.G) { converting += height; seconds++; }
-            else if (fill.G > fill.R + 8 && fill.G > fill.B + 8) inField += height;
-        }
-        if (area > 0 && Clean(p))
-        {
-            graph.HoneyShareWhileConverting = Math.Round(converting / area, 3);
-            graph.HoneyShareWhileGathering = Math.Round(inField / area, 3);
-            graph.ConvertMinutesInHour = Math.Round(seconds * 60.0 / (X1 - HoneyX0), 2);
-        }
+        area = ReadActivity(p, Clean(p) ? graph : new());
         string[] tops = [.. from u in units from n in numbers select n + u.Text.Trim()];
         area /= (HoneyBottom - 159.0) * (X1 - HoneyX0);
         return PictureText.Read(p, new(111.5, 163, Small, new(150, 150, 150), TextAlign.Right, 1.5), tops) is { Sure: true } match
             ? Number(match.Text.TrimEnd('K', 'M', 'B', 'T', 'Q', 'd')) * units.Last(u => match.Text.EndsWith(u.Text.Trim(), StringComparison.Ordinal)).Value : null;
+    }
+
+    // The honey trace and backpack have different time axes. Read the bright stroke,
+    // including at zero, rather than the fill (which disappears at low rates).
+    private enum Activity { Unknown, Gather, Convert, Other }
+
+    internal static double ReadActivity(Picture p, GraphReadings graph)
+    {
+        const int width = X1 - HoneyX0;
+        var states = new Activity[width];
+        var heights = new double[width];
+        for (int i = 0; i < width; i++)
+        {
+            for (int y = HoneyTop; y <= HoneyBottom + 1; y++)
+            {
+                var c = p[HoneyX0 + i, y];
+                if (c.Max <= 110) continue;
+                if (c.G > Math.Max(c.R, c.B) + 12) states[i] = Activity.Gather;
+                else if (c.R > c.B + 35 && c.R > c.G) states[i] = Activity.Convert;
+                else if (c.B > c.R + 8 || c.Max <= 140 && c.Max - c.Min < 14) states[i] = Activity.Other;
+                else continue;
+                // Top of a two-pixel stroke, including antialiasing.
+                heights[i] = Math.Max(0, HoneyBottom - y - 1);
+                break;
+            }
+        }
+        double area = heights.Sum();
+        if (states.Count(s => s == Activity.Unknown) > width / 100) return area;
+        // The first sample can start up to three pixels after the hour tick.
+        int first = Array.FindIndex(states, s => s != Activity.Unknown);
+        if (first > 3) return area;
+        Array.Fill(states, states[first], 0, first);
+        for (int i = first; i < width; i++)
+            if (states[i] == Activity.Unknown)
+            {
+                if (i == 0 || i == width - 1 || states[i + 1] == Activity.Unknown) return area;
+                states[i] = states[i - 1];
+            }
+        double Share(Activity state) => states.Count(s => s == state) / (double)width;
+        graph.GatherShare = Share(Activity.Gather);
+        graph.ConvertMinutesInHour = 60 * Share(Activity.Convert);
+        graph.OtherMinutesInHour = 60 * Share(Activity.Other);
+        if (area > 0)
+        {
+            double Honey(Activity state) => heights.Where((_, i) => states[i] == state).Sum() / area;
+            graph.HoneyShareWhileConverting = Honey(Activity.Convert);
+            graph.HoneyShareWhileGathering = Honey(Activity.Gather);
+        }
+
+        // Require a full bag followed by an empty baseline. Brief full spikes
+        // that settle back to a partial bag are not returns.
+        int home = 0, lost = 0, full = -100;
+        for (int x = X0; x < X1; x++)
+        {
+            var baseline = p[x, 676];
+            if (baseline.G < 90 || baseline.G <= baseline.R + 30) return area;
+            if (p[x, 504].R > 150) full = x;
+            if (x == full || x - full > 24 || p[x, 671].G > 90 || p[x, 677].G < 120) continue;
+            full = -100;
+            int at = (int)Math.Round((x - X0) * width / (double)(X1 - X0));
+            // Allow for the walk. At least ten seconds of conversion above 2% of the scale
+            // distinguishes a return from a yellow flicker at zero.
+            int end = Math.Min(width, at + 18);
+            int yellow = 0;
+            for (int i = Math.Max(0, at - 5); i < end; i++)
+                if (states[i] == Activity.Convert && heights[i] >= 5) yellow++;
+            if (yellow >= 3) home++;
+            else if (yellow > 0 || end == width) return area;
+            else lost++;
+        }
+        graph.BagsHome = home;
+        graph.BagsLost = lost;
+        return area;
     }
 
     /// <summary>Bomb Combo above about one stack means gathering. Gaps under 50 seconds are closed.</summary>

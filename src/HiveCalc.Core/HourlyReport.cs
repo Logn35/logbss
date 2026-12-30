@@ -53,6 +53,14 @@ public sealed class GraphReadings
 {
     /// <summary>Share of the hour spent gathering.</summary>
     public double? GatherShare { get; set; }
+    public double? OtherMinutesInHour { get; set; }
+    public int? BagsHome { get; set; }
+    public int? BagsLost { get; set; }
+    [JsonIgnore] public double? GatherMinutesInHour => GatherShare * 60;
+    [JsonIgnore] public double? LostShare => BagsHome is int home && BagsLost is int lost && home + lost > 0
+        ? (double)lost / (home + lost) : null;
+    [JsonIgnore] public double WorkingHoneyShare =>
+        HoneyShareWhileGathering + HoneyShareWhileConverting is double sum ? Math.Clamp(sum, 0, 1) : 1;
     public double? BabyLoveUptime { get; set; }
     public double? BearMorphUptime { get; set; }
     public double? MelodyUptime { get; set; }
@@ -105,7 +113,13 @@ public sealed record ReportField(string Name, string Group, Func<HourlyReport, d
             Graph("Honey while converting", g => g.HoneyShareWhileConverting, (g, v) => g.HoneyShareWhileConverting = v),
             Graph("Honey while gathering", g => g.HoneyShareWhileGathering, (g, v) => g.HoneyShareWhileGathering = v),
             new("Minutes converting", "Read from graphs", r => r.DigitisedFromGraph.ConvertMinutesInHour,
-                (r, v) => r.DigitisedFromGraph.ConvertMinutesInHour = v, 1, 60)
+                (r, v) => r.DigitisedFromGraph.ConvertMinutesInHour = v, 1, 60),
+            new("Other minutes", "Read from graphs", r => r.DigitisedFromGraph.OtherMinutesInHour,
+                (r, v) => r.DigitisedFromGraph.OtherMinutesInHour = v, 1, 60),
+            new("Bags brought home", "Read from graphs", r => r.DigitisedFromGraph.BagsHome,
+                (r, v) => r.DigitisedFromGraph.BagsHome = (int?)v, 1, 3600),
+            new("Bags lost", "Read from graphs", r => r.DigitisedFromGraph.BagsLost,
+                (r, v) => r.DigitisedFromGraph.BagsLost = (int?)v, 1, 3600)
         ];
     }
 }

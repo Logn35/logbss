@@ -12,7 +12,6 @@ internal sealed partial class MainWindow
     private Button undoButton = null!, redoButton = null!;
     private readonly LinkLabel advancedCount = new() { AutoSize = true };
     private readonly ToolStripStatusLabel unfilled = new() { IsLink = true, Margin = new Padding(14, 3, 0, 2) };
-    private readonly ToolStripStatusLabel borrowedAdjustment = new() { Visible = false };
     private readonly Label notChecked = Label("");
     private readonly (string Id, Label Text)[] five = [.. new[] { "grossRate", "fill", "convertMinutes", "bestGatherMinutes", "capacity" }.Select(id => (id, Label("")))];
     private Control strip = null!, facts = null!;
@@ -41,26 +40,31 @@ internal sealed partial class MainWindow
         redoButton = Button("Redo", () => History(false));
         var buttons = Flow(Button("Save", () => Save(false)), undoButton, redoButton, Button("What to get next...", Upgrades), Button("Optimize...", Optimize));
         buttons.WrapContents = false;
-        // One line as high as its buttons, also while the parts are hidden on the start page.
+        // Keep the warning beside the average, or below it on narrow windows.
         var top = new Arranged(p =>
         {
             Size need = buttons.PreferredSize, text = hourly.PreferredSize;
-            p.Height = need.Height + 2;
+            int row = need.Height + 2;
             int width = p.ClientSize.Width, x = this.Px(9), left = width - need.Width - 2;
             buttons.SetBounds(left, 1, need.Width, need.Height);
-            hourly.SetBounds(x, (p.Height - text.Height) / 2, Math.Min(text.Width, left - x), text.Height);
+            hourly.SetBounds(x, (row - text.Height) / 2, Math.Min(text.Width, left - x), text.Height);
             x = hourly.Right + this.Px(10);
-            lastEffect.SetBounds(x, 0, Math.Max(0, left - x), p.Height);
+            Size note = notChecked.PreferredSize;
+            bool wrap = notChecked.Text.Length > 0 && x + note.Width > left;
+            p.Height = row + (wrap ? note.Height + 3 : 0);
+            notChecked.SetBounds(wrap ? hourly.Left : x, wrap ? row : (row - note.Height) / 2, note.Width, note.Height);
+            if (!wrap && notChecked.Text.Length > 0) x = notChecked.Right + this.Px(10);
+            lastEffect.SetBounds(x, 0, Math.Max(0, left - x), row);
         }) { Dock = DockStyle.Top };
         hourly.TextChanged += (_, _) => top.PerformLayout();
-        top.Controls.AddRange([hourly, lastEffect, buttons]);
+        notChecked.TextChanged += (_, _) => top.PerformLayout();
+        top.Controls.AddRange([hourly, notChecked, lastEffect, buttons]);
         return strip = top;
     }
 
     /// <summary>The numbers of a trip above the results, and what this hive is compared with.</summary>
     private Control BuildFacts()
     {
-        notChecked.ForeColor = SystemColors.GrayText;
         advancedCount.Anchor = AnchorStyles.Left;
         advancedCount.LinkClicked += (_, _) => Advanced();
         compareWith.AccessibleName = "Compare with";
@@ -88,7 +92,7 @@ internal sealed partial class MainWindow
             grid.Controls.Add(text, i % 3, i / 3);
         }
         facts = grid;
-        return Stack((grid, 0), (Flow(Label("Compare with"), compareWith, notChecked, advancedCount), 0));
+        return Stack((grid, 0), (Flow(Label("Compare with"), compareWith, advancedCount), 0));
     }
 
     /// <summary>What changed since this hive, in a few words.</summary>
@@ -144,13 +148,9 @@ internal sealed partial class MainWindow
         var label = compareWith.SelectedIndex switch { 1 => "last saved", 2 => "opened version", 3 => otherName, _ => edit };
         double now = Honey(result), old = baseline == null ? 0 : Honey(baseline);
         bool known = EnoughBees && !NeedsBag && now > 0;
-        string range = known ? $" (likely {Number(Metric("honeyLow"))} to {Number(Metric("honeyHigh"))})" : "";
-        hourly.Text = !EnoughBees ? "Place bees to see honey" : NeedsBag ? "Choose a bag to see honey" : $"Honey per hour   {Number(now)}{range}";
-        bool borrowed = doc.Scenario.OwnAdjustment == null && doc.Scenario.ActiveAdjustment().Field != null;
-        borrowedAdjustment.Text = borrowed ? Tuning.Basis(doc.Scenario).TrimEnd('.') : "";
-        borrowedAdjustment.Visible = borrowed;
-        scenarioHelp.SetToolTip(hourly, known ? (borrowed ? Tuning.Basis(doc.Scenario) + " " : "") +
-            result.Metrics.First(m => m.Id == "honeyLow").Explanation : "");
+        hourly.Text = !EnoughBees ? "Place bees to see honey" : NeedsBag ? "Choose a bag to see honey" : $"Honey per hour   {Number(now)}";
+        notChecked.Text = EnoughBees && !NeedsBag ? Tuning.Warning(doc, Data).TrimEnd('.') : "";
+        scenarioHelp.SetToolTip(hourly, notChecked.Text.Length > 0 ? notChecked.Text : Tuning.Basis(doc.Scenario));
         lastEffect.Text = !known || baseline == null ? "" :
             Delta(now - old, "number") + (old > 0 ? " (" + Delta(now / old - 1, "%") + ")" : "") + (compareWith.SelectedIndex > 0 ? " compared with " : ": ") + label;
         scenarioHelp.SetToolTip(lastEffect, lastEffect.Text);
@@ -168,8 +168,6 @@ internal sealed partial class MainWindow
             _ => "Bag size in this field: " + Number(Metric(id))
         };
         facts.Visible = known;
-        notChecked.Text = !known || borrowed || Tuning.Checked(doc, Data) ? "" : Tuning.NotChecked.TrimEnd('.');
-        notChecked.Visible = notChecked.Text.Length > 0;
         ShowUnfilled();
         int count = AdvancedChanges();
         advancedCount.Text = $"Advanced: {count} changed";

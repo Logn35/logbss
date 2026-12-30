@@ -53,7 +53,14 @@ internal sealed class Engine : IDisposable
         return icons[key] = null;
     }
 
-    internal CalcResult Calculate(HiveLayout layout) => Calculator.Calculate(layout, Data);
+    internal CalcResult Calculate(HiveLayout layout)
+    {
+        var result = Calculator.Calculate(layout, Data);
+        // Keep CLI diagnostics out of every app list, metric picker and help page.
+        result.Metrics.RemoveAll(m => m.Id is "honeyLow" or "honeyHigh");
+        return result;
+    }
+
     internal static HiveLayout Load(string path)
     {
         HiveLayout layout;

@@ -45,6 +45,9 @@ public static class LayoutStore
             if (!doc.RootElement.EnumerateObject().Any(p => p.Name.Equals("slots", StringComparison.OrdinalIgnoreCase)))
                 throw new InvalidDataException("Missing hive slots.");
             Honeyday.ResolveOverlap(layout!.Buffs);
+            if (doc.RootElement.EnumerateObject().FirstOrDefault(p => p.Name.Equals("scenario", StringComparison.OrdinalIgnoreCase)).Value is
+                { ValueKind: JsonValueKind.Object } scenario && !scenario.EnumerateObject().Any(p => p.Name.Equals("legacyTiming", StringComparison.OrdinalIgnoreCase)))
+                layout.Scenario.LegacyTiming = true;
             layout.Buffs.Remove("all_drives_bonus");
             if (layout.Scenario.ImportLegacyAdjustment())
                 layout.Notes = (layout.Notes + "\n" + TuningReset).Trim();
@@ -71,7 +74,8 @@ public static class LayoutStore
             layout.Slots.Any(x => x == null || x.Beequip is { Values: null } or { Id: null }) ||
             layout.Scenario?.Field == null || layout.Gear == null || layout.Amulets == null || layout.Stickers == null ||
             layout.Stickers.Contains(null!) || layout.Scenario.FlowerShares == null ||
-            layout.Scenario.FieldAdjustments?.Any(p => string.IsNullOrWhiteSpace(p.Key) || p.Value == null || p.Value.Hours < 0) == true ||
+            layout.Scenario.FieldAdjustments?.Any(p => string.IsNullOrWhiteSpace(p.Key) || p.Value == null || p.Value.Hours < 0 ||
+                p.Value.OtherMinutes is < 0 or >= 60 || p.Value.LostShare is < 0 or > 1) == true ||
             layout.Buffs == null || layout.Custom == null || layout.Custom.Any(x => x?.Stat == null) ||
             layout.Amulets.Values.Any(x => x?.Id == null || x.Stats == null || x.Passives == null ||
                 x.Stats.Any(s => s?.Stat == null) || x.Passives.Contains(null!)) ||

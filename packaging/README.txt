@@ -24,7 +24,7 @@ What the numbers rest on
   In Hourly reports, set the field of each hour and adjust the field you
   gather in. A hive keeps an adjustment for each field. A field without its
   own adjustment borrows the one with the most hours and shows its source.
-  The likely range is wider when the hive or field has no matching hours.
+  The hourly average shows a warning for unchecked hives and fields.
   Advanced settings and Undo the adjustment apply to the current field.
   You can read pictures from Revolution Macro or type values from other macros.
   All examples are blue hives.

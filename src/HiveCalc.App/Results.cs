@@ -34,11 +34,11 @@ internal sealed partial class MainWindow
     private static string PlainName(Metric m) => PlainNames.GetValueOrDefault(m.Id, m.Name);
 
     private static readonly string[] Parts = ["Honey", "Instant conversion", "Critical", "Pollen", "Converting", "Tokens and balloons", "Capacity", "Attack", "Movement", "Fields", "Nectar", "Other", "More about the trip", "Game stats"];
-    private static readonly string[] First = ["honeyIndex", "honeyLow", "honeyHigh", "fieldHoneyShare", "honeyPerCycle", "cycleMinutes", "robust", "bestHoneyPerHour", "blueInstant", "redInstant", "whiteInstant", "criticalChance",
+    private static readonly string[] First = ["honeyIndex", "fieldHoneyShare", "honeyPerCycle", "cycleMinutes", "robust", "bestHoneyPerHour", "blueInstant", "redInstant", "whiteInstant", "criticalChance",
         "criticalPower", "grossRate", "convertMinutes", "honeyMultiplier", "balloonsPerSecond", "capacity", "fill", "bestGatherMinutes"];
     private static string PartOf(Metric m) => m.Id switch
     {
-        "honeyIndex" or "honeyLow" or "honeyHigh" or "fieldHoneyShare" or "honeyPerCycle" or "cycleMinutes" or "robust" or "bestHoneyPerHour" => "Honey",
+        "honeyIndex" or "fieldHoneyShare" or "honeyPerCycle" or "cycleMinutes" or "robust" or "bestHoneyPerHour" => "Honey",
         "blueInstant" or "redInstant" or "whiteInstant" or "instantShare" => "Instant conversion",
         "grossRate" => "Pollen", "convertMinutes" or "honeyMultiplier" => "Converting", "balloonsPerSecond" or "tokenLinks" => "Tokens and balloons", "fill" => "Capacity",
         _ => m.Group is "Critical" or "Pollen" or "Capacity" or "Attack" or "Movement" or "Nectar" ? m.Group : m.Group == "Conversion" ? "Converting" : "More about the trip"

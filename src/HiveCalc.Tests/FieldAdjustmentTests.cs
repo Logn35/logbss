@@ -59,6 +59,7 @@ public class FieldAdjustmentTests
         Assert.Equal(1.25, s.PollenCorrection);
         Assert.StartsWith("Adjustment borrowed from Pine Tree Forest", Tuning.Source(s));
         Assert.Equal("Adjusted in Pine Tree Forest, not checked in Rose Field.", Tuning.Basis(s));
+        Assert.Equal(Tuning.Basis(s), Tuning.Warning(hive, Data));
         Assert.False(Tuning.Checked(hive, Data));
 
         Set(s, Pine, 2, 1.25);

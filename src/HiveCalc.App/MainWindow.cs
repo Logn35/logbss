@@ -56,7 +56,7 @@ internal sealed partial class MainWindow : Form
         var menu = BuildMenu();
         MainMenuStrip = menu;
         var footer = new StatusStrip { ShowItemToolTips = true };
-        footer.Items.AddRange([status, unfilled, borrowedAdjustment, count, summary, warningCount]);
+        footer.Items.AddRange([status, unfilled, count, summary, warningCount]);
         if (checkUpdates != null)
         {
             footer.Items.AddRange([updateStatus, updateAction]);

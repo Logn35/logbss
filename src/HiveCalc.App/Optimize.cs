@@ -293,7 +293,6 @@ internal sealed partial class MainWindow
             id.Length > 0 && Metric(now, id) > 0 ? Diff(Metric(next, id) / Metric(now, id) - 1) : ""]);
         static string Whole(double v) => (v * 100).ToString("0") + "%";
         yield return Row("Honey per hour", r => Number(Honey(r)), "honeyIndex");
-        yield return Row("Likely range", r => $"{Number(Metric(r, "honeyLow"))} to {Number(Metric(r, "honeyHigh"))}");
         yield return Row("Pollen per second", r => Number(Metric(r, "grossRate")), "grossRate");
         yield return Row("Balloons per second", r => Metric(r, "balloonsPerSecond").ToString("0.000"), "balloonsPerSecond");
         yield return Row("Bag and balloon after the trip", r => Metric(r, "fullChance") > .5 ? $"full after {Metric(r, "fullMinutes"):0.0} min" : Whole(Math.Min(1, Metric(r, "fill"))) + " full");
@@ -317,7 +316,7 @@ internal sealed partial class MainWindow
     private string LastHour(HiveLayout layout)
     {
         var last = ReportsOfThisHive().LastOrDefault(r => r.HoneyEarned > 0 && r.UseAsHour);
-        return last == null ? "No real hour of this hive yet. The range comes from other hives." :
+        return last == null ? "No real hour of this hive yet." :
             $"Last real hour of this hive: {Number(last.HoneyEarned!.Value)}, where the calculator said {Number(Honey(engine.Calculate(ReportComparison.Conditions(layout, last))))}.";
     }
 }

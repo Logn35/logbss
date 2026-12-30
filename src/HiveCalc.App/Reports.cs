@@ -140,7 +140,13 @@ internal sealed partial class MainWindow
             grid.Rows[header].ReadOnly = true;
             grid.Rows[header].DefaultCellStyle.BackColor = SystemColors.Control;
             grid.Rows[header].DefaultCellStyle.ForeColor = SystemColors.ControlText;
-            foreach (var field in group) grid.Rows[grid.Rows.Add(field.Name, "")].Tag = field;
+            foreach (var field in group)
+            {
+                // Keep the original key for saved unread and doubtful values.
+                bool minutes = field.Name == "Time gathering (%)";
+                grid.Rows[grid.Rows.Add(minutes ? "Minutes gathering" : field.Name, "")].Tag =
+                    minutes ? field with { Scale = 60, Max = 60 } : field;
+            }
         }
 
         void Buttons()
@@ -177,13 +183,20 @@ internal sealed partial class MainWindow
                 catch (Exception ex) { if (mine == round) note.Text = ex.Message; return; }
             if (mine != round || dialog.IsDisposed) return;
             bool mixed = named.Count > 1 && named.Any(r => !ReportComparison.IsInField(r, named[0].Field!.Trim()));
-            summaryNote.Text = (mixed ? $"{layout.Scenario.Field} only. " : "") + "Not yet means too few hours.";
+            var graphs = named.Where(r => !mixed || ReportComparison.IsInField(r, layout.Scenario.Field))
+                .Select(r => r.DigitisedFromGraph).ToList();
+            var bags = graphs.Where(g => g.LostShare.HasValue).ToList();
+            int lost = bags.Sum(g => g.BagsLost!.Value);
+            double? other = graphs.Average(g => g.OtherMinutesInHour);
+            summaryNote.Text = (mixed ? $"{layout.Scenario.Field} only. " : "") +
+                (lost > 0 ? $"{lost} of {lost + bags.Sum(g => g.BagsHome!.Value)} bags lost. " : "") +
+                (other >= 10 ? $"{other:0.#} other min/h. " : "") + "Not yet means too few hours.";
             results.Rows(rows.Select(r => new ReportRow(r.Id, [r.Name, Value(r.Predicted, r.Format), Value(r.Measured, r.Format),
                 r.Spread is double s ? "±" + Value(s, r.Format) : "", double.IsNaN(r.Ratio) ? "" : (r.Ratio - 1).ToString("+0%;-0%;0%"), r.Certain ? "Yes" : r.Predicted == r.Measured ? "" : "Not yet"],
                 Tip: $"{r.Name}, {r.Hours} hour{(r.Hours == 1 ? "" : "s")}\r\nCalculator {Value(r.Predicted, r.Format, true)}\r\nReport {Value(r.Measured, r.Format, true)}" +
                     (r.Certain ? "" : "\r\nThe difference is within what hours normally differ. Too few hours to tell."), Inactive: !r.Certain)), ordered: true);
             tunings.Rows(fits.Select(f => new ReportRow(f.Report.Id, [HourName(f.Report), Off(f.Own.Honey), Around(f.Own.Stacks)],
-                Tip: "Honey: calculated against the report. Stacks: typical miss of the token rates.")), ordered: true);
+                Tip: "Honey per working minute when known, otherwise per hour. Stacks: typical miss of the token rates.")), ordered: true);
             var unread = Selected()?.Unread?.Count ?? 0;
             note.Text = tell.Length > 0 ? tell : shown.Count == 0 ? "Paste an hourly report picture of Revolution Macro with Ctrl+V, or drop one here. For another macro press New and type the values in." :
                 Selected()?.IsPartSession == true ? "Part session. Only complete hours count towards comparisons and adjustments." :
@@ -336,7 +349,8 @@ internal sealed partial class MainWindow
                 return;
             }
             if (grid.Rows[e.RowIndex].Tag is not ReportField field) return;
-            bool valid = Parse(text, out double value) && value >= 0 && value <= field.Max;
+            bool valid = Parse(text, out double value) && value >= 0 && value <= field.Max &&
+                (!field.Name.StartsWith("Bags ") || value == Math.Truncate(value));
             if (text.Length == 0 || valid)
             {
                 field.Set(report, text.Length == 0 ? null : value / field.Scale);
@@ -357,7 +371,8 @@ internal sealed partial class MainWindow
             grid[1, e.RowIndex].Value = field.Get(report) is double v ? Exact(v * field.Scale) : "";
             filling = false;
             if (text.Length > 0 && !valid)
-                note.Text = $"{field.Name}: enter a number from 0" + (field.Max < 1e6 ? $" to {field.Max:0.##}." : ". K, M, B, T and Q are allowed.");
+                note.Text = field.Name.StartsWith("Bags ") ? "Enter a whole number of bags from 0 to 3600." :
+                    $"{grid[0, e.RowIndex].Value}: enter a number from 0" + (field.Max < 1e6 ? $" to {field.Max:0.##}." : ". K, M, B, T and Q are allowed.");
         };
 
         void Paste() => Take(() => PicturesIn(Clipboard.GetDataObject()), "There is no picture on the clipboard.");

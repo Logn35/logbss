@@ -71,7 +71,7 @@ public static partial class HoneyModel
             bagRate, balloonRate, bagShimmer * hpp * hah, balloonShimmer * hpp * hah, instantHoney, hpp, tokenHoney);
         var current = trip.Run(gather, 1, !scoreOnly, out var best);
         result.NextBloatSeconds = current.NextBloat;
-        string hourly = current.Description + (layout.Scenario.BagLostOnReturn ? " Bag lost on return." : "") + (layout.Scenario.GoHomeWhenFull ? " Return after up to 15 more seconds gathering." : " Stay until the time limit even when full.");
+        string hourly = current.Description + (layout.Scenario.LostShare > 0 ? $" Bags lost: {layout.Scenario.LostShare:P0}." : "") + (layout.Scenario.GoHomeWhenFull ? " Return after up to 15 more seconds gathering." : " Stay until the time limit even when full.");
         Add("honeyIndex", "Honey per hour", current.Hourly, hourly);
         if (hourlyOnly) return;
         double robust = Math.Cbrt(trip.Run(gather, .5, false, out _).Hourly * current.Hourly * trip.Run(gather, 2, false, out _).Hourly);
@@ -99,7 +99,7 @@ public static partial class HoneyModel
         Add("balloonBags", "Hive balloon in bags", capacity > 0 ? current.Balloon / capacity : 0,
             $"Retained balloon / field capacity. Ten-minute loss rises linearly from 3.33% at one bag to 99.9% at 100 bags, clamped at both ends. Loss applies each second to pollen that has arrived at the hive.");
         Add("convertMinutes", "Conversion (min)", current.Convert, "Bag pollen / bag rate + retained balloon pollen / balloon rate, divided by 60.");
-        Add("cycleMinutes", "Whole cycle (min)", current.Duration, "Gathering, converting and walking divided by one minus the other overhead.");
+        Add("cycleMinutes", "Whole cycle (min)", current.Duration, "Gathering, converting and other time, including travel.");
         Add("gatherShare", "Gather share", current.Minutes / current.Duration, hourly, "percent");
         Add("honeyMultiplier", "Hive honey multiplier", (current.Bag + current.Balloon > 0 ? (current.Bag * bagShimmer + current.Balloon * balloonShimmer) * hpp * hah / (current.Bag + current.Balloon) : hpp * hah), "Honey Per Pollen × Honey At Hive × shimmer. Weight bees by conversion/s separately for each store, then weight stores by converted pollen.", "multiplier");
         Add("bestGatherMinutes", "Best gather (min)", best.Limit, "Compare time limits from 4 to 20 minutes every 15 seconds, with the same return setting.");

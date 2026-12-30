@@ -8,7 +8,28 @@ public class ReportPictureTests
     internal static readonly string Folder = Path.Combine(EngineTests.Folder, "..", "research", "reports");
     internal static byte[] Bytes(string hour) => File.ReadAllBytes(Path.Combine(Folder, $"2026-12-27_{hour}.png"));
     internal static Picture Decode(byte[] bytes) => Picture.ReadPng(new MemoryStream(bytes));
-    internal static HourlyReport Known(string hour) => ReportStore.Read(Path.Combine(Folder, $"2026-12-27_{hour}.json")).Single();
+    internal static HourlyReport Known(string hour)
+    {
+        var report = ReportStore.Read(Path.Combine(Folder, $"2026-12-27_{hour}.json")).Single();
+        // The old reference used Bomb Combo and sampled the fill. Independently
+        // count bright strokes in the original, even for the scaled-picture tests.
+        var picture = Decode(Bytes(hour));
+        var columns = Enumerable.Range(138, 1079).Select(x =>
+        {
+            int y = Enumerable.Range(156, 243).FirstOrDefault(y => picture[x, y].Max > 110, 398);
+            var c = picture[x, y];
+            return (Green: c.G > c.R + 12 && c.G > c.B + 12, Yellow: c.R > c.B + 35 && c.R >= c.G,
+                Height: Math.Max(0, 396 - y));
+        }).ToList();
+        var graph = report.DigitisedFromGraph;
+        graph.GatherShare = columns.Count(c => c.Green) / (double)columns.Count;
+        graph.ConvertMinutesInHour = 60.0 * columns.Count(c => c.Yellow) / columns.Count;
+        graph.OtherMinutesInHour = 60 - graph.GatherMinutesInHour - graph.ConvertMinutesInHour;
+        double area = columns.Sum(c => c.Height);
+        graph.HoneyShareWhileGathering = columns.Where(c => c.Green).Sum(c => c.Height) / area;
+        graph.HoneyShareWhileConverting = columns.Where(c => c.Yellow).Sum(c => c.Height) / area;
+        return report;
+    }
 
     // The known shares were rounded to whole percents, the minutes to tenths, the session to hundredths of an hour.
     internal static void Same(HourlyReport known, HourlyReport read, double shareSlack = 1.01)

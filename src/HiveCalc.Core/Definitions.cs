@@ -210,6 +210,8 @@ public sealed record BuffDef
     /// <summary>Works only while one of these items is worn. Empty if it does not depend on gear.</summary>
     public string[] RequiresGear { get; init; } = [];
     /// <summary>Works only with this Star Amulet passive.</summary>
+    /// <summary>The amount a macro keeps up after a few hours with the required item. Used when that item is suggested.</summary>
+    public double? SustainedAmount { get; init; }
     public string? RequiresPassive { get; init; }
     public bool PerField { get; init; }
     public string? Description { get; init; }

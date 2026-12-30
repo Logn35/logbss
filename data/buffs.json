@@ -911,6 +911,7 @@
       "scaling": "x1.01 to x1.2 with time left, maximum at 4 h. Endpoints sourced; straight line assumed.",
       "description": "Tide Popper. Tidal Surge grants 1 minute.",
       "blueRelevant": true,
+      "sustainedAmount": 4,
       "requiresGear": ["tide-popper"],
       "src": "https://bee-swarm-simulator.fandom.com/wiki/Buffs_%26_Debuffs",
       "conf": "medium"

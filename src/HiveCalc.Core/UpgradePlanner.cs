@@ -271,11 +271,15 @@ public static class UpgradePlanner
                 h.Buffs = new(buffs);
                 string[] gone = now == null ? [] : Equipped.LeftOut(h, now, data);
                 var lost = Equipped.Swap(h, data, () => h.Gear[gear.Slot] = gear.Id);
+                var kept = data.Buffs.Values.Where(b => b.SustainedAmount != null && b.RequiresGear.Contains(gear.Id) &&
+                    h.Buffs.GetValueOrDefault(b.Id) is not { On: true }).ToArray();
+                foreach (var b in kept) h.Buffs[b.Id] = new() { On = true, Amount = b.SustainedAmount!.Value };
                 string[] extra = Equipped.LeftOut(h, gear, data);
                 // The same buff from both items changes nothing.
                 (gone, extra) = ([.. gone.Except(extra)], [.. extra.Except(gone)]);
                 List<string> notes = [];
                 if (gear.Assumed != null) notes.Add("Assumed: " + gear.Assumed);
+                if (kept.Length > 0) notes.Add($"Assumes full {string.Join(", ", kept.Select(b => b.Name))}, reached after a few hours of macroing");
                 if (gone.Length > 0) notes.Add($"Not included: you would lose {string.Join(", ", gone)} from {now!.Name}");
                 if (extra.Length > 0) notes.Add($"Not included: {gear.Name} also gives {string.Join(", ", extra)}");
                 if (lost.Count > 0) notes.Add($"You would lose {string.Join(", ", lost.Select(b => b.Name))} (included in the estimate)");

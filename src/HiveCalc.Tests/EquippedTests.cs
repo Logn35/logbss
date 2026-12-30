@@ -89,6 +89,18 @@ public class EquippedTests
     }
 
     [Fact]
+    public void TidePopperIsSuggestedWithTheBlessingItKeepsUp()
+    {
+        var hive = HoneyTests.Template("Recommended - Blue");
+        Equipped.Swap(hive, Data, () => hive.Gear["collector"] = "petal-wand");
+        var step = UpgradePlanner.Rank(hive, hive, Data, []).Single(s => s.Kind == "Gear" && s.Name.StartsWith("Tide Popper"));
+        Assert.Contains("Assumes full Tide Blessing", step.Note);
+        Assert.DoesNotContain("also gives Tide Blessing", step.Note);
+        Assert.True(step.Layout.Buffs["tide_blessing"] is { On: true, Amount: 4 });
+        Assert.False(hive.Buffs["tide_blessing"].On);
+    }
+
+    [Fact]
     public void AmuletRowsAreRollsTheGameCanGive()
     {
         var hive = Hive();

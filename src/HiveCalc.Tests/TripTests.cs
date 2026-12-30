@@ -1,3 +1,5 @@
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using HiveCalc.Core;
 using static HiveCalc.Tests.HoneyTests;
 
@@ -168,7 +170,9 @@ public class TripTests
         string path = Path.GetTempFileName();
         try
         {
-            LayoutStore.Save(path, h, false);
+            var legacy = JsonSerializer.SerializeToNode(h, GameData.Json)!;
+            legacy["scenario"]!.AsObject().Remove("fieldAdjustments");
+            File.WriteAllText(path, legacy.ToJsonString());
             var loaded = LayoutStore.Load(path);
             Assert.Equal(LayoutCorrections.None, LayoutCorrections.Of(loaded.Scenario));
             Assert.Contains("Obsolete tuning", loaded.Notes);

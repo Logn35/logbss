@@ -30,13 +30,18 @@ internal sealed partial class MainWindow
     }
 
     private static string Corrections(Scenario s) =>
+        (s.OwnAdjustment is { Hours: not 0 } ? $"{s.Field}. " : "") +
         $"{Tuning.Basis(s)} Tokens picked up ×{s.PickupCorrection:0.###}, pollen ×{s.PollenCorrection:0.###}, conversion ×{s.ConversionEfficiency:0.###}";
 
-    private bool Corrected => LayoutCorrections.Of(doc.Scenario) != LayoutCorrections.None;
+    private bool Corrected => doc.Scenario.OwnAdjustment != null;
 
-    private void Correct(LayoutCorrections corrections)
+    private void Correct(LayoutCorrections? corrections = null)
     {
-        Change(() => corrections.Apply(doc.Scenario));
+        Change(() =>
+        {
+            if (corrections == null) doc.Scenario.UndoAdjustment();
+            else corrections.Apply(doc.Scenario);
+        });
         Sync(RefreshOther);
     }
 
@@ -89,10 +94,11 @@ internal sealed partial class MainWindow
         var results = new ReportList(("Measure", 165), ("Calculator", 85), ("Report", 72), ("Spread", 75), ("Too high", 78), ("Sure?", 105));
         var tunings = new ReportList(("Hour", 100), ("Honey now", 85), ("Stacks now", 85));
         var which = Combo();
-        which.Items.AddRange(["All ticked hours together", "Only the selected hour"]);
+        which.Items.AddRange(["Ticked hours in one field", "Only the selected hour"]);
         which.SelectedIndex = 0;
         var corrections = Label("");
         var note = Label("");
+        var summaryNote = Label("");
         var inUse = Label("");
         var show = new TabControl { Dock = DockStyle.Fill };
         // A message that has to survive the next comparison.
@@ -120,6 +126,8 @@ internal sealed partial class MainWindow
         var check = Button("Check now", () => { });
         var import = Button("Import...", () => { });
         var picture = Button("Show picture", () => { });
+        var reportField = Button("Field...", () => { });
+        var fieldName = Label("");
         var adjust = Button("Adjust the calculator to my reports", () => { });
         var reset = Button("Undo the adjustment", () => { });
         var use = Button("I use this hive now...", () => { });
@@ -142,6 +150,8 @@ internal sealed partial class MainWindow
             check.Visible = DiscordReady;
             check.Enabled = !checkingInbox;
             picture.Enabled = Selected() is { } r && Library.PictureOf(r) != null;
+            reportField.Enabled = Selected() != null;
+            fieldName.Text = Selected() is { } hour ? hour.Field ?? "Field not set" : "";
             undoUse.Visible = Library.Hives.Count > 0;
             int others = Library.Reports.Count - Library.Reports.Count(shown.Contains);
             inUse.Text = (Library.Hives.Count == 0 ? "Tell the program which hive you use, then every report goes to its hive." :
@@ -152,19 +162,22 @@ internal sealed partial class MainWindow
             Buttons();
             var used = Used().Select(Clone).ToList();
             adjust.Enabled = used.Count > 0;
+            var named = used.Where(r => !string.IsNullOrWhiteSpace(r.Field)).ToList();
             int mine = ++round;
             var layout = LayoutStore.Clone(doc);
             List<ReportSummaryRow> rows = [];
             List<(HourlyReport Report, TuningError Own)> fits = [];
-            if (used.Count > 0)
+            if (named.Count > 0)
                 try
                 {
-                    (rows, fits) = await Task.Run(() => (ReportComparison.Summary(layout, Data, used), used.Select(r => (r,
-                        ReportComparison.Error(layout, Data, r, LayoutCorrections.Of(layout.Scenario)))).ToList()), cancellation.Token);
+                    (rows, fits) = await Task.Run(() => (ReportComparison.Summary(layout, Data, named), named.Select(r => (r,
+                        ReportComparison.Error(layout, Data, r))).ToList()), cancellation.Token);
                 }
                 catch (OperationCanceledException) { return; }
                 catch (Exception ex) { if (mine == round) note.Text = ex.Message; return; }
             if (mine != round || dialog.IsDisposed) return;
+            bool mixed = named.Count > 1 && named.Any(r => !ReportComparison.IsInField(r, named[0].Field!.Trim()));
+            summaryNote.Text = (mixed ? $"{layout.Scenario.Field} only. " : "") + "Not yet means too few hours.";
             results.Rows(rows.Select(r => new ReportRow(r.Id, [r.Name, Value(r.Predicted, r.Format), Value(r.Measured, r.Format),
                 r.Spread is double s ? "±" + Value(s, r.Format) : "", double.IsNaN(r.Ratio) ? "" : (r.Ratio - 1).ToString("+0%;-0%;0%"), r.Certain ? "Yes" : r.Predicted == r.Measured ? "" : "Not yet"],
                 Tip: $"{r.Name}, {r.Hours} hour{(r.Hours == 1 ? "" : "s")}\r\nCalculator {Value(r.Predicted, r.Format, true)}\r\nReport {Value(r.Measured, r.Format, true)}" +
@@ -175,6 +188,7 @@ internal sealed partial class MainWindow
             note.Text = tell.Length > 0 ? tell : shown.Count == 0 ? "Paste an hourly report picture of Revolution Macro with Ctrl+V, or drop one here. For another macro press New and type the values in." :
                 Selected()?.IsPartSession == true ? "Part session. Only complete hours count towards comparisons and adjustments." :
                 Selected()?.HiveChanged == true ? "The hive changed during this hour, so it is not compared." :
+                used.Any(r => string.IsNullOrWhiteSpace(r.Field)) ? "Set the field of each hour before adjusting." :
                 unread > 0 ? "Yellow values could not be read. Look at the picture and type them in." :
                 Selected()?.Doubtful?.Count > 0 ? "Yellow values do not fit the rest of the picture. Point at them to see why." : Unsaved();
             tell = "";
@@ -223,6 +237,27 @@ internal sealed partial class MainWindow
             if (!Library.Has(report)) { reportsChanged = true; return; }
             try { Library.Save(report); }
             catch (Exception ex) { Error("Could not store the report.", ex); }
+        }
+        bool AskField(HourlyReport report)
+        {
+            using var ask = Dialog("Report field", 390, 140);
+            var names = Combo(true);
+            names.Items.AddRange(field.Items.Cast<string>().ToArray());
+            names.Text = report.Field ?? "";
+            var ok = Button("OK", () =>
+            {
+                if (string.IsNullOrWhiteSpace(names.Text)) { names.Focus(); return; }
+                ask.DialogResult = DialogResult.OK;
+            });
+            var cancel = Button("Cancel", () => { });
+            cancel.DialogResult = DialogResult.Cancel;
+            (ask.AcceptButton, ask.CancelButton) = (ok, cancel);
+            ask.Controls.Add(Stack((Label($"Where did you gather for {HourName(report)}?"), 0),
+                (Fields(("&Field", names)), 100), (Flow(ok, cancel), 0)));
+            if (ask.ShowDialog(dialog) != DialogResult.OK) return false;
+            report.Field = names.Text.Trim();
+            Keep(report);
+            return true;
         }
         void Add(IEnumerable<HourlyReport> added)
         {
@@ -343,6 +378,7 @@ internal sealed partial class MainWindow
             if (choose.ShowDialog(dialog) == DialogResult.OK) Take(() => [.. choose.FileNames.Select(f => (Path.GetFileName(f), ReadPicture(f)))], "");
         };
         picture.Click += (_, _) => { if (Selected() is { } r && Library.PictureOf(r) is string path) OpenOutside(path); };
+        reportField.Click += (_, _) => { if (Selected() is { } r && AskField(r)) Compare(); };
         connect.Click += (_, _) => { SetUpDiscord(dialog); Buttons(); if (checkingInbox) note.Text = "Asking Discord..."; };
         check.Click += (_, _) => { CheckInbox(byUser: true); Buttons(); note.Text = "Asking Discord..."; };
         void Arrived(string message)
@@ -382,9 +418,21 @@ internal sealed partial class MainWindow
         {
             grid.EndEdit();
             var layout = LayoutStore.Clone(doc);
-            var used = Used().Select(Clone).ToList();
+            var selected = Used();
+            foreach (var report in selected.Where(r => string.IsNullOrWhiteSpace(r.Field)))
+                if (!AskField(report)) { Compare(); return; }
+            string current = layout.Scenario.Field;
+            var used = selected.Where(r => ReportComparison.IsInField(r, current)).Select(Clone).ToList();
+            if (used.Count == 0)
+            {
+                tell = $"No ticked hours are in {current}.";
+                Compare();
+                return;
+            }
+            if (used.Count != selected.Count && MessageBox.Show(dialog, $"Some hours are in another field. Use only {current}?",
+                dialog.Text, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) { Compare(); return; }
             var token = cancellation.Token;
-            Control[] inputs = [list, grid, which, paste, open, connect, check, add, import, delete, adjust, reset, use, undoUse];
+            Control[] inputs = [list, grid, which, paste, open, connect, check, add, import, delete, adjust, reset, use, undoUse, reportField];
             foreach (var c in inputs) c.Enabled = false;
             note.Text = "Calculating...";
             string message = "";
@@ -398,7 +446,8 @@ internal sealed partial class MainWindow
                 string[] missing = [.. fit.Pickup == null ? ["token pickup (needs stacks)"] : Array.Empty<string>(),
                     .. fit.Pollen == null ? ["pollen (needs honey earned)"] : Array.Empty<string>(),
                     .. fit.Conversion == null ? ["conversion (needs honey while converting, minutes converting and a session of 2.5 hours)"] : Array.Empty<string>()];
-                message = missing.Length == 0 ? "" : "Left unchanged: " + string.Join(", ", missing) + ".";
+                message = fit.Hours == 0 ? "These hours have no values to adjust with." :
+                    missing.Length == 0 ? "" : "No fit for " + string.Join(", ", missing) + ".";
             }
             catch (OperationCanceledException) { return; }
             catch (Exception ex) { message = ex.Message; }
@@ -407,14 +456,14 @@ internal sealed partial class MainWindow
             tell = message;
             Compare();
         };
-        reset.Click += (_, _) => { Correct(LayoutCorrections.None); Compare(); };
+        reset.Click += (_, _) => { Correct(); Compare(); };
 
-        var left = Stack((Label("Ticked reports count together"), 0), (list, 100), (Flow(add, import, delete, picture), 0));
-        show.Tab("Calculator and reports", Stack((which, 0), (results.WholeRows(), 100), (Label("Not yet: too few hours to tell."), 0)));
+        var left = Stack((Label("Tick hours to compare"), 0), (list, 100), (Flow(add, import, delete, picture), 0));
+        show.Tab("Calculator and reports", Stack((which, 0), (results.WholeRows(), 100), (summaryNote, 0)));
         show.Tab("Errors by hour", tunings.WholeRows());
         var body = Table([22, 27, 51], [100]);
         body.Controls.Add(left, 0, 0);
-        body.Controls.Add(grid, 1, 0);
+        body.Controls.Add(Stack((Flow(reportField, fieldName), 0), (grid, 100)), 1, 0);
         body.Controls.Add(show, 2, 0);
         dialog.Controls.Add(Stack((Flow(paste, open, connect, check), 0), (body, 100), (Flow(use, undoUse, inUse), 0), (corrections, 0), (note, 0),
             (Flow(adjust, reset, Button("Close", dialog.Close)), 0)));

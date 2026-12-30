@@ -114,22 +114,14 @@ public sealed class CustomEffect
     public double Value { get; set; }
 }
 
-public sealed class Scenario
+public sealed partial class Scenario
 {
     public bool FieldBoostIncludesBase { get; set; } = true;
     public double MatchingColorGather { get; set; } = 2;
     public bool AbilityLevelIncludesBase { get; set; } = true;
     public bool MultiplyGatherMutation { get; set; }
-    /// <summary>Per-layout correction of conversion speed. 1 = none.</summary>
-    public double ConversionEfficiency { get; set; } = 1;
     public double BalloonHeight { get; set; } = HoneyModel.DefaultBalloonHeight;
     public double BagHeight { get; set; } = HoneyModel.DefaultBagHeight;
-    /// <summary>Per-layout correction of token pickup per second. 1 = none.</summary>
-    public double PickupCorrection { get; set; } = 1;
-    /// <summary>Per-layout correction of all pollen. 1 = none.</summary>
-    public double PollenCorrection { get; set; } = 1;
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public HoneyRange? ReportRange { get; set; }
     public double PollinationFactor { get; set; } = HoneyModel.DefaultPollinationFactor;
     public double CloudShare { get; set; } = HoneyModel.DefaultCloudShare;
     public double DupedCollectShare { get; set; } = HoneyModel.DefaultDupedCollectShare;

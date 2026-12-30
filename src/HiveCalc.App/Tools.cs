@@ -153,8 +153,9 @@ internal sealed partial class MainWindow
                 "Click a result to see where it comes from. \"Details...\" shows the calculation.\r\n" +
                 "A bee can take part in one active combo. The same combo counts once.\r\n" +
                 "Honey per hour is an estimate to compare hives with. Real honey may differ.\r\n\r\n" +
-                "What the number rests on\r\n" + Tuning.Basis(doc.Scenario) + (Tuning.Checked(doc, Data) ? "" : " " + Tuning.NotChecked) +
-                " Differences between two hives are surer than the number itself. Hourly reports can adjust it to your own hours.\r\n\r\n" +
+                "What the number rests on\r\n" + Tuning.Basis(doc.Scenario) +
+                (Tuning.Checked(doc, Data) || doc.Scenario.OwnAdjustment == null && doc.Scenario.ActiveAdjustment().Field != null ? "" : " " + Tuning.NotChecked) +
+                " Differences between two hives are surer than the number itself. Hourly reports adjust one field at a time.\r\n\r\n" +
                 string.Join("\r\n\r\n", engine.Calculate(doc).Metrics.Where(m => m.Id != "honeyPerHour")
                     .OrderByDescending(m => m.Group == "Macro cycle").Select(m => $"{PlainName(m)}\r\n{ComboNames(m.Explanation)}"));
             box.SelectionStart = 0;

@@ -33,7 +33,7 @@ public class OtherPlayersTests
         var red = Red();
         Assert.Equal(Tuning.Default, Tuning.Basis(red.Scenario));
         red.Scenario.PollenCorrection = 1.234;
-        Assert.Equal((Tuning.Own, true), (Tuning.Basis(red.Scenario), Tuning.Checked(red, Data)));
+        Assert.Equal(("Manual adjustment in Rose Field.", false), (Tuning.Basis(red.Scenario), Tuning.Checked(red, Data)));
     }
 
     [PrivateFact(PrivateFiles.Mine)]

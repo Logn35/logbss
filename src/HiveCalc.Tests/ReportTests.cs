@@ -98,6 +98,7 @@ public class ReportTests
         double speed = Metric(result, "balloonConvert") * Metric(result, "honeyMultiplier");
         var report = new HourlyReport
         {
+            Field = hive.Scenario.Field,
             HoneyEarned = Metric(result, "honeyIndex"), SessionHours = 4,
             MeanWhileGathering = new() { ["blue_boost"] = state["blue_boost"].Amount, ["haste"] = state["haste"].Amount, ["focus"] = state["focus"].Amount },
             DigitisedFromGraph = new() { HoneyShareWhileConverting = 0.6, ConvertMinutesInHour = Metric(result, "honeyIndex") * 0.6 / speed / 60 }
@@ -147,7 +148,8 @@ public class ReportTests
         {
             string path = Path.Combine(folder, "test.hive.json");
             Assert.Empty(ReportStore.LoadBeside(path));
-            List<HourlyReport> reports = [new() { HoneyEarned = 200e9 }, new() { HoneyEarned = 300e9, SessionHours = 1 }];
+            List<HourlyReport> reports = [new() { Field = "Pine Tree Forest", HoneyEarned = 200e9 },
+                new() { Field = "Pine Tree Forest", HoneyEarned = 300e9, SessionHours = 1 }];
             ReportStore.SaveBeside(path, reports);
             Assert.True(File.Exists(Path.Combine(folder, "test.reports.json")));
             var loaded = ReportStore.LoadBeside(path);

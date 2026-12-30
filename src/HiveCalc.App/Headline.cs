@@ -12,6 +12,7 @@ internal sealed partial class MainWindow
     private Button undoButton = null!, redoButton = null!;
     private readonly LinkLabel advancedCount = new() { AutoSize = true };
     private readonly ToolStripStatusLabel unfilled = new() { IsLink = true, Margin = new Padding(14, 3, 0, 2) };
+    private readonly ToolStripStatusLabel borrowedAdjustment = new() { Visible = false };
     private readonly Label notChecked = Label("");
     private readonly (string Id, Label Text)[] five = [.. new[] { "grossRate", "fill", "convertMinutes", "bestGatherMinutes", "capacity" }.Select(id => (id, Label("")))];
     private Control strip = null!, facts = null!;
@@ -145,7 +146,11 @@ internal sealed partial class MainWindow
         bool known = EnoughBees && !NeedsBag && now > 0;
         string range = known ? $" (likely {Number(Metric("honeyLow"))} to {Number(Metric("honeyHigh"))})" : "";
         hourly.Text = !EnoughBees ? "Place bees to see honey" : NeedsBag ? "Choose a bag to see honey" : $"Honey per hour   {Number(now)}{range}";
-        scenarioHelp.SetToolTip(hourly, known ? result.Metrics.First(m => m.Id == "honeyLow").Explanation : "");
+        bool borrowed = doc.Scenario.OwnAdjustment == null && doc.Scenario.ActiveAdjustment().Field != null;
+        borrowedAdjustment.Text = borrowed ? Tuning.Basis(doc.Scenario).TrimEnd('.') : "";
+        borrowedAdjustment.Visible = borrowed;
+        scenarioHelp.SetToolTip(hourly, known ? (borrowed ? Tuning.Basis(doc.Scenario) + " " : "") +
+            result.Metrics.First(m => m.Id == "honeyLow").Explanation : "");
         lastEffect.Text = !known || baseline == null ? "" :
             Delta(now - old, "number") + (old > 0 ? " (" + Delta(now / old - 1, "%") + ")" : "") + (compareWith.SelectedIndex > 0 ? " compared with " : ": ") + label;
         scenarioHelp.SetToolTip(lastEffect, lastEffect.Text);
@@ -163,7 +168,7 @@ internal sealed partial class MainWindow
             _ => "Bag size in this field: " + Number(Metric(id))
         };
         facts.Visible = known;
-        notChecked.Text = !known || Tuning.Checked(doc, Data) ? "" : Tuning.NotChecked.TrimEnd('.');
+        notChecked.Text = !known || borrowed || Tuning.Checked(doc, Data) ? "" : Tuning.NotChecked.TrimEnd('.');
         notChecked.Visible = notChecked.Text.Length > 0;
         ShowUnfilled();
         int count = AdvancedChanges();

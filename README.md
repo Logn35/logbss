@@ -4,7 +4,7 @@ A Windows program for Bee Swarm Simulator. Put your hive in, with gear, amulets 
 
 ## How far to trust the numbers
 
-Stats and combos come from the game's own tables, as published by the wiki and by players. Honey per hour is an estimate. So far it is matched to real hours of blue macro hives in **Pine Tree Forest only**. Other fields and red, white and mixed hives have not been checked, and the program says so. You can adjust it to your own hourly reports.
+Stats and combos come from the game's own tables, as published by the wiki and by players. Honey per hour is an estimate. The built-in estimate was checked with blue macro hives in **Pine Tree Forest only**. In Hourly reports, set the field of each hour and adjust the field you gather in. Each hive keeps its adjustment for each field. A field without its own adjustment borrows the one backed by the most hours and says where it came from. The likely range is wider when the hive or field has no matching hours. Advanced settings and Undo the adjustment apply to the current field.
 
 ## Building
 

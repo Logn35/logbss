@@ -38,15 +38,15 @@ public sealed record TuningError(double? Honey, double? Stacks);
 public sealed record LayoutCorrections(double? Pickup, double? Pollen, double? Conversion)
 {
     public HoneyRange? Range { get; init; }
+    public int Hours { get; init; }
     public static LayoutCorrections None => new(1, 1, 1);
     public static LayoutCorrections Of(Scenario s) => new(s.PickupCorrection, s.PollenCorrection, s.ConversionEfficiency) { Range = s.ReportRange };
 
     public void Apply(Scenario scenario)
     {
-        scenario.ReportRange = Range;
-        if (Pickup is double p) scenario.PickupCorrection = p;
-        if (Pollen is double q) scenario.PollenCorrection = q;
-        if (Conversion is double c) scenario.ConversionEfficiency = c;
+        if (Pickup == null && Pollen == null && Conversion == null) return;
+        var own = scenario.OwnAdjustment ?? FieldAdjustment.None;
+        scenario.SetAdjustment(new(Pickup ?? own.Pickup, Pollen ?? own.Pollen, Conversion ?? own.Conversion, Range, Hours));
     }
 }
 
@@ -60,6 +60,9 @@ public static class ReportComparison
     public const double SaturatedShare = 0.9;
     // Conservative minimum session length for fitting conversion speed from a single snapshot.
     public const double BloatHours = 2.5;
+
+    public static bool IsInField(HourlyReport report, string field) =>
+        string.Equals(report.Field?.Trim(), field, StringComparison.OrdinalIgnoreCase);
 
     /// <summary>A copy of the layout with the blessing, nectars, clock, tide and bloat of the report.</summary>
     public static HiveLayout Conditions(HiveLayout layout, HourlyReport report)
@@ -75,7 +78,7 @@ public static class ReportComparison
         Set("bubble_bloat", (Math.Max(1, report.BubbleBloat ?? 1) - 1) / 2 is var bloat && report.BubbleBloat.HasValue ? bloat : null);
         Set("tide_blessing", report.TideBlessing is double tide ? Math.Clamp((tide - 1.01) / 0.19 * 4, 0, 4) : null);
         foreach (var (nectar, percent) in report.NectarPercent) Set(nectar + "_nectar", percent * 24 / 100);
-        if (!string.IsNullOrWhiteSpace(report.Field)) copy.Scenario.Field = report.Field;
+        if (!string.IsNullOrWhiteSpace(report.Field)) copy.Scenario.Field = report.Field.Trim();
         return copy;
     }
 
@@ -100,12 +103,21 @@ public static class ReportComparison
     /// <summary>Compares each report under its own conditions, then averages predicted and measured values.</summary>
     public static List<ReportComparisonRow> Compare(HiveLayout layout, GameData data, IReadOnlyCollection<HourlyReport> reports) =>
         // Keep individual session replay available, but never pool it with full hours.
-        Each(layout, data, reports.Count == 1 ? reports : reports.Where(r => r.UseAsHour).ToList()).GroupBy(r => r.Id)
+        Each(layout, data, reports.Count == 1 ? reports : OneField(layout, reports)).GroupBy(r => r.Id)
             .Select(g => g.First() with { Predicted = g.Average(r => r.Predicted), Measured = g.Average(r => r.Measured) }).ToList();
 
     /// <summary>Like Compare, with the spread between the hours and what can be said about the difference.</summary>
     public static List<ReportSummaryRow> Summary(HiveLayout layout, GameData data, IReadOnlyCollection<HourlyReport> reports) =>
-        Each(layout, data, reports.Where(r => r.UseAsHour).ToList()).GroupBy(r => r.Id).Select(g => ReportSummaryRow.Of([.. g])).ToList();
+        Each(layout, data, OneField(layout, reports)).GroupBy(r => r.Id).Select(g => ReportSummaryRow.Of([.. g])).ToList();
+
+    private static List<HourlyReport> OneField(HiveLayout layout, IReadOnlyCollection<HourlyReport> reports)
+    {
+        var hours = reports.Where(r => r.UseAsHour).ToList();
+        if (hours.Count <= 1) return hours;
+        string? field = hours[0].Field?.Trim();
+        if (!string.IsNullOrEmpty(field) && hours.All(r => IsInField(r, field))) return hours;
+        return hours.Where(r => IsInField(r, layout.Scenario.Field)).ToList();
+    }
 
     private static double? MeasuredHoney(HourlyReport report) =>
         report is { SessionHours: > 0 and < 1, SessionHoney: double honey } ? honey / report.SessionHours.Value : report.HoneyEarned;
@@ -113,9 +125,10 @@ public static class ReportComparison
     // A complete sequence uses one simulated cycle per observation. Otherwise use the
     // session clock and prorate the last cycle. Never infer a reset from bag fullness.
     internal static IEnumerable<(CalcResult Result, double Weight)> Cycles(HiveLayout layout, GameData data,
-        HourlyReport report, HourlyReport? previous = null)
+        HourlyReport report, HourlyReport? previous = null, LayoutCorrections? tuning = null)
     {
         var h = Conditions(layout, report);
+        tuning?.Apply(h.Scenario);
         bool observed = report.Trips is { Count: > 0 };
         bool restart = report.SessionHours is > 0 and <= 1;
         if (restart) previous = null;
@@ -185,11 +198,9 @@ public static class ReportComparison
     }
 
     /// <summary>How far a tuning is from one report. Null where the report has nothing to compare.</summary>
-    public static TuningError Error(HiveLayout layout, GameData data, HourlyReport report, LayoutCorrections tuning)
+    public static TuningError Error(HiveLayout layout, GameData data, HourlyReport report, LayoutCorrections? tuning = null)
     {
-        var copy = LayoutStore.Clone(layout);
-        tuning.Apply(copy.Scenario);
-        var cycles = Cycles(copy, data, report).ToList();
+        var cycles = Cycles(layout, data, report, tuning: tuning).ToList();
         var result = cycles[0].Result;
         double Sum(string id) => cycles.Sum(c => c.Weight * HoneyAnalysis.Value(c.Result, id));
         double? honey = MeasuredHoney(report) is > 0 and double measured ? Math.Log(60 * Sum("honeyPerCycle") / Sum("cycleMinutes") / measured) : null;
@@ -218,7 +229,7 @@ public static class ReportComparison
     public static LayoutCorrections Fit(HiveLayout layout, GameData data, IReadOnlyCollection<HourlyReport> reports,
         CancellationToken cancellationToken = default)
     {
-        reports = reports.Where(r => r.UseAsHour).ToList();
+        reports = reports.Where(r => r.UseAsHour && IsInField(r, layout.Scenario.Field)).ToList();
         var work = reports.Select(r => (Report: r, Layout: Conditions(layout, r))).ToArray();
         void Use(LayoutCorrections corrections) { foreach (var w in work) corrections.Apply(w.Layout.Scenario); }
         List<CalcResult> Run()
@@ -233,7 +244,9 @@ public static class ReportComparison
             Use(new(Math.Exp(log), null, null));
             return Run().Zip(work, (r, w) => PickupErrors(r, w.Report)).SelectMany(x => x).Sum(x => x.LogRatio * x.LogRatio);
         }
-        double? pickup = Run().Zip(work, (r, w) => PickupErrors(r, w.Report)).Any(x => x.Count > 0)
+        var pickupHours = Run().Zip(work, (r, w) => (w.Report, Errors: PickupErrors(r, w.Report)))
+            .Where(x => x.Errors.Count > 0).Select(x => x.Report).ToArray();
+        double? pickup = pickupHours.Length > 0
             ? Math.Exp(Minimize(Loss, Math.Log(0.05), Math.Log(20))) : null;
         Use(new(pickup ?? 1, 1, 1));
 
@@ -252,7 +265,9 @@ public static class ReportComparison
         // Early returns make honey non-monotone near the first full bag.
         if (reports.Any(r => r.HoneyEarned > 0) && double.IsFinite(Honey(0)))
             pollen = Math.Exp(Minimize(log => Math.Abs(Honey(log)), low, high));
-        return new(pickup, pollen, conversion) { Range = HoneyRange.FromReports(reports) };
+        var used = pickupHours.Concat(speeds.Select(x => x.Report))
+            .Concat(pollen == null ? [] : reports.Where(r => r.HoneyEarned > 0)).Distinct();
+        return new(pickup, pollen, conversion) { Range = HoneyRange.FromReports(reports), Hours = used.Count() };
     }
 
     // The loss need not have one minimum: scan first, then refine by golden section.

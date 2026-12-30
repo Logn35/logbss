@@ -26,12 +26,13 @@ try
              next <layout> --target <layout> [--beequips <My beequips.json>] (single steps toward the target, best first)
                          sensitivity <layout> [--metric id] [--all]
                          compare-report <layout> <report.json> [more reports] [--adjust x.hive.json]
+                             [--report-field "Field name"] (for reports without a field) [--matching-only]
                          read-report <picture.png> [more pictures] [--details]
                              (compares with the .json file beside each picture)
                          check-data
             Layout commands accept --blessing N, --beesmas on|off, --lob-share 0..1 and --gold-size N, --balloon-factor N.
             --drives R,B,W,G (0..500 each), --cloud-share 0..1, --duped-share 0..1, --map-share 0..1, --pollination N.
-            --honeyday off|week|weekend, --field-boost 0..4, --link-share 0..1.
+            --honeyday off|week|weekend, --field "Field name", --field-boost 0..4, --link-share 0..1.
             Each Token Link strength uses the pickup and pollen constants fitted for it.
             All commands accept --data <folder>.
             """);
@@ -90,6 +91,7 @@ try
         return wrong == 0 ? 0 : 1;
     }
     var layout = LayoutStore.Load(args[1]);
+    if (Option("--field")?.Trim() is { Length: > 0 } chosenField) layout.Scenario.Field = chosenField;
     static double NumberInRange(string text, double max = double.MaxValue)
     {
         if (!double.TryParse(text, out double value) || !double.IsFinite(value) || value < 0 || value > max)
@@ -132,6 +134,7 @@ try
     string over = (honeydays.Length == 0 ? "" : " over " + string.Join(", ", honeydays)) +
         (linkShares.Length == 0 ? "" : " at Link strength " + string.Join(", ", linkShares));
     if (linkShares.Length > 0 || args[0] == "bee-test") Console.WriteLine("Token Link: " + LinkCalibration.Help);
+    if (args[0] is not ("eval" or "compare-report")) Console.Error.WriteLine(Tuning.Source(layout.Scenario));
     switch (args[0])
     {
         case "next":
@@ -143,9 +146,13 @@ try
         case "eval":
             var r = Calculator.Calculate(layout, data);
             if (args.Contains("--json"))
+            {
+                Console.Error.WriteLine(Tuning.Source(layout.Scenario));
                 Console.WriteLine(JsonSerializer.Serialize(r, new JsonSerializerOptions(JsonSerializerDefaults.Web) { WriteIndented = true, IncludeFields = true }));
+            }
             else
             {
+                Console.WriteLine(Tuning.Source(layout.Scenario));
                 foreach (var m in r.Metrics) Console.WriteLine($"{m.Name,-40} {m.Value:G10}");
                 foreach (var t in r.Stats.Values.OrderBy(t => t.Stat)) Console.WriteLine($"{t.Stat,-40} {t.Total:G10}");
                 foreach (string warning in r.Warnings) Console.Error.WriteLine(warning);
@@ -159,6 +166,19 @@ try
             int partial = reports.RemoveAll(r => !r.UseAsHour);
             if (partial > 0) Console.WriteLine($"Skipped {partial} part session(s) or hours with a hive change.");
             if (reports.Count == 0) break;
+            foreach (var report in reports.Where(r => string.IsNullOrWhiteSpace(r.Field)))
+                report.Field = Option("--report-field")?.Trim() is { Length: > 0 } named ? named :
+                    throw new ArgumentException($"Which field was report '{report.Id}' in? Use --report-field \"Field name\" for reports without a field.");
+            string current = layout.Scenario.Field;
+            int other = reports.Count(r => !ReportComparison.IsInField(r, current));
+            if (other == reports.Count) throw new ArgumentException($"No reports are in {current}.");
+            if (other > 0)
+            {
+                if (!args.Contains("--matching-only"))
+                    throw new ArgumentException($"Some reports are in another field. Use --matching-only to use only {current}.");
+                reports.RemoveAll(r => !ReportComparison.IsInField(r, current));
+                Console.WriteLine($"Skipped {other} report(s) from other fields.");
+            }
             void Print(string title)
             {
                 Console.WriteLine($"{title}\nMeasure\tCalculator\tReport\tRatio");
@@ -166,11 +186,12 @@ try
                     Console.WriteLine($"{row.Name}\t{row.Predicted:G5}\t{row.Measured:G5}\t{(double.IsNaN(row.Ratio) ? "" : row.Ratio.ToString("F2"))}");
             }
             static string Corrections(Scenario s) =>
-                $"Token pickup x{s.PickupCorrection:F3}, pollen x{s.PollenCorrection:F3}, conversion x{s.ConversionEfficiency:F3}";
+                $"{Tuning.Source(s)} Token pickup x{s.PickupCorrection:F3}, pollen x{s.PollenCorrection:F3}, conversion x{s.ConversionEfficiency:F3}";
             Print($"{reports.Count} report(s). {Corrections(layout.Scenario)}");
             var fit = ReportComparison.Fit(layout, data, reports, cancel.Token);
+            if (fit.Hours == 0) throw new ArgumentException("These hours have no values to adjust with.");
             fit.Apply(layout.Scenario);
-            Print($"\nAdjusted to the report(s). {Corrections(layout.Scenario)}");
+            Print($"\nUsed {fit.Hours} hour(s) in {current}. {Corrections(layout.Scenario)}");
             if (Option("--adjust") is string adjusted)
             {
                 LayoutStore.Save(adjusted, layout);

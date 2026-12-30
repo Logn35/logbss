@@ -435,7 +435,7 @@ internal sealed partial class MainWindow
             .Concat(broken.Select(c => new ReportRow(c.Code, [c.Name, "Not working", Slots(c.SlotIndexes)], Tip: c.ToString(), Inactive: true))), ordered: true);
         int active = result.Combos.Count;
         summary.Text = active == 0 && broken.Length == 0 ? "" : $"{active} combo{(active == 1 ? "" : "s")}" + (broken.Length > 0 ? $", {broken.Length} not working" : "");
-        summary.ToolTipText = LayoutCorrections.Of(doc.Scenario) == LayoutCorrections.None ? "" : "Adjusted to my reports";
+        summary.ToolTipText = doc.Scenario.ActiveAdjustment().Field == null ? "" : Tuning.Basis(doc.Scenario);
     }
 
     private void Arrange()

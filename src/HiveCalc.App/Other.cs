@@ -22,6 +22,7 @@ internal sealed partial class MainWindow
         mapShare = Numeric(0, 100), pollination = Numeric(0, 100, 2);
     private readonly NumericUpDown pickupCorrection = Numeric(0, 1000, 3), pollenCorrection = Numeric(0, 1000, 3),
         conversionCorrection = Numeric(0, 1000, 3);
+    private Button resetCorrections = null!;
     private readonly Dictionary<string, NumericUpDown> drives = new()
     {
         ["red"] = Numeric(0, HoneyModel.DriveLimit), ["blue"] = Numeric(0, HoneyModel.DriveLimit),
@@ -78,10 +79,15 @@ internal sealed partial class MainWindow
         dupedShare.ValueChanged += (_, _) => Change(() => doc.Scenario.DupedCollectShare = (double)dupedShare.Value / 100);
         mapShare.ValueChanged += (_, _) => Change(() => doc.Scenario.MapCorruptionShare = (double)mapShare.Value / 100);
         pollination.ValueChanged += (_, _) => Change(() => doc.Scenario.PollinationFactor = (double)pollination.Value);
-        pickupCorrection.ValueChanged += (_, _) => Change(() => doc.Scenario.PickupCorrection = (double)pickupCorrection.Value);
-        pollenCorrection.ValueChanged += (_, _) => Change(() => doc.Scenario.PollenCorrection = (double)pollenCorrection.Value);
-        conversionCorrection.ValueChanged += (_, _) => Change(() => doc.Scenario.ConversionEfficiency = (double)conversionCorrection.Value);
-        var resetCorrections = Button("Undo the adjustment", () => Correct(LayoutCorrections.None));
+        resetCorrections = Button("Undo the adjustment", () => Correct());
+        void EditCorrection(Action edit)
+        {
+            Change(edit);
+            resetCorrections.Enabled = Corrected;
+        }
+        pickupCorrection.ValueChanged += (_, _) => EditCorrection(() => doc.Scenario.PickupCorrection = (double)pickupCorrection.Value);
+        pollenCorrection.ValueChanged += (_, _) => EditCorrection(() => doc.Scenario.PollenCorrection = (double)pollenCorrection.Value);
+        conversionCorrection.ValueChanged += (_, _) => EditCorrection(() => doc.Scenario.ConversionEfficiency = (double)conversionCorrection.Value);
         foreach (var (color, count) in drives)
             count.ValueChanged += (_, _) =>
             {
@@ -127,7 +133,7 @@ internal sealed partial class MainWindow
         Help(pollination,HoneyModel.PollinationHelp);
         Help(dupedShare,"Set to 0 if the player never stops for Digital copies.");
         Help(goldChance,"Gifted Buoyant chance doubles in a boosted field.");
-        foreach(var c in new[] {pickupCorrection,pollenCorrection,conversionCorrection}) Help(c,"1 means no adjustment. The Hourly reports window can set this for you.");
+        foreach(var c in new[] {pickupCorrection,pollenCorrection,conversionCorrection}) Help(c,"Edits apply to this field. 1 leaves the estimate as it is. Hourly reports can set these numbers.");
         foreach(var (color,control) in drives) {
             control.AccessibleName = Title(color) + " drives";
             Help(control, $"Digital Bee {color} drives installed, up to 500.");
@@ -158,7 +164,9 @@ internal sealed partial class MainWindow
             Change(() =>
             {
                 var s = doc.Scenario;
+                s.UndoAdjustment();
                 doc.Scenario = NewScenario();
+                doc.Scenario.FieldAdjustments = s.FieldAdjustments;
                 (doc.Scenario.Field, doc.Scenario.GatherMinutes, doc.Scenario.CloudShare, doc.Scenario.MapCorruptionShare, doc.Scenario.GoHomeWhenFull, doc.Scenario.PollinationFactor) =
                     (s.Field, s.GatherMinutes, s.CloudShare, s.MapCorruptionShare, s.GoHomeWhenFull, s.PollinationFactor == .7 ? .7 : 1);
                 doc.Custom.Clear();
@@ -190,7 +198,7 @@ internal sealed partial class MainWindow
         if (syncing || value == doc.Scenario.Field || string.IsNullOrWhiteSpace(value)) return;
         Change(() => doc.Scenario.Field = value.Trim());
         Populate(buffs);
-        Sync(RefreshBlooms);
+        Sync(RefreshOther);
     }
 
     private static readonly string[] Operations = ["Flat", "%", "×"];
@@ -271,6 +279,7 @@ internal sealed partial class MainWindow
         pickupCorrection.Value = (decimal)Math.Clamp(doc.Scenario.PickupCorrection, 0, 1000);
         pollenCorrection.Value = (decimal)Math.Clamp(doc.Scenario.PollenCorrection, 0, 1000);
         conversionCorrection.Value = (decimal)Math.Clamp(doc.Scenario.ConversionEfficiency, 0, 1000);
+        resetCorrections.Enabled = Corrected;
         RefreshBlooms();
         RefreshDrives();
         lobShare.Value = (decimal)Math.Clamp(doc.Scenario.LobCollectShare * 100, 0, 100);

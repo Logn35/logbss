@@ -18,12 +18,15 @@ How to start
 What the numbers rest on
   Stats and combos come from the game's own tables, as published by the wiki
   and by players. See CREDITS.txt.
-  Honey per hour is an estimate. It is matched to real hours of one blue macro
-  hive in Pine Tree Forest. For red, white and mixed hives and for other fields
-  it has not been checked, and the program says so. Differences between two
-  hives are surer than the number itself.
-  Hourly reports of Revolution Macro can adjust it to your own hours. Pictures
-  of other macros cannot be read, but you can type the values in.
+  Honey per hour is an estimate. The built-in estimate was checked with blue
+  macro hives in Pine Tree Forest. Differences between two hives are surer
+  than the number itself.
+  In Hourly reports, set the field of each hour and adjust the field you
+  gather in. A hive keeps an adjustment for each field. A field without its
+  own adjustment borrows the one with the most hours and shows its source.
+  The likely range is wider when the hive or field has no matching hours.
+  Advanced settings and Undo the adjustment apply to the current field.
+  You can read pictures from Revolution Macro or type values from other macros.
   All examples are blue hives.
 
 Where your files are

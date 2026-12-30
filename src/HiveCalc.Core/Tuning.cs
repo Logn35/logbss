@@ -9,17 +9,30 @@ public static class Tuning
 
     public static string Basis(Scenario scenario)
     {
-        var now = LayoutCorrections.Of(scenario);
-        return now == LayoutCorrections.None ? Default : Own;
+        var (field, adjustment) = scenario.ActiveAdjustment();
+        if (field == null) return Default;
+        if (scenario.OwnAdjustment == null) return $"Adjusted in {field}, not checked in {scenario.Field}.";
+        return adjustment.Hours == 0 ? $"Manual adjustment in {field}." : Own;
+    }
+
+    public static string Source(Scenario scenario)
+    {
+        var (field, _) = scenario.ActiveAdjustment();
+        if (field == null) return Default;
+        return scenario.OwnAdjustment == null
+            ? $"Adjustment borrowed from {field} for {scenario.Field}."
+            : $"Adjustment from {field} ({(scenario.OwnAdjustment.Hours == 0 ? "manual" : "hourly reports")}).";
     }
 
     /// <summary>True for a mostly blue hive in the field of the real hours, or when the player adjusted it to reports of their own.</summary>
     public static bool Checked(HiveLayout hive, GameData data)
     {
-        if (Basis(hive.Scenario) == Own) return true;
+        var (field, adjustment) = hive.Scenario.ActiveAdjustment();
+        if (field != null) return hive.Scenario.OwnAdjustment != null && adjustment.Hours != 0;
+        if (!string.Equals(hive.Scenario.Field, Blooms.TunedField, StringComparison.OrdinalIgnoreCase)) return false;
         var colours = hive.Slots.Take(hive.SlotCount).Where(s => s.Bee != null).Select(s => data.Bees.GetValueOrDefault(s.Bee!)?.Color ?? "").ToArray();
         if (colours.Length == 0) return true;
         int blue = colours.Count(c => c == "Blue"), other = colours.Count(c => c == "Red");
-        return hive.Scenario.Field == Blooms.TunedField && blue > 0 && blue >= 2 * other;
+        return blue > 0 && blue >= 2 * other;
     }
 }

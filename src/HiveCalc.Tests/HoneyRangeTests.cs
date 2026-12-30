@@ -28,8 +28,9 @@ public class HoneyRangeTests
     public void AdjustmentUsesTheChosenFullHoursAndCanBeUndone()
     {
         var hive = Template("Recommended - Blue");
-        HourlyReport a = new() { HoneyEarned = 900e9 }, b = new() { HoneyEarned = 1100e9, SessionHours = 1 };
-        HourlyReport part = new() { SessionHours = .5, HoneyEarned = 9e12 };
+        HourlyReport a = new() { Field = hive.Scenario.Field, HoneyEarned = 900e9 },
+            b = new() { Field = hive.Scenario.Field, HoneyEarned = 1100e9, SessionHours = 1 };
+        HourlyReport part = new() { Field = hive.Scenario.Field, SessionHours = .5, HoneyEarned = 9e12 };
         Assert.Null(HoneyRange.FromReports([a, part]));
         Assert.Null(HoneyRange.FromReports([a, a]));
         var fit = ReportComparison.Fit(hive, Data, [a, b, part]);

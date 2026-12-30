@@ -88,9 +88,9 @@ public static partial class HoneyModel
         Add("starSeconds", "Pop Star spacing (s)", trip.Spacing, "60 s cooldown, then collect 30 Boosts. Zero when inactive.");
         Add("fieldHourly", "Gathering honey/hour", current.FieldHourly, "Instant conversion, field conversion and tokens per hour of total time.");
         Add("homeHourly", "Hive honey/hour", current.Hourly - current.FieldHourly, "Bag and balloon conversion per hour of total time.");
-        var range = layout.Scenario.ReportRange ?? HoneyRange.Observed;
-        Add("honeyLow", "Lower estimate", current.Hourly * range.Low, range.Explanation);
-        Add("honeyHigh", "Upper estimate", current.Hourly * range.High, range.Explanation);
+        var (range, rangeHelp) = HoneyRange.For(layout, data);
+        Add("honeyLow", "Lower estimate", current.Hourly * range.Low, rangeHelp);
+        Add("honeyHigh", "Upper estimate", current.Hourly * range.High, rangeHelp);
         string caution = Extrapolation(layout, ratio, current.Minutes, current.InstantShare);
         Add("outsideSample", "Outside measured conditions", caution.Length == 0 ? 0 : 1, caution);
         Add("honeyPerHour", "Hourly honey estimate", current.Hourly, hourly);

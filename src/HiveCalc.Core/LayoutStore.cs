@@ -46,11 +46,8 @@ public static class LayoutStore
                 throw new InvalidDataException("Missing hive slots.");
             Honeyday.ResolveOverlap(layout!.Buffs);
             layout.Buffs.Remove("all_drives_bonus");
-            if (layout.Scenario is { PickupCorrection: 0.2, PollenCorrection: 11.72 })
-            {
-                LayoutCorrections.None.Apply(layout.Scenario);
+            if (layout.Scenario.ImportLegacyAdjustment())
                 layout.Notes = (layout.Notes + "\n" + TuningReset).Trim();
-            }
             return layout;
         }
         catch (JsonException ex)
@@ -74,6 +71,7 @@ public static class LayoutStore
             layout.Slots.Any(x => x == null || x.Beequip is { Values: null } or { Id: null }) ||
             layout.Scenario?.Field == null || layout.Gear == null || layout.Amulets == null || layout.Stickers == null ||
             layout.Stickers.Contains(null!) || layout.Scenario.FlowerShares == null ||
+            layout.Scenario.FieldAdjustments?.Any(p => string.IsNullOrWhiteSpace(p.Key) || p.Value == null || p.Value.Hours < 0) == true ||
             layout.Buffs == null || layout.Custom == null || layout.Custom.Any(x => x?.Stat == null) ||
             layout.Amulets.Values.Any(x => x?.Id == null || x.Stats == null || x.Passives == null ||
                 x.Stats.Any(s => s?.Stat == null) || x.Passives.Contains(null!)) ||

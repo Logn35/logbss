@@ -49,7 +49,7 @@ internal sealed partial class MainWindow
         var close = Button("Close", dialog.Close);
         dialog.CancelButton = close;
         // A step can be small by itself. Say what the whole combo brings, so a mutation is not dismissed too early.
-        static string Remarks(UpgradeStep s) => s.RequiredBy == null ? s.Kind == "Gear" || s.Uncertain ? s.Note : "" : "Required for " + s.RequiredBy +
+        static string Remarks(UpgradeStep s) => s.RequiredBy == null ? s.Kind is "Gear" or "Beequip" || s.Uncertain ? s.Note : "" : "Required for " + s.RequiredBy +
             (s.ComboFraction > 0 && s.Kind != "Combo" ? $" ({Delta(s.ComboFraction, "%")} when complete)" : "");
         void ShowRows()
         {

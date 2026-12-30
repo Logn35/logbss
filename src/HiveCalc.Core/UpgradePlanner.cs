@@ -223,11 +223,12 @@ public static class UpgradePlanner
         {
             int count = slots.Count(i => h.Slots[i].Beequip != null);
             var worn = OwnedBeequip.Worn(h, inventory).Values.ToHashSet();
-            var items = inventory.Where(x => !worn.Contains(x)).Select(x => (q: x.Item, mine: true))
+            var items = inventory.Where(x => !worn.Contains(x)).Select(x => (q: x.Item, mine: true, assumed: x.Roll != "Real", x.Roll))
                 .Concat(target.Slots.Take(target.SlotCount).Select(s => s.Beequip).OfType<BeequipChoice>()
                     .Where(q => inventory.All(x => x.Item.Id != q.Id)).Select(q => (q: new BeequipChoice
-                        { Id = q.Id, Potential = q.Potential, Values = q.Values }, mine: false)));
-            foreach (var (q, mine) in items.DistinctBy(x => (x.q.Id, JsonSerializer.Serialize(x.q.Values))))
+                        { Id = q.Id, Potential = q.Potential, Values = q.Values }, mine: false, assumed: false, Roll: "")));
+            // Two copies with the same stats: keep the one whose stats are known.
+            foreach (var (q, mine, assumed, roll) in items.OrderBy(x => x.assumed).DistinctBy(x => (x.q.Id, JsonSerializer.Serialize(x.q.Values))))
             {
                 if (!data.Beequips.TryGetValue(q.Id, out var def) || !mine && !def.Released && !unreleased) continue;
                 foreach (int i in slots)
@@ -235,13 +236,28 @@ public static class UpgradePlanner
                     var old = h.Slots[i];
                     if (!Fits(old, q) || old.Beequip == null && count >= h.BeequipLimit ||
                         def.Limit is int max && slots.Count(k => k != i && h.Slots[k].Beequip?.Id == q.Id) >= max) continue;
+                    bool same = old.Beequip?.Id == q.Id;
+                    // Guessed stats say nothing about whether another copy is better than the one on the bee.
+                    if (same && assumed) continue;
                     h.Slots[i] = old.Copy();
                     h.Slots[i].Beequip = q;
-                    string instead = old.Beequip == null ? "" : $", replacing {data.Beequips.GetValueOrDefault(old.Beequip.Id)?.Name ?? old.Beequip.Id}";
-                    Test("item:" + q.Id, "Beequip", $"{def.Name} on {BeeName(old.Bee)} in {At(i)}{instead}", note: mine ? "Owned" : "Used in the target hive", slot: i);
+                    string instead = old.Beequip == null || same ? "" : $", replacing {data.Beequips.GetValueOrDefault(old.Beequip.Id)?.Name ?? old.Beequip.Id}";
+                    string note = !mine ? "Used in the target hive" : assumed ? $"Owned, assumed {roll.ToLowerInvariant()} stats" : "Owned";
+                    if (same) note = StatChanges(old.Beequip!, q, def) + ". " + note;
+                    Test("item:" + q.Id, "Beequip", $"{(same ? "Different " : "")}{def.Name} on {BeeName(old.Bee)} in {At(i)}{instead}", note: note, slot: i, uncertain: assumed);
                     h.Slots[i] = old;
                 }
             }
+        }
+
+        private static string StatChanges(BeequipChoice old, BeequipChoice next, BeequipDef def)
+        {
+            static string Text(EffectOp op, double value) => op switch
+            {
+                EffectOp.Mul => $"×{value:0.##}", EffectOp.Pct => $"{value:0.#%}", _ => $"{value:0.##}"
+            };
+            return string.Join(", ", def.Stats.Select(s => (s, From: old.Values.GetValueOrDefault(s.Key), To: next.Values.GetValueOrDefault(s.Key)))
+                .Where(x => x.From != x.To).Select(x => $"{x.s.Stat} {Text(x.s.Op, x.From)} → {Text(x.s.Op, x.To)}"));
         }
 
         internal void Gear()

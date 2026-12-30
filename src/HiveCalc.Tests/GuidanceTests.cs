@@ -161,6 +161,30 @@ public class GuidanceTests
     }
 
     [Fact]
+    public void PlannerNamesTheBetterStatsOfAnotherCopy()
+    {
+        var hive = Template("Recommended - Blue");
+        int slot = Array.FindIndex(hive.Slots, s => s.Beequip?.Id == "Pinecone");
+        const string capacity = "hive:Pine Tree Forest Capacity:Pct";
+        OwnedBeequip Copy(double value, string roll)
+        {
+            var item = OwnedBeequip.New(Data.Beequips["Pinecone"], roll == "Real" ? "Average" : roll);
+            foreach (var s in hive.Slots.Where(s => s.Beequip?.Id == "Pinecone")) item.Item.Values = new(s.Beequip!.Values);
+            item.Item.Values[capacity] = value;
+            return item with { Roll = roll };
+        }
+        double worn = hive.Slots[slot].Beequip!.Values[capacity];
+        UpgradeStep[] Pinecones(OwnedBeequip item) => [.. UpgradePlanner.Rank(hive, hive, Data, [item]).Where(s => s.Kind == "Beequip" && s.Name.Contains("Pinecone"))];
+
+        var step = Assert.Single(Pinecones(Copy(worn + .15, "Real")));
+        Assert.StartsWith("Different Pinecone on ", step.Name);
+        Assert.DoesNotContain("replacing", step.Name);
+        Assert.Equal($"Pine Tree Forest Capacity {worn:0.#%} → {worn + .15:0.#%}. Owned", step.Note);
+        // A guess is no reason to swap it with a copy of the same beequip.
+        Assert.DoesNotContain(Pinecones(Copy(worn + .15, "Average")), s => s.Name.StartsWith("Different") || s.Name.EndsWith("replacing Pinecone"));
+    }
+
+    [Fact]
     public void OwnedBeequipsAreKeptSeparateAndCheckedOnLoading()
     {
         string path = Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".json");

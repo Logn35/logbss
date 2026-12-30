@@ -89,12 +89,7 @@ internal sealed partial class Calculation(HiveLayout layout, GameData data, stri
                 var options = def.Guaranteed.Concat(def.Pool).Where(s => s.Stat == e.Stat && s.Op == e.Op);
                 if (!options.Any(s => e.Value >= (s.Min ?? s.Value) - 1e-8 && e.Value <= (s.Max ?? s.Value) + 1e-8))
                     result.Warnings.Add($"{def.Name}: {e.Stat} value {e.Value:G5} is out of range.");
-                if (def.Id == "king_beetle" && e.Stat == "Max Blue Boost Stacks")
-                {
-                    result.Warnings.Add("King Beetle +1 Max Blue Boost Stack is unconfirmed (one source).");
-                    pending.Add(new(e with { Cond = null }, def.Name, "Amulet"));
-                }
-                else pending.Add(new(e, def.Name, "Amulet"));
+                pending.Add(new(e, def.Name, "Amulet"));
             }
             if (choice.Passives.Count > def.PassiveCount.Max || choice.Passives.Count < def.PassiveCount.Min)
                 result.Warnings.Add($"{def.Name}: expected {def.PassiveCount.Min} to {def.PassiveCount.Max} passives.");

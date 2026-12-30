@@ -220,15 +220,16 @@ public class HoneyTests
     }
 
     [Fact]
-    public void UnconfirmedKingBeetleRollIsOptional()
+    public void KingBeetleAmuletHasOnlyTheStatsOfTheGame()
     {
-        hive.Amulets["kingBeetle"] = new() { Id = "king_beetle" };
-        hive.Buffs["blue_boost"] = new() { Amount = 11 };
-        Assert.Equal(10, Calculate().BuffStates["blue_boost"].Amount);
-        hive.Amulets["kingBeetle"].Stats.Add(Data.Amulets["king_beetle"].Pool.Single(e => e.Stat == "Max Blue Boost Stacks"));
-        var result = Calculate();
-        Assert.Equal(11, result.BuffStates["blue_boost"].Amount);
-        Assert.Contains(result.Warnings, w => w.Contains("unconfirmed"));
+        var amulet = Data.Amulets["king_beetle"];
+        Assert.Equal([("Convert Rate", 0.25, 1.0)], amulet.Guaranteed.Select(e => (e.Stat, e.Min!.Value, e.Max!.Value)));
+        Assert.Equal([(1, 1), (2, 2)], amulet.Groups.Select(g => (g.Group, g.Select)));
+        Assert.Equal(["Red Bee Attack", "Blue Bee Attack", "Bee Attack"], amulet.Pool.Where(e => e.Group == 1).Select(e => e.Stat));
+        Assert.Equal(["Mushroom", "Blue Flower", "Clover", "Strawberry", "Bamboo"],
+            amulet.Pool.Where(e => e.Group == 2).Select(e => e.Stat.Replace(" Field Pollen", "")));
+        Assert.All(amulet.Pool, e => Assert.Equal(e.Group == 1 ? (0.0, 1.0) : (0.2, 1.0), (e.Min!.Value, e.Max!.Value)));
+        Assert.Equal(8, amulet.Pool.Length);
     }
 
     [Fact]

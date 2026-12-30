@@ -276,12 +276,10 @@ public static class UpgradePlanner
                 int GroupOf(Effect e) => def.Pool.FirstOrDefault(p => p.Stat == e.Stat && p.Op == e.Op)?.Group ?? 0;
                 foreach (var e in def.Pool.Where(e => !old.Stats.Any(s => s.Stat == e.Stat && s.Op == e.Op)))
                 {
-                    bool unsure = def.UnconfirmedStats.Contains(e.Stat);
                     void Reroll(List<Effect> stats, string name)
                     {
                         h.Amulets[key] = new() { Id = old.Id, Passives = old.Passives, Stats = stats };
-                        Test("amulet:" + key, "Amulet", name, note: (unsure ? "Unconfirmed that it can have this stat. " : "") +
-                            "A reroll changes all stats, only this one is counted", uncertain: unsure);
+                        Test("amulet:" + key, "Amulet", name, note: "A reroll changes all stats, only this one is counted");
                         h.Amulets[key] = old;
                     }
                     var roll = e with { Value = ((e.Min ?? e.Value) + (e.Max ?? e.Value)) / 2, Group = 0 };

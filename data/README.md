@@ -67,7 +67,7 @@ Abilities and passives that the honey estimate leaves out, one line each with th
 
 - `buffs.json`: `requiresGear` lists the items (ids of `gear.json`) that give the buff. One of them must be worn. `requiresPassive` names a Star Amulet passive. The program switches such a buff off when the last item that gives it is taken off, and never switches one on by itself. Buffs that also come from bees or other players (Flame Heat, Bubble Bloat, Haste) have no such field.
 - `gear.json`: `uncounted` names what the item does without being counted, in player words, to stand after "Not counted, ...:". `assumed` names a value that is not published. What to get next puts a row last, as not certain, if the new item has `assumed` or if the old item loses something uncounted. Extras of a new item only make the real gain larger, so they are named but the row stays among the others.
-- `amulets.json`: `group` of a pool stat and `groups[].select`: the game rolls that many stats of each group. `unconfirmedStats` lists stats whose existence rests on one source.
+- `amulets.json`: `group` of a pool stat and `groups[].select`: the game rolls that many stats of each group.
 
 ## blooms.json
 

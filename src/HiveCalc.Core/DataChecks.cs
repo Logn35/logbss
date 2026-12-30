@@ -59,7 +59,6 @@ public static class DataChecks
             if (a.RollCount.Min > a.RollCount.Max || a.PassiveCount.Min > a.PassiveCount.Max)
                 errors.Add($"{a.Id}: invalid roll or passive count.");
             foreach (var e in a.Pool.Where(e => a.Groups.All(g => g.Group != e.Group))) errors.Add($"{a.Id}: {e.Stat} is in no roll group.");
-            foreach (string stat in a.UnconfirmedStats.Where(s => a.Pool.All(e => e.Stat != s))) errors.Add($"{a.Id}: unconfirmed stat '{stat}' is not in its pool.");
         }
         foreach (var p in data.StarPassives.Values) Check(p.Name, p.Permanent.Concat(p.Active));
         foreach (var b in data.Buffs.Values)

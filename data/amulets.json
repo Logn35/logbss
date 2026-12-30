@@ -577,7 +577,6 @@
     },
     {
       "id": "king_beetle",
-      "unconfirmedStats": ["Max Blue Boost Stacks"],
       "name": "King Beetle Amulet",
       "slot": "kingBeetle",
       "tier": null,
@@ -594,7 +593,7 @@
       ],
       "rollCount": {
         "min": 2,
-        "max": 4
+        "max": 3
       },
       "groups": [
         {
@@ -606,11 +605,6 @@
           "group": 2,
           "select": 2,
           "of": 5
-        },
-        {
-          "group": 3,
-          "select": 1,
-          "of": 1
         }
       ],
       "pool": [
@@ -689,18 +683,6 @@
           "max": 1,
           "step": 0.01,
           "group": 2
-        },
-        {
-          "stat": "Max Blue Boost Stacks",
-          "op": "add",
-          "min": 1,
-          "max": 1,
-          "group": 3,
-          "chance": null,
-          "conf": "low",
-          "src": "https://bssmeta.org/guides/beesmas",
-          "value": 1,
-          "note": "Unconfirmed, one source (BSSMeta). Chance unknown."
         }
       ],
       "passiveCount": {
@@ -709,7 +691,7 @@
         "chance": 0
       },
       "passives": [],
-      "rules": "One amulet per type; all types worn together. A new roll replaces the old one only if accepted. Each group picks its stats without repeats (groups with 'select' n). A picked stat with 'chance' < 1 may then be dropped. Stat strength is rolled with a bias toward a value that rises with amulet quality; the min-max range is the same at every quality. Convert Rate here is additive (+25% to +100%). A 0 roll of Bee Attack gives no line. December 2026 update added new stats; pre-update amulets do not have them.",
+      "rules": "One amulet per type; all types worn together. A new roll replaces the old one only if accepted. Each group picks its stats without repeats (groups with 'select' n). A picked stat with 'chance' < 1 may then be dropped. Stat strength is rolled with a bias toward a value that rises with amulet quality; the min-max range is the same at every quality. Convert Rate here is additive (+25% to +100%). A 0 roll of Bee Attack gives no line.",
       "src": [
         "https://bee-swarm-simulator.fandom.com/wiki/King_Beetle_Amulet",
         "https://bee-swarm-simulator.fandom.com/wiki/Module:Amulet_Stats/data"

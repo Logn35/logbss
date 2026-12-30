@@ -189,7 +189,7 @@ internal sealed partial class MainWindow
         return choice != null && def != null;
     }
 
-    private static string RollLabel(Effect s) => s.Stat + (s.Stat == "Max Blue Boost Stacks" ? " (unconfirmed)" : "") + (s.Op == EffectOp.Add ? "" : s.Op == EffectOp.Pct ? " %" : " ×");
+    private static string RollLabel(Effect s) => s.Stat + (s.Op == EffectOp.Add ? "" : s.Op == EffectOp.Pct ? " %" : " ×");
     private static Effect Template(AmuletDef d, AmuletChoice c, int i) => i < d.Guaranteed.Length ? d.Guaranteed[i] :
         d.Pool.FirstOrDefault(s => RollLabel(s) == RollLabel(c.Stats[i])) ?? c.Stats[i];
 

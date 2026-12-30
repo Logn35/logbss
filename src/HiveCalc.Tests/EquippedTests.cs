@@ -68,7 +68,7 @@ public class EquippedTests
         var steps = UpgradePlanner.Rank(Calibrated(), Calibrated(), Data, []);
         Assert.Equal(steps.OrderBy(s => s.Uncertain).Select(s => s.Name), steps.Select(s => s.Name));
         Assert.All(steps.Where(s => s.Uncertain), s => Assert.NotEmpty(s.Note));
-        Assert.All(steps.Where(s => s.Name.Contains("Max Blue Boost Stacks,")), s => Assert.True(s.Uncertain));
+        Assert.DoesNotContain(steps, s => s.Kind == "Amulet" && s.Name.Contains("Max Blue Boost Stacks"));
         // From a weak tool the Dark Scythe may be better, but its colours are assumed and its flames are missing.
         var hive = Calibrated();
         Equipped.Swap(hive, Data, () => hive.Gear["collector"] = "scooper");

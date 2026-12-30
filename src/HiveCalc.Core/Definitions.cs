@@ -191,7 +191,6 @@ public sealed record AmuletDef
     public AmuletGroup[] Groups { get; init; } = [];
     public CountRange PassiveCount { get; init; } = new();
     public string[] Passives { get; init; } = [];
-    public string[] UnconfirmedStats { get; init; } = [];
 }
 
 public sealed record StarPassive(string Name, Effect[] Permanent, Effect[] Active, string Trigger);

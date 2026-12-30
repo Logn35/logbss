@@ -4,6 +4,7 @@
 !/.gitignore
 !/.gitattributes
 !/README.md
+!/LICENSE
 !/HiveCalc.slnx
 !/publish.ps1
 !/release.ps1

@@ -332,14 +332,14 @@ internal sealed partial class MainWindow : Form
     private void UpdateStatus()
     {
         if (painting != null) { ShowGhost(); return; }
+        if (!startShown && tabs.SelectedIndex == CombosTab && shownCombo != null) { status.Text = ComboPlacementStatus(); return; }
         if (notice.For == current && notice.Text.Length > 0) { status.Text = notice.Text; return; }
         status.Text = startShown ? "" : tool switch
         {
             Tool.Gifted => "Click bees or drag over them to make them gifted or not. Esc stops.",
             Tool.Mutation => $"Click bees or drag over them to give them {BrushName}. Esc stops.",
             Tool.Erase => "Click bees or drag over them to remove them. Esc stops.",
-            _ when tabs.SelectedIndex == CombosTab => combos.Selection == null ? "Choose a combo to see it in the hive." : trial == null ? "Esc shows the hive again." :
-                "Put in the hive uses the place shown. Click the hive to try another place, Esc stops.",
+            _ when tabs.SelectedIndex == CombosTab => ComboPlacementStatus(),
             _ when tabs.SelectedIndex == ResultsTab => "Tick a stat to see it on the Bees tab.",
             _ => hive.Selected.Count > 1 ? $"{hive.Selected.Count} slots selected. Changes go to all of them." :
                 tabs.SelectedIndex == BeesTab && doc.Slots.All(s => s.Bee == null) ? "Choose a bee in the list, then click slots to place it." :

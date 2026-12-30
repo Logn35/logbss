@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Numerics;
 using HiveCalc.Core;
 using static HiveCalc.App.Ui;
 
@@ -16,8 +17,9 @@ internal sealed partial class MainWindow
     private readonly ImageList shapes = new() { ColorDepth = ColorDepth.Depth32Bit }, squares = new() { ColorDepth = ColorDepth.Depth32Bit };
     private readonly ReportList hiveCombos = new(("Combo in this hive", 165), ("Honey", 60), ("Slots", 135)) { AccessibleName = "Combo in this hive" };
     private readonly ReportList swaps = new(("Slot", 40), ("Now", 100), ("New", 110), ("", 90));
-    private readonly Label comboEffect = Label(""), comboBreaks = Label(""), comboHoney = Label(""), comboProblem = Label(""), comboProblemName = Label("Now");
-    private readonly Button putCombo = Button("Put in the hive", () => { });
+    private readonly Label comboEffect = Label(""), comboBreaks = Label(""), comboHoney = Label(""), comboWhere = Label(""), comboProblem = Label(""), comboProblemName = Label("Now");
+    private const string ComboPlacementHint = "Move over the hive and click where it should go.";
+    private readonly Button putCombo = Button("Put at the best place", () => { });
     private Control comboArea = null!;
     private GroupBox comboPanel = null!;
     private Dictionary<string, ComboMatch> closest = [];
@@ -28,8 +30,15 @@ internal sealed partial class MainWindow
     /// <summary>Every combo at its best place. Found in the background and kept until the hive changes.</summary>
     private ConcurrentDictionary<string, ComboPlace?> comboBest = [];
     private CancellationTokenSource? combosPending;
-    /// <summary>The hive with the chosen combo in it, when that is not the hive itself.</summary>
-    private ComboPlace? trial;
+    private sealed record HoverPlace(int[] Slots, HiveLayout Hive, string? Reason)
+    {
+        internal ComboPlace? Measured;
+        internal bool Measuring;
+    }
+    private readonly Dictionary<(string Code, int Anchor), HoverPlace> hoverPlaces = [];
+    private int[][]? comboPlaces;
+    private HoverPlace? hoverPlace;
+    private bool measuringHover, previewBest, putWhenFound;
 
     private Control BuildHiveCombos()
     {
@@ -72,6 +81,15 @@ internal sealed partial class MainWindow
             combos.SmallImageList = shapes;
         };
         combos.SelectedIndexChanged += (_, _) => { if (!combos.Updating && !syncing) ShowCombo(); };
+        combos.ItemDrag += (_, e) =>
+        {
+            if (e.Button != MouseButtons.Left || e.Item is not ListViewItem item || item.Name != combos.Selection || !hive.PlacingCombo) return;
+            var data = new DataObject();
+            data.SetData(HiveCanvas.ComboFormat, item.Name);
+            combos.DoDragDrop(data, DragDropEffects.Copy);
+            if (hive.PlacingCombo) PointCombo(-1, default);
+        };
+        combos.QueryContinueDrag += (_, e) => { if (e.EscapePressed) StopCombo(); };
         combos.ItemChecked += (_, e) =>
         {
             if (combos.Updating || syncing) return;
@@ -80,21 +98,25 @@ internal sealed partial class MainWindow
             ticked.Text = $"{goals.Count} ticked";
         };
         combos.Columns[2].TextAlign = HorizontalAlignment.Left;
-        scenarioHelp.SetToolTip(comboHoney, "In the hive: what it adds now. Else: at its best place.");
+        scenarioHelp.SetToolTip(comboHoney, "Honey at the place shown, at the best place, or from a combo already in the hive.");
         var arrange = Button("Arrange for ticked...", Arrange);
         scenarioHelp.SetToolTip(arrange, "Moves your bees so that the ticked combos fit.");
         comboArea = Stack((Flow(comboFilter, comboShow, comboGroup, comboOrder), 0), (combos.WholeRows(), 100), (Flow(arrange, ticked, comboProgress), 0));
 
-        var facts = Table([0, 100], [0, 0, 0, 0]);
+        var facts = Table([0, 100], [0, 0, 0, 0, 0]);
         facts.Dock = DockStyle.Top;
-        foreach (var (row, (name, value)) in new[] { (comboProblemName, comboProblem), (Label("Effect"), comboEffect), (Label("Breaks"), comboBreaks), (Label("Honey"), comboHoney) }.Index())
+        foreach (var (row, (name, value)) in new[] { (comboProblemName, comboProblem), (Label("Effect"), comboEffect), (Label("Place"), comboWhere), (Label("Breaks"), comboBreaks), (Label("Honey"), comboHoney) }.Index())
         {
             name.Margin = value.Margin = new Padding(3, 3, 6, 3);
             name.Anchor = AnchorStyles.Left | AnchorStyles.Top;
             facts.Controls.Add(name, 0, row);
             facts.Controls.Add(value, 1, row);
         }
-        putCombo.Click += (_, _) => Place();
+        putCombo.Click += (_, _) => PlaceBest();
+        putCombo.MouseEnter += (_, _) => PreviewBest(true);
+        putCombo.MouseLeave += (_, _) => PreviewBest(false);
+        putCombo.Enter += (_, _) => PreviewBest(true);
+        putCombo.Leave += (_, _) => PreviewBest(false);
         var table = swaps.WholeRows();
         table.Height = 128;
         table.Dock = DockStyle.Top;
@@ -102,7 +124,7 @@ internal sealed partial class MainWindow
         comboPanel.Dock = DockStyle.None;
         comboPanel.SizeChanged += (_, _) =>
         {
-            foreach (var value in new[] { comboProblem, comboEffect, comboBreaks, comboHoney }) value.MaximumSize = new Size(Math.Max(80, comboPanel.Width - this.Px(78)), 0);
+            foreach (var value in new[] { comboProblem, comboEffect, comboWhere, comboBreaks, comboHoney }) value.MaximumSize = new Size(Math.Max(80, comboPanel.Width - this.Px(78)), 0);
         };
         var page = new Arranged(p =>
         {
@@ -246,7 +268,11 @@ internal sealed partial class MainWindow
         combosPending?.Cancel();
         combosPending = null;
         comboBest = [];
-        trial = null;
+        hoverPlaces.Clear();
+        comboPlaces = null;
+        hoverPlace = null;
+        previewBest = putWhenFound = false;
+        hive.PlacingCombo = false;
         comboProgress.Text = "";
     }
 
@@ -260,11 +286,27 @@ internal sealed partial class MainWindow
         var (layout, found, gift, rank) = (LayoutStore.Clone(doc), comboBest, placeGifted.Checked, (int)placeLevel.Value);
         var active = result.Combos.Where(c => c.IsActive).Select(c => c.Code).ToHashSet();
         var todo = Data.Combos.Values.Where(c => !active.Contains(c.Code)).OrderBy(c => c.Slots.Length).ToArray();
+        var queue = new ConcurrentQueue<ComboDef>(todo);
+        var remaining = new ConcurrentDictionary<string, ComboDef>(todo.ToDictionary(c => c.Code));
+        ComboDef? Next()
+        {
+            if (shownCombo is { } selected && remaining.TryRemove(selected, out var wanted)) return wanted;
+            while (queue.TryDequeue(out var next))
+                if (remaining.TryRemove(next.Code, out _)) return next;
+            return null;
+        }
+        int workers = Math.Max(1, Environment.ProcessorCount / 2);
         try
         {
-            var work = Task.Run(() => Parallel.ForEach(Partitioner.Create(todo, EnumerablePartitionerOptions.NoBuffering),
-                new ParallelOptions { CancellationToken = token, MaxDegreeOfParallelism = Math.Max(1, Environment.ProcessorCount - 1) },
-                c => Behind(() => found.TryAdd(c.Code, ComboPlaces.Best(layout, Data, c, gift, rank, token: token)))), token);
+            var work = Task.Run(() => Parallel.For(0, workers,
+                new ParallelOptions { CancellationToken = token, MaxDegreeOfParallelism = workers }, _ =>
+                {
+                    while (Next() is { } combo)
+                    {
+                        token.ThrowIfCancellationRequested();
+                        Behind(() => found.TryAdd(combo.Code, ComboPlaces.Best(layout, Data, combo, gift, rank, token: token)));
+                    }
+                }), token);
             while (await Task.WhenAny(work, Task.Delay(1000, token)) != work)
             {
                 if (token.IsCancellationRequested || IsDisposed) return;
@@ -280,85 +322,178 @@ internal sealed partial class MainWindow
         catch (Exception ex) { if (!token.IsCancellationRequested && !IsDisposed) status.Text = "Could not try the combos. " + ex.GetBaseException().Message; }
     }
 
-    private string? shownCombo;
-    /// <summary>The chosen combo in the hive, everything else dimmed.</summary>
-    private async void ShowCombo()
+    private volatile string? shownCombo;
+    private void ShowCombo()
     {
         string? code = tabs.SelectedIndex == CombosTab ? combos.Selection : null;
+        if (shownCombo != code || comboPlaces == null)
+        {
+            shownCombo = code;
+            comboPlaces = code == null ? [] : [.. ComboFinder.Placements(Data.Combos[code], doc.SlotCount)];
+            hoverPlace = null;
+            previewBest = putWhenFound = false;
+        }
+        bool wasFixed = hive.Fixed;
         hive.Fixed = code != null;
-        if (code != null && tool != Tool.Select) SetTool(Tool.Select);
         if (code == null || !Data.Combos.TryGetValue(code, out var combo))
         {
-            if (shownCombo == null && trial == null && !comboPanel.Visible) return;
-            (shownCombo, trial) = (null, null);
+            hive.PlacingCombo = false;
+            if (!wasFixed && !comboPanel.Visible) return;
             hive.Preview(null);
             Highlight();
             combosPage.PerformLayout();
             UpdateStatus();
             return;
         }
-        bool again = shownCombo == code && trial != null;
-        shownCombo = code;
-        if (closest.GetValueOrDefault(code) is { IsActive: true }) trial = null;
-        else if (!again)
+        if (tool != Tool.Select) SetTool(Tool.Select);
+        hive.PlacingCombo = closest.GetValueOrDefault(code) is not { IsActive: true };
+        if (putWhenFound && comboBest.TryGetValue(code, out var best))
         {
-            trial = comboBest.GetValueOrDefault(code);
-            if (trial == null && !comboBest.ContainsKey(code))
-            {
-                ShowTrial(combo);
-                var (layout, version, gift, rank) = (LayoutStore.Clone(doc), revision, placeGifted.Checked, (int)placeLevel.Value);
-                var place = await Task.Run(() => ComboPlaces.Best(layout, Data, combo, gift, rank));
-                if (IsDisposed || version != revision || shownCombo != code || trial != null) return;
-                comboBest.TryAdd(code, place);
-                trial = place;
-            }
+            putWhenFound = false;
+            if (best != null) { Place(best.Hive, best.Slots); return; }
         }
+        DrawCombo();
         ShowTrial(combo);
     }
 
-    /// <summary>The same combo at the best place that uses this slot.</summary>
-    private async void TryComboAt(int slot)
+    private void PointCombo(int slot, Vector2 point)
     {
-        if (combos.Selection is not { } code || !Data.Combos.TryGetValue(code, out var combo) || closest.GetValueOrDefault(code) is { IsActive: true }) return;
-        var (layout, version, gift, rank) = (LayoutStore.Clone(doc), revision, placeGifted.Checked, (int)placeLevel.Value);
-        var place = await Task.Run(() => ComboPlaces.Best(layout, Data, combo, gift, rank, slot));
-        if (IsDisposed || version != revision || combos.Selection != code) return;
-        if (place == null) { status.Text = $"{combo.Name} does not fit at slot {slot + 1}."; return; }
-        trial = place;
+        if (!hive.PlacingCombo || shownCombo is not { } code || comboPlaces == null) return;
+        var combo = Data.Combos[code];
+        var slots = slot < 0 ? null : ComboPlaces.Nearest(comboPlaces, slot, point, hive.Center);
+        if (!previewBest && slots?[0] == hoverPlace?.Slots[0]) return;
+        previewBest = false;
+        hoverPlace = slots == null ? null : PrepareHover(combo, slots);
+        DrawCombo();
         ShowTrial(combo);
+        MeasureHover();
+    }
+
+    private HoverPlace PrepareHover(ComboDef combo, int[] slots)
+    {
+        var key = (combo.Code, slots[0]);
+        if (hoverPlaces.TryGetValue(key, out var cached)) return cached;
+        var layout = LayoutStore.Clone(doc);
+        bool gifted = placeGifted.Checked;
+        int level = (int)placeLevel.Value;
+        string? reason = ComboPlaces.Put(layout, Data, combo, slots, gifted, level);
+        if (reason != null)
+            foreach (var (j, i) in slots.Index())
+            {
+                var need = combo.Slots[j];
+                layout.Slots[i] = new HiveSlot { Bee = need.Bee, Gifted = need.Gifted || gifted, Level = level };
+            }
+        return hoverPlaces[key] = new(slots, layout, reason);
+    }
+
+    private async void MeasureHover()
+    {
+        if (measuringHover) return;
+        measuringHover = true;
+        try
+        {
+            while (!IsDisposed && hoverPlace is { Reason: null, Measuring: false, Measured: null } pending)
+            {
+                pending.Measuring = true;
+                var before = result.Combos.Where(c => c.IsActive).Select(c => c.Code).ToArray();
+                try
+                {
+                    pending.Measured = await Task.Run(() => Behind(() =>
+                    {
+                        var (honey, combos) = HoneyAnalysis.Quick(pending.Hive, Data);
+                        return new ComboPlace(pending.Slots, pending.Hive, honey, [.. before.Except(combos.Select(c => c.Code))]);
+                    }));
+                    if (!IsDisposed && hoverPlace == pending && shownCombo is { } code) ShowTrial(Data.Combos[code]);
+                }
+                catch (Exception ex)
+                {
+                    if (!IsDisposed && hoverPlace == pending) status.Text = $"Could not calculate honey. {ex.GetBaseException().Message}";
+                }
+            }
+        }
+        finally { measuringHover = false; }
+    }
+
+    private void PreviewBest(bool show)
+    {
+        if (!hive.PlacingCombo || shownCombo is not { } code || doc.AllowedCombos?.Contains(code) == false || previewBest == show) return;
+        previewBest = show;
+        hoverPlace = null;
+        DrawCombo();
+        ShowTrial(Data.Combos[code]);
+    }
+
+    private void DrawCombo()
+    {
+        var active = shownCombo == null ? null : closest.GetValueOrDefault(shownCombo);
+        if (active is { IsActive: true }) hive.Preview(doc, active.SlotIndexes, true);
+        else if (hoverPlace is { } hover) hive.Preview(hover.Hive, hover.Slots, warning: hover.Reason != null);
+        else if (previewBest && shownCombo != null && comboBest.GetValueOrDefault(shownCombo) is { } best) hive.Preview(best.Hive, best.Slots);
+        else hive.Preview(null);
+        Highlight();
     }
 
     private void ShowTrial(ComboDef combo)
     {
         var active = closest.GetValueOrDefault(combo.Code) is { IsActive: true } match ? match : null;
-        bool off = doc.AllowedCombos?.Contains(combo.Code) == false, searched = active != null || trial != null || comboBest.ContainsKey(combo.Code);
+        bool off = doc.AllowedCombos?.Contains(combo.Code) == false;
+        bool searched = comboBest.TryGetValue(combo.Code, out var best);
+        var trial = hoverPlace?.Measured ?? (previewBest ? best : null);
+        var shown = hoverPlace is { Reason: null } hover ? hover.Hive : trial?.Hive;
         comboPanel.Text = combo.Name;
         comboEffect.Text = string.Join("\r\n", combo.Text.Select(Times));
         var problem = inactive.Find(x => x.Code == combo.Code);
-        comboProblem.Text = off ? "Switched off in this hive" : problem?.Reason ?? "";
+        comboProblem.Text = hoverPlace?.Reason ?? (off ? "Switched off in this hive" : problem?.Reason ?? "");
         comboProblem.Visible = comboProblemName.Visible = comboProblem.Text.Length > 0;
+        comboWhere.Text = (active?.SlotIndexes ?? hoverPlace?.Slots ?? trial?.Slots) is { } at ? "Slots " + string.Join(", ", at.Order().Select(i => i + 1)) :
+            hive.PlacingCombo ? ComboPlacementHint : "";
         double now = Honey(result);
-        comboBreaks.Text = active != null ? "" : trial == null ? searched ? "" : "…" : trial.Lost.Length == 0 ? "nothing" : string.Join(", ", trial.Lost.Select(c => Data.Combos[c].Name));
+        comboBreaks.Text = trial != null ? trial.Lost.Length == 0 ? "nothing" : ComboNames(trial.Lost) :
+            hoverPlace is { Reason: null } ? "…" : "";
         comboHoney.Text = active != null ? (gains.TryGetValue(combo.Code, out var g) ? Diff(g.Fraction) + " in the hive now" : "…") :
-            trial == null ? searched ? off ? "" : ComboFinder.Placements(combo, doc.SlotCount).Any() ? "Works at no place of this hive" : "Needs more unlocked slots" : "…" :
-            now <= 0 ? "" : $"{Diff(trial.Honey / now - 1)} {(trial == comboBest.GetValueOrDefault(combo.Code) ? "at the best place" : "at this place")}, {Number(now)} to {Number(trial.Honey)}";
+            hoverPlace != null ? hoverPlace.Reason != null ? "" : trial == null ? "…" : PlaceHoney(trial, now, "at this place") :
+            best != null ? PlaceHoney(best, now, "at the best place") :
+            off ? "" : comboPlaces?.Length == 0 ? "Needs more unlocked slots" : searched ? "Works at no place of this hive" : "Finding the best place…";
         var count = doc.Slots.Take(doc.SlotCount).Where(s => s.Bee != null).CountBy(s => s.Bee!).ToDictionary();
         string Name(HiveSlot s, HiveSlot other) => s.Bee == null ? "empty" : ShortName(s.Bee) + (s.Mutation != other.Mutation && s.Mutation != null ? ", " + engine.MutationName(s.Mutation)!.Split(' ')[0] : "");
-        int[] slots = active?.SlotIndexes ?? (trial == null ? [] : [.. trial.Slots.Union(HiveChanges.Slots(doc, trial.Hive))]);
+        int[] shape = hoverPlace?.Slots ?? trial?.Slots ?? [];
+        int[] slots = active?.SlotIndexes ?? (shown == null ? [] : [.. shape.Union(HiveChanges.Slots(doc, shown))]);
         swaps.Rows(slots.Order().Select(i =>
         {
             var a = doc.Slots[i];
-            var b = trial?.Hive.Slots[i] ?? a;
+            var b = shown?.Slots[i] ?? a;
             string remark = a.Bee == b.Bee ? a.Mutation != b.Mutation ? "new mutation" : a.Gifted != b.Gifted ? "gift it" : "stays" : count.GetValueOrDefault(b.Bee ?? "") is int have and > 0 ?
-                Data.Bees.TryGetValue(b.Bee!, out var kind) && Unique(kind) || !trial!.Slots.Contains(i) ? "moves" : $"you have {have}" : "new bee";
+                Data.Bees.TryGetValue(b.Bee!, out var kind) && Unique(kind) || !shape.Contains(i) ? "moves" : $"you have {have}" : "new bee";
             return new ReportRow(i.ToString(), [(i + 1).ToString(), Name(a, b), Name(b, a), remark]);
         }), ordered: true);
-        putCombo.Text = off ? "Switch on" : "Put in the hive";
-        putCombo.Enabled = off || trial != null;
-        hive.Preview(trial?.Hive ?? doc, slots.Length == 0 ? null : active?.SlotIndexes ?? trial!.Slots, slots.Length > 0);
-        Highlight();
+        putCombo.Text = off ? "Switch on" : "Put at the best place";
+        putCombo.Enabled = off || active == null && comboPlaces is { Length: > 0 } && (!searched || best != null);
+        scenarioHelp.SetToolTip(putCombo, off ? "Switch this combo on in the hive." : "Show the best place. Click to put the combo there.");
         combosPage.PerformLayout();
         UpdateStatus();
+    }
+
+    private string ComboNames(IEnumerable<string> codes) => string.Join(", ", codes.Select(c => Data.Combos[c].Name));
+    private static string PlaceHoney(ComboPlace place, double now, string where) => now > 0
+        ? $"{Diff(place.Honey / now - 1)} {where}, {Number(now)} to {Number(place.Honey)}"
+        : $"{Number(place.Honey)} {where}";
+
+    private string ComboPlacementStatus()
+    {
+        if (shownCombo == null) return "Choose a combo to see its effects.";
+        if (!hive.PlacingCombo) return "Esc clears the combo selection.";
+        if (hoverPlace is { Reason: not null } refused) return $"{refused.Reason}. Esc stops.";
+        if (hoverPlace is { } hover)
+        {
+            const string click = "Click to put it here, Esc stops.";
+            if (hover.Measured is not { } place) return click;
+            var effects = new List<string>();
+            double now = Honey(result);
+            if (now > 0) effects.Add(Diff(place.Honey / now - 1));
+            if (place.Lost.Length > 0) effects.Add("breaks " + ComboNames(place.Lost));
+            return effects.Count == 0 ? click : $"{string.Join(", ", effects)}. {click}";
+        }
+        return putWhenFound ? "Finding the best place. Esc stops." : ComboPlacementHint;
     }
 
     private void StopCombo()
@@ -367,7 +502,7 @@ internal sealed partial class MainWindow
         ShowCombo();
     }
 
-    private void Place()
+    private void PlaceBest()
     {
         if (combos.Selection is not { } code) return;
         if (doc.AllowedCombos?.Contains(code) == false)
@@ -375,11 +510,31 @@ internal sealed partial class MainWindow
             Change(() => { doc.AllowedCombos.Add(code); if (doc.AllowedCombos.Count >= Data.Combos.Count) doc.AllowedCombos = null; });
             return;
         }
-        if (trial is not { } place) return;
-        Change(() => doc.Slots = LayoutStore.Clone(place.Hive).Slots, true);
-        combos.SelectedItems.Clear();
-        ShowCombo();
-        Sync(() => hive.SelectCells(place.Slots, place.Slots[0]));
+        if (!hive.PlacingCombo) return;
+        if (comboBest.TryGetValue(code, out var best))
+        {
+            if (best != null) Place(best.Hive, best.Slots);
+        }
+        else
+        {
+            putWhenFound = true;
+            FindCombos();
+            UpdateStatus();
+        }
+    }
+
+    private bool PlaceHover()
+    {
+        if (hoverPlace is not { Reason: null } place) return false;
+        Place(place.Hive, place.Slots);
+        return true;
+    }
+
+    private void Place(HiveLayout layout, int[] slots)
+    {
+        StopCombo();
+        Change(() => doc.Slots = LayoutStore.Clone(layout).Slots, true);
+        Sync(() => hive.SelectCells(slots, slots[0]));
         Sync(RefreshBee);
     }
 
@@ -407,7 +562,10 @@ internal sealed partial class MainWindow
     private void Highlight()
     {
         hive.Highlights.Clear();
-        var shown = !showCombos.Checked ? [] : trial == null ? result.Combos.Where(m => m.IsActive).ToArray() : ComboFinder.Active(trial.Hive, Data).Where(m => m.Code != shownCombo).ToArray();
+        var preview = hoverPlace is { Reason: null } hover ? hover.Hive :
+            previewBest && shownCombo != null ? comboBest.GetValueOrDefault(shownCombo)?.Hive : null;
+        var shown = !showCombos.Checked ? [] : preview == null ? result.Combos.Where(m => m.IsActive).ToArray() :
+            ComboFinder.Active(preview, Data).Where(m => m.Code != shownCombo).ToArray();
         outlined = [.. shown.Select(m => m.Code)];
         foreach (var (group, match) in shown.Index())
             foreach (int i in match.SlotIndexes) hive.Highlights[i] = group;

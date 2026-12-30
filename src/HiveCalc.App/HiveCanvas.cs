@@ -1,4 +1,5 @@
 using System.Drawing.Drawing2D;
+using System.Numerics;
 using HiveCalc.Core;
 
 namespace HiveCalc.App;
@@ -6,6 +7,7 @@ namespace HiveCalc.App;
 internal sealed class HiveCanvas : Control
 {
     internal const string PaletteFormat = "logbss.Bee";
+    internal const string ComboFormat = "logbss.Combo";
     private const string SlotFormat = "logbss.Slot";
     private readonly Engine engine;
     private readonly bool preview;
@@ -30,6 +32,24 @@ internal sealed class HiveCanvas : Control
     internal bool Painting;
     /// <summary>Slots can be clicked, but bees stay where they are.</summary>
     internal bool Fixed;
+    private bool placingCombo;
+    private bool comboPointed;
+    private int comboCursor = -1;
+    [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+    internal bool PlacingCombo
+    {
+        get => placingCombo;
+        set
+        {
+            if (placingCombo == value) return;
+            placingCombo = value;
+            comboCursor = hover = -1;
+            comboPointed = false;
+            tip.SetToolTip(this, "");
+        }
+    }
+    internal Action<int, Vector2>? ComboPoint;
+    internal Func<bool>? PutCombo;
     internal Action<int, bool>? Stroke;
     internal Action? Done;
     internal Action<int>? SlotHover;
@@ -37,6 +57,7 @@ internal sealed class HiveCanvas : Control
     private HiveSlot[] own = [];
     private HashSet<int> outline = [];
     private bool dim;
+    private Color outlineColour = Color.White;
     internal Func<int, string>? Tooltip;
     /// <summary>The combo codes behind the group numbers in Highlights.</summary>
     internal Func<string[]>? Codes;
@@ -77,10 +98,11 @@ internal sealed class HiveCanvas : Control
     private void Show(HiveSlot[] slots) => cells = slots.Select((s, i) => new Cell(i, i % 5, i / 5 + i % 5 % 2 * .5f, s)).ToArray();
 
     /// <summary>Shows another hive for now, with a white outline around these slots. Null shows the own hive again.</summary>
-    internal void Preview(HiveLayout? other, IEnumerable<int>? around = null, bool dimmed = false)
+    internal void Preview(HiveLayout? other, IEnumerable<int>? around = null, bool dimmed = false, bool warning = false)
     {
         Show(other?.Slots ?? own);
         (outline, dim) = ([.. around ?? []], dimmed);
+        outlineColour = warning ? Color.Orange : Color.White;
         Invalidate();
     }
 
@@ -104,17 +126,26 @@ internal sealed class HiveCanvas : Control
 
     internal Point Middle(int slot)
     {
-        var box = Boxes(ClientSize).First(b => b.Cell.Index == slot).Box;
-        return new((int)(box.X + box.Width / 2), (int)(box.Y + box.Height / 2));
+        var center = Center(slot);
+        return new((int)center.X, (int)center.Y);
+    }
+
+    internal Vector2 Center(int slot)
+    {
+        var measured = MeasuredBoxes(ClientSize);
+        if (slot < 0 || slot >= measured.Length) return Vector2.Zero;
+        var box = measured[slot];
+        return new(box.X + box.Width / 2, box.Y + box.Height / 2);
     }
 
     private RectangleF[] boxes = [];
     private (Size Size, Cell[] Cells) boxesFor;
-    private IEnumerable<(Cell Cell, RectangleF Box)> Boxes(Size size)
+    private RectangleF[] MeasuredBoxes(Size size)
     {
         if (boxesFor.Size != size || boxesFor.Cells != cells) (boxes, boxesFor) = (Measure(size), (size, cells));
-        return cells.Zip(boxes);
+        return boxes;
     }
+    private IEnumerable<(Cell Cell, RectangleF Box)> Boxes(Size size) => cells.Zip(MeasuredBoxes(size));
 
     private RectangleF[] Measure(Size size)
     {
@@ -362,7 +393,7 @@ internal sealed class HiveCanvas : Control
             DrawRibbon(g, all, shine.Group, shine.Colour);
         }
         if (dim) FillCells(g, Color.FromArgb(150, HiveLook.Back), all.Where(c => !outline.Contains(c.Cell.Index)).Select(c => c.Box), 0);
-        if (outline.Count > 0) DrawRibbon(g, all, outline.Contains, Color.White);
+        if (outline.Count > 0) DrawRibbon(g, all, outline.Contains, outlineColour);
         foreach (var (cell, r) in all.Where(c => outline.Contains(c.Cell.Index))) DrawLevel(g, cell, r, true);
         foreach (var (cell, r) in all)
             if (Pins.Contains(cell.Index))
@@ -371,7 +402,7 @@ internal sealed class HiveCanvas : Control
                 g.FillEllipse(Brushes.Black, dot);
                 g.DrawEllipse(Pens.White, dot);
             }
-        if (dim) return;
+        if (dim || PlacingCombo && outline.Count > 0) return;
         // White with a black edge, on the wall outside the combo ribbon.
         var chosen = all.Where(c => c.Cell.Index == drop || Selected.Contains(c.Cell.Index)).ToArray();
         float thick = Math.Max(2, w * .045f);
@@ -413,6 +444,11 @@ internal sealed class HiveCanvas : Control
         if (preview) return;
         Focus();
         int i = Hit(e.Location);
+        if (PlacingCombo)
+        {
+            if (e.Button == MouseButtons.Left && PointCombo(i, new(e.X, e.Y))) PutCombo?.Invoke();
+            return;
+        }
         bool add = ModifierKeys.HasFlag(Keys.Control), range = ModifierKeys.HasFlag(Keys.Shift);
         if (Painting && e.Button == MouseButtons.Left)
         {
@@ -448,6 +484,11 @@ internal sealed class HiveCanvas : Control
     {
         base.OnMouseMove(e);
         if (preview) return;
+        if (PlacingCombo)
+        {
+            PointCombo(Hit(e.Location), new(e.X, e.Y));
+            return;
+        }
         if (e.Button != MouseButtons.Left || down == null)
         {
             int index = Hit(e.Location);
@@ -488,6 +529,7 @@ internal sealed class HiveCanvas : Control
         base.OnMouseLeave(e);
         hover = -1;
         if (preview) return;
+        if (PlacingCombo) PointCombo(-1, default);
         ComboHover?.Invoke(null);
         SlotHover?.Invoke(-1);
     }
@@ -504,7 +546,13 @@ internal sealed class HiveCanvas : Control
     protected override void OnDragEnter(DragEventArgs e) => OnDragOver(e);
     protected override void OnDragOver(DragEventArgs e)
     {
-        int i = Hit(PointToClient(new Point(e.X, e.Y)));
+        var point = PointToClient(new Point(e.X, e.Y));
+        int i = Hit(point);
+        if (e.Data?.GetDataPresent(ComboFormat) == true)
+        {
+            e.Effect = PlacingCombo && PointCombo(i, new(point.X, point.Y)) ? DragDropEffects.Copy : DragDropEffects.None;
+            return;
+        }
         if (drop != i) { drop = i; Invalidate(); }
         e.Effect = i < 0 ? DragDropEffects.None :
             e.Data?.GetDataPresent(PaletteFormat) == true ? DragDropEffects.Copy :
@@ -512,12 +560,23 @@ internal sealed class HiveCanvas : Control
                 ((e.KeyState & 8) != 0 ? DragDropEffects.Copy : DragDropEffects.Move) : DragDropEffects.None;
     }
 
-    protected override void OnDragLeave(EventArgs e) { drop = -1; Invalidate(); }
+    protected override void OnDragLeave(EventArgs e)
+    {
+        if (PlacingCombo) PointCombo(-1, default);
+        if (drop >= 0) { drop = -1; Invalidate(); }
+    }
 
     protected override void OnDragDrop(DragEventArgs e)
     {
-        int i = Hit(PointToClient(new Point(e.X, e.Y)));
+        var point = PointToClient(new Point(e.X, e.Y));
+        int i = Hit(point);
         drop = -1;
+        if (e.Data?.GetDataPresent(ComboFormat) == true)
+        {
+            if (PlacingCombo && PointCombo(i, new(point.X, point.Y)) && PutCombo?.Invoke() != true)
+                PointCombo(-1, default);
+            return;
+        }
         if (i < 0) return;
         if (e.Data?.GetData(PaletteFormat) is string bee) Assign?.Invoke(i, bee);
         else if (e.Data?.GetData(SlotFormat) is int from && from != i)
@@ -526,16 +585,41 @@ internal sealed class HiveCanvas : Control
     }
 
     protected override bool IsInputKey(Keys keyData) =>
-        (keyData & Keys.KeyCode) is Keys.Up or Keys.Down or Keys.Left or Keys.Right || base.IsInputKey(keyData);
+        (keyData & Keys.KeyCode) is Keys.Up or Keys.Down or Keys.Left or Keys.Right ||
+        PlacingCombo && (keyData & Keys.KeyCode) is Keys.Enter or Keys.Space || base.IsInputKey(keyData);
+
+    private bool PointCombo(int slot, Vector2 point)
+    {
+        comboPointed = slot >= 0;
+        if (slot >= 0) comboCursor = slot;
+        ComboPoint?.Invoke(slot, point);
+        return slot >= 0;
+    }
 
     protected override void OnKeyDown(KeyEventArgs e)
     {
-        int i = CursorIndex;
+        int i = PlacingCombo && comboCursor >= 0 ? comboCursor : CursorIndex;
         int next = e.KeyCode switch
         {
             Keys.Left when i % 5 > 0 => i - 1, Keys.Right when i % 5 < 4 => i + 1,
             Keys.Up => i + 5, Keys.Down => i - 5, _ => i
         };
+        if (PlacingCombo)
+        {
+            if (e.KeyCode is Keys.Left or Keys.Right or Keys.Up or Keys.Down)
+            {
+                int at = next >= 0 && next < count ? next : i;
+                PointCombo(at, Center(at));
+                e.Handled = true;
+            }
+            if (e.KeyCode is Keys.Enter or Keys.Space)
+            {
+                if (!comboPointed) PointCombo(i, Center(i));
+                PutCombo?.Invoke();
+                e.Handled = true;
+            }
+            return;
+        }
         if (e.KeyCode is Keys.Space or Keys.Enter && Painting) { Stroke?.Invoke(i, true); Done?.Invoke(); e.Handled = true; return; }
         if (next != i) SelectCells(e.Shift ? Selected.Append(next) : [next], next);
         base.OnKeyDown(e);

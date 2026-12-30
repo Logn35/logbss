@@ -57,7 +57,6 @@ internal sealed partial class MainWindow
             Sync(RefreshBee);
             QueueChoices();
             hive.AccessibleName = hive.Text = $"Hive, slot {hive.CursorIndex + 1}, {doc.Slots[hive.CursorIndex].Bee ?? "empty"}, level {doc.Slots[hive.CursorIndex].Level}";
-            if (hive.Fixed) TryComboAt(hive.CursorIndex);
             UpdateStatus();
         };
         hive.MoveSlot = (from, to, copy) => Change(() =>
@@ -74,6 +73,8 @@ internal sealed partial class MainWindow
             if (painting != null && BeeReason(doc, [hive.CursorIndex], painting) != null) StopPlacing();
         };
         hive.SlotHover = i => { hovered = i; if (painting != null) ShowGhost(); };
+        hive.ComboPoint = PointCombo;
+        hive.PutCombo = PlaceHover;
         hive.Tooltip = i =>
         {
             if (painting != null) return "";

@@ -1,3 +1,5 @@
+using System.Numerics;
+
 namespace HiveCalc.Core;
 
 /// <summary>A combo tried at one place of a hive.</summary>
@@ -5,34 +7,65 @@ public sealed record ComboPlace(int[] Slots, HiveLayout Hive, double Honey, stri
 
 public static class ComboPlaces
 {
+    /// <summary>Finds the closest shape centre among the places that cover the pointed-at slot, or among all places if none covers it.</summary>
+    public static int[]? Nearest(IEnumerable<int[]> places, int slot, Vector2 point, Func<int, Vector2> center)
+    {
+        int[]? nearest = null;
+        bool covers = false;
+        float distance = float.PositiveInfinity;
+        foreach (var place in places)
+        {
+            bool over = place.Contains(slot);
+            if (covers && !over) continue;
+            Vector2 middle = Vector2.Zero;
+            foreach (int cell in place) middle += center(cell);
+            float candidate = Vector2.DistanceSquared(point, middle / place.Length);
+            if (over == covers && candidate >= distance) continue;
+            (nearest, distance, covers) = (place, candidate, over);
+        }
+        return nearest;
+    }
+
     /// <summary>Puts the bees of the combo at this place. A new bee keeps the mutation of its slot, and the beequip if it may wear it.
     /// An event bee that is somewhere else in the hive comes over in a swap.</summary>
-    /// <returns>Why it does not work, or null.</returns>
+    /// <returns>Why it does not work, leaving the hive unchanged, or null on success.</returns>
     public static string? Put(HiveLayout hive, GameData data, ComboDef combo, int[] place, bool gifted, int level)
     {
         if (hive.AllowedCombos?.Contains(combo.Code) == false) return "Switched off in this hive";
+        var original = hive.Slots;
+        var slots = (HiveSlot[])original.Clone();
         foreach (var (j, i) in place.Index())
         {
             var need = combo.Slots[j];
-            if (hive.Slots[i].Bee != need.Bee)
+            if (slots[i].Bee != need.Bee)
             {
                 bool single = data.Bees.TryGetValue(need.Bee, out var kind) && (kind.EventUnique || kind.Rarity == "Event");
-                int other = single ? Array.FindIndex(hive.Slots, 0, ComboFinder.Open(hive), s => s.Bee == need.Bee) : -1;
-                if (other >= 0) (hive.Slots[i], hive.Slots[other]) = (hive.Slots[other], hive.Slots[i]);
+                int other = single ? Array.FindIndex(slots, 0, ComboFinder.Open(hive), s => s.Bee == need.Bee) : -1;
+                if (other >= 0) (slots[i], slots[other]) = (slots[other], slots[i]);
                 else
                 {
-                    var slot = hive.Slots[i] = hive.Slots[i].Copy();
+                    var slot = slots[i] = slots[i].Copy();
                     (slot.Bee, slot.Gifted, slot.Level) = (need.Bee, gifted, level);
                     if (slot.Mutation != null) SetMutation(slot, data, slot.Mutation, slot.MutationValue);
                 }
             }
-            var s = hive.Slots[i] = hive.Slots[i].Copy();
+            var s = slots[i] = slots[i].Copy();
             s.Gifted |= need.Gifted;
             if (combo.Mutation != null && ComboReasons.Group(s.Mutation, data) != combo.Mutation)
                 SetMutation(s, data, data.Mutations.Values.Where(m => m.Group == combo.Mutation).OrderByDescending(m => m.Op == EffectOp.Mul).FirstOrDefault()?.Id, null);
             HiveEdits.DropUnfit(s, data);
         }
-        return ComboFinder.Active(hive, data).Any(c => c.Code == combo.Code) ? null : "Blocked by another combo";
+        hive.Slots = slots;
+        bool active = false;
+        try
+        {
+            active = ComboFinder.Active(hive, data).Any(c => c.Code == combo.Code);
+            return active ? null : "Blocked by another combo";
+        }
+        finally
+        {
+            if (!active) hive.Slots = original;
+        }
     }
 
     /// <summary>Gives a bee this mutation. Without a value it gets the average roll of its level.</summary>
@@ -49,6 +82,7 @@ public static class ComboPlaces
     /// <param name="through">Only places that use this slot.</param>
     public static ComboPlace? Best(HiveLayout hive, GameData data, ComboDef combo, bool gifted, int level, int? through = null, CancellationToken token = default)
     {
+        if (hive.AllowedCombos?.Contains(combo.Code) == false) return null;
         ComboPlace? best = null;
         var now = ComboFinder.Active(hive, data);
         foreach (int[] place in ComboFinder.Candidates(combo, ComboFinder.Open(hive)))

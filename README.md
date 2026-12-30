@@ -2,6 +2,8 @@
 
 A Windows program for Bee Swarm Simulator. Put your hive in, with gear, amulets and buffs, and see its stats, its combos and an estimate of honey per hour. It also compares hives, looks for better ones and lists what to get next. It never touches the game.
 
+**This is a beta.** The estimates are still being checked against real hourly reports and will change.
+
 ## How far to trust the numbers
 
 Stats and combos come from the game's own tables, as published by the wiki and by players. Honey per hour is an estimate. The built-in estimate was checked with blue macro hives in **Pine Tree Forest only**. In Hourly reports, set the field of each hour and adjust the field you gather in. Each hive keeps its adjustment for each field. A field without its own adjustment borrows the one backed by the most hours and says where it came from. The hourly average shows a warning for unchecked hives and fields. Advanced settings and Undo the adjustment apply to the current field.
@@ -24,7 +26,9 @@ dotnet test src/HiveCalc.Tests
 ./release.ps1     # builds the zip for other people
 ```
 
-The version number is in `src/Directory.Build.props`.
+The version number is in `src/Directory.Build.props`. Versions below 1.0.0 are
+betas. Do not tick "pre-release" on GitHub for them: logbss skips pre-releases
+when it looks for updates.
 
 ## Giving out an update
 

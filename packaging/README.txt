@@ -1,6 +1,8 @@
 logbss {VERSION}
 for Bee Swarm Simulator, game of {GAMEDATE}
 
+This is a beta. The estimates are still being checked and will change.
+
 What it is
   Put your hive in, with gear, amulets and buffs, and see its stats, combos
   and an estimate of honey per hour. It compares hives, looks for better ones

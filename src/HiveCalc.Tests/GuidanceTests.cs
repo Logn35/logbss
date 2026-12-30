@@ -114,6 +114,25 @@ public class GuidanceTests
     }
 
     [Fact]
+    public void PlannerAsksForNothingForAComboThatAlreadyWorks()
+    {
+        var target = Template("Recommended - Blue");
+        var hive = LayoutStore.Clone(target);
+        var active = ComboFinder.Active(hive, Data);
+        var used = active.SelectMany(c => c.SlotIndexes).ToHashSet();
+        // A bee of a working combo that the target has once more elsewhere, where the hive has another bee.
+        var member = active.SelectMany(c => c.SlotIndexes).Select(i => hive.Slots[i].Bee!).First(b => !Data.Bees[b].EventUnique && Data.Bees[b].Rarity != "Event");
+        int free = Enumerable.Range(0, hive.SlotCount).First(i => !used.Contains(i) && hive.Slots[i].Bee != member);
+        target.Slots[free] = hive.Slots[free].Copy();
+        target.Slots[free].Bee = member;
+        target.Slots[free].Beequip = null;
+        var works = ComboFinder.Active(hive, Data).Select(c => Data.Combos[c.Code].Name).ToHashSet();
+        var steps = UpgradePlanner.Rank(hive, target, Data, []);
+        Assert.DoesNotContain(steps, s => s.RequiredBy != null && works.Contains(s.RequiredBy));
+        Assert.DoesNotContain(steps, s => s.Kind == "Bee" && s.RequiredBy == null && s.Gain <= 0);
+    }
+
+    [Fact]
     public void PlannerSurvivesAnEmptyHiveAndCanBeStopped()
     {
         var target = Template("Recommended - Blue");

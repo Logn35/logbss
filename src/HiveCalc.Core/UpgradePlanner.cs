@@ -75,6 +75,8 @@ public static class UpgradePlanner
                 matched[i] = j;
                 spare.Remove(i);
             }
+            // A combo that already works in this hive needs nothing more, wherever the target has it.
+            foreach (int j in goals.Where(g => result.Combos.Any(c => c.Code == g.Value.Code)).Select(g => g.Key).ToArray()) goals.Remove(j);
         }
 
         private string? Group(HiveSlot s) => ComboReasons.Group(s.Mutation, data);
@@ -168,7 +170,7 @@ public static class UpgradePlanner
                     if (old.Beequip is { } q && Fits(next, q)) next.Beequip = q;
                     h.Slots[i] = next;
                     Test("bee:" + id, "Bee", $"{BeeName(id)} in {At(i)}, in place of {BeeName(old.Bee)}", combo?.Name, combo == null ? 0 : worth.GetValueOrDefault(combo.Code),
-                        combo?.Slots.Length ?? 1, keep: true, note: combo?.Mutation == null ? "Counted without gift or mutation" : $"Later needs {ComboReasons.Article(combo.Mutation)} {combo.Mutation} mutation", slot: i);
+                        combo?.Slots.Length ?? 1, note: combo?.Mutation == null ? "Counted without gift or mutation" : $"Later needs {ComboReasons.Article(combo.Mutation)} {combo.Mutation} mutation", slot: i);
                     h.Slots[i] = old;
                 }
             }

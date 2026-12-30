@@ -2,7 +2,7 @@
   <Import Project="HiveCalc.Core/ProgramNames.props" />
   <PropertyGroup>
     <!-- The version number of the program. Only here. Versions below 1.0.0 are betas. -->
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <!-- The GitHub owner and repository for public releases. -->
     <UpdateRepository>Logn35/logbss</UpdateRepository>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>

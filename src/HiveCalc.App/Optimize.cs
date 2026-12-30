@@ -289,17 +289,13 @@ internal sealed partial class MainWindow
             (get.Length > 0 ? $"Bees to add: {get}." : "") + (leave.Length > 0 ? $"   Bees to remove: {leave}." : "");
     }
 
-    private static readonly (string Id, string Name)[] Reasons = [("bubbleRate", "bubble pollen"), ("bombRate", "bomb pollen"), ("gatherRate", "bee gather pollen"), ("honeyMultiplier", "honey at the hive"), ("capacity", "capacity")];
-    /// <summary>The largest differences this change makes, and the combos it makes or breaks.</summary>
-    private string Because(CalcResult without, CalcResult with, int slot, bool numbers)
+    private static string Because(CalcResult without, CalcResult with, int slot, bool numbers)
     {
         IEnumerable<string> Codes(CalcResult a, CalcResult b) => a.Combos.Where(c => c.SlotIndexes.Contains(slot) && b.Combos.All(o => o.Code != c.Code)).Select(c => c.Name).Distinct();
         var words = new List<string>();
+        if (numbers && HoneyReasons.Explain(without, with) is { Length: > 0 } reasons) words.Add(string.Join(" but ", reasons));
         words.AddRange(Codes(with, without).Select(n => "completes " + n));
         words.AddRange(Codes(without, with).Select(n => "breaks " + n));
-        if (numbers)
-            words.AddRange(Reasons.Select(r => (r.Name, By: Metric(without, r.Id) is > 0 and double old ? Metric(with, r.Id) / old - 1 : 0)).Where(r => Math.Abs(r.By) >= .01)
-                .GroupBy(r => r.By > 0).SelectMany(g => g.OrderByDescending(r => Math.Abs(r.By)).Take(2)).OrderByDescending(r => r.By).Select(r => $"{r.Name} {Diff(r.By)}"));
         return string.Join(", ", words);
     }
 

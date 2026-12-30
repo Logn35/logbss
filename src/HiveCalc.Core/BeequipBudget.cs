@@ -17,10 +17,9 @@ public sealed record BeequipBudget(int Points, double MinimumStars, List<string>
             var s = def.Stats.FirstOrDefault(row => row.Key == key);
             if (s == null) { problems.Add($"Unknown stat {key}"); continue; }
             double neutral = s.Op == EffectOp.Mul ? 1 : 0;
-            // Observed in game. The reference tables do not establish their wax costs.
-            if (key == "bee:Convert Amount:Pct" &&
-                (def.Id == "Autumn Sunhat" && Math.Abs(value - .21) < 1e-8 ||
-                 def.Id == "Candy Ring" && Math.Abs(value - .36) < 1e-8)) continue;
+            // The tables say upgrades give nothing here, but real items show more (Candy Ring 25% + 24%).
+            // Their wax costs are unknown, so accept what the player sees within reason.
+            if (s.Bugged != null && s.MaxTotal is double most && value > most && value <= 2 * most) continue;
             double low = s.BaseMin ?? neutral, high = s.BaseMax ?? low;
             double step = s.UpgradeStep ?? 0, maxStep = s.UpgradeStepMax ?? step;
             int n = 0;

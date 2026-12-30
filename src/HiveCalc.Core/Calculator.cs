@@ -164,7 +164,6 @@ internal sealed partial class Calculation(HiveLayout layout, GameData data, stri
             {
                 if (!choice.Values.TryGetValue(s.Key, out double v)) continue;
                 if (s.Token) { if (v > 0) result.Procs.Add((label, s.Stat)); continue; }
-                if (s.Bugged != null && s.MaxTotal.HasValue) v = Math.Min(v, s.MaxTotal.Value);
                 pending.Add(new(new Effect { Stat = s.Stat, Op = s.Op, Value = v, Scope = s.Target == "bee" ? "bee" : "player" },
                     label, "Beequip", i));
             }

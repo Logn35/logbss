@@ -85,6 +85,21 @@ public class TripTests
     }
 
     [Fact]
+    public void CandyRingUpgradesCountInFull()
+    {
+        double Honey(double convert)
+        {
+            var h = User(calibrated: false);
+            foreach (var slot in h.Slots) slot.Beequip = null;
+            h.Slots[11] = new HiveSlot { Bee = "Diamond", Gifted = true, Level = 20, Beequip = new() { Id = "Candy Ring", Values = { ["bee:Convert Amount:Pct"] = convert } } };
+            var r = Calculator.Calculate(h, Data);
+            Assert.DoesNotContain(r.Warnings, w => w.Contains("recorded range"));
+            return Metric(r, "honeyIndex");
+        }
+        Assert.True(Honey(.49) > Honey(.30));
+    }
+
+    [Fact]
     public void LostBagSkipsOnlyBagConversion()
     {
         var h = User(calibrated: false);

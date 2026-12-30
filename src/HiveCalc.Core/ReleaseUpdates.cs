@@ -185,7 +185,7 @@ public sealed class ReleaseUpdates(HttpClient http, PlayerFiles files, string re
             string zip = Path.Combine(download, "release.zip");
             using (var downloadTimeout = CancellationTokenSource.CreateLinkedTokenSource(cancel))
             {
-                downloadTimeout.CancelAfter(TimeSpan.FromMinutes(3));
+                downloadTimeout.CancelAfter(TimeSpan.FromMinutes(30));
                 using var response = await GetAsync(asset.Url, downloadTimeout.Token);
                 if (!response.IsSuccessStatusCode || response.Content.Headers.ContentLength > MaxZip) return null;
                 await using var output = new FileStream(zip, FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None);

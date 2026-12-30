@@ -93,7 +93,7 @@ Wax: at most 5 per beequip, so at most 20 upgrade points.
 
 Each point picks one stat with probability weight / sum of the weights; a stat leaves the pool at `maxUpgrades`. Turpentine removes the waxes.
 
-`bugged` marks upgrades that round to 0 in the game: Convert Amount on Candy Ring and Autumn Sunhat, White Gather Amount on Autumn Sunhat.
+`bugged` marks upgrades that the tables give as 0: Convert Amount on Candy Ring and Autumn Sunhat, White Gather Amount on Autumn Sunhat. Real items show more (Candy Ring 25% + 24%, December 2026), so typed values count in full. The size of one upgrade is unknown and presets add none.
 The wiki's copy of the game table is used where the community sheet differs: Bubble Light bee movespeed (max 1 upgrade, sheet 5), Festive Wreath capacity, Paperclip, Charm Bracelet, Beret.
 
 ## mutations.json

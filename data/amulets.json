@@ -1,0 +1,4343 @@
+{
+  "amulets": [
+    {
+      "id": "star_bronze",
+      "name": "Bronze Star Amulet",
+      "slot": "star",
+      "tier": "Bronze",
+      "unlock": "5 gifted bee types discovered, 25,000,000 honey (Star Hall)",
+      "quality": "linear with gifted bee types discovered; max 45 (Supreme 50, above the 46 obtainable per wiki)",
+      "guaranteed": [
+        {
+          "stat": "Capacity",
+          "op": "mul",
+          "min": 1.25,
+          "max": 1.25
+        }
+      ],
+      "rollCount": {
+        "min": 2,
+        "max": 2
+      },
+      "groups": [
+        {
+          "group": 1,
+          "select": 2,
+          "of": 9
+        }
+      ],
+      "pool": [
+        {
+          "stat": "Convert Rate",
+          "op": "mul",
+          "min": 1.05,
+          "max": 1.15,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "White Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.5,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Red Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.5,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Blue Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.5,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Bee Ability Rate",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.05,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Critical Chance",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.05,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Bee Gather Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.5,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Instant Conversion",
+          "op": "pct",
+          "min": 0.03,
+          "max": 0.1,
+          "step": 0.01,
+          "group": 1
+        }
+      ],
+      "passiveCount": {
+        "min": 0,
+        "max": 0,
+        "chance": 0
+      },
+      "passives": [],
+      "rules": "One amulet per type; all types worn together. A new roll replaces the old one only if accepted. Each group picks its stats without repeats (groups with 'select' n). A picked stat with 'chance' < 1 may then be dropped. Stat strength is rolled with a bias toward a value that rises with amulet quality; the min-max range is the same at every quality. Capacity multiplier is fixed per tier and is not one of the random lines. Stats do not scale by drive/round, only roll odds by quality.",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Star_Amulet",
+        "https://bee-swarm-simulator.fandom.com/wiki/Module:Amulet_Stats/data"
+      ],
+      "conf": "high"
+    },
+    {
+      "id": "star_silver",
+      "name": "Silver Star Amulet",
+      "slot": "star",
+      "tier": "Silver",
+      "unlock": "10 gifted bee types discovered, 50,000,000 honey (Star Hall)",
+      "quality": "linear with gifted bee types discovered; max 45 (Supreme 50, above the 46 obtainable per wiki)",
+      "guaranteed": [
+        {
+          "stat": "Capacity",
+          "op": "mul",
+          "min": 1.5,
+          "max": 1.5
+        }
+      ],
+      "rollCount": {
+        "min": 3,
+        "max": 3
+      },
+      "groups": [
+        {
+          "group": 1,
+          "select": 3,
+          "of": 9
+        }
+      ],
+      "pool": [
+        {
+          "stat": "Convert Rate",
+          "op": "mul",
+          "min": 1.05,
+          "max": 1.15,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "White Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.5,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Red Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.5,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Blue Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.5,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Bee Ability Rate",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.05,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Critical Chance",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.05,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Bee Gather Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.5,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Instant Conversion",
+          "op": "pct",
+          "min": 0.03,
+          "max": 0.1,
+          "step": 0.01,
+          "group": 1
+        }
+      ],
+      "passiveCount": {
+        "min": 0,
+        "max": 0,
+        "chance": 0
+      },
+      "passives": [],
+      "rules": "One amulet per type; all types worn together. A new roll replaces the old one only if accepted. Each group picks its stats without repeats (groups with 'select' n). A picked stat with 'chance' < 1 may then be dropped. Stat strength is rolled with a bias toward a value that rises with amulet quality; the min-max range is the same at every quality. Capacity multiplier is fixed per tier and is not one of the random lines. Stats do not scale by drive/round, only roll odds by quality.",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Star_Amulet",
+        "https://bee-swarm-simulator.fandom.com/wiki/Module:Amulet_Stats/data"
+      ],
+      "conf": "high"
+    },
+    {
+      "id": "star_gold",
+      "name": "Gold Star Amulet",
+      "slot": "star",
+      "tier": "Gold",
+      "unlock": "20 gifted bee types discovered, 250,000,000 honey (Star Hall)",
+      "quality": "linear with gifted bee types discovered; max 45 (Supreme 50, above the 46 obtainable per wiki)",
+      "guaranteed": [
+        {
+          "stat": "Capacity",
+          "op": "mul",
+          "min": 1.75,
+          "max": 1.75
+        }
+      ],
+      "rollCount": {
+        "min": 4,
+        "max": 4
+      },
+      "groups": [
+        {
+          "group": 1,
+          "select": 4,
+          "of": 9
+        }
+      ],
+      "pool": [
+        {
+          "stat": "Convert Rate",
+          "op": "mul",
+          "min": 1.05,
+          "max": 1.15,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "White Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.5,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Red Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.5,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Blue Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.5,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Bee Ability Rate",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.05,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Critical Chance",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.05,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Bee Gather Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.5,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Instant Conversion",
+          "op": "pct",
+          "min": 0.03,
+          "max": 0.1,
+          "step": 0.01,
+          "group": 1
+        }
+      ],
+      "passiveCount": {
+        "min": 0,
+        "max": 0,
+        "chance": 0
+      },
+      "passives": [],
+      "rules": "One amulet per type; all types worn together. A new roll replaces the old one only if accepted. Each group picks its stats without repeats (groups with 'select' n). A picked stat with 'chance' < 1 may then be dropped. Stat strength is rolled with a bias toward a value that rises with amulet quality; the min-max range is the same at every quality. Capacity multiplier is fixed per tier and is not one of the random lines. Stats do not scale by drive/round, only roll odds by quality.",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Star_Amulet",
+        "https://bee-swarm-simulator.fandom.com/wiki/Module:Amulet_Stats/data"
+      ],
+      "conf": "high"
+    },
+    {
+      "id": "star_diamond",
+      "name": "Diamond Star Amulet",
+      "slot": "star",
+      "tier": "Diamond",
+      "unlock": "30 gifted bee types discovered, 1,000,000,000 honey (Star Hall)",
+      "quality": "linear with gifted bee types discovered; max 45 (Supreme 50, above the 46 obtainable per wiki)",
+      "guaranteed": [
+        {
+          "stat": "Capacity",
+          "op": "mul",
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "rollCount": {
+        "min": 5,
+        "max": 5
+      },
+      "groups": [
+        {
+          "group": 1,
+          "select": 5,
+          "of": 9
+        }
+      ],
+      "pool": [
+        {
+          "stat": "Convert Rate",
+          "op": "mul",
+          "min": 1.05,
+          "max": 1.15,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "White Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.5,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Red Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.5,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Blue Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.5,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Bee Ability Rate",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.05,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Critical Chance",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.05,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Bee Gather Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.5,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Instant Conversion",
+          "op": "pct",
+          "min": 0.03,
+          "max": 0.1,
+          "step": 0.01,
+          "group": 1
+        }
+      ],
+      "passiveCount": {
+        "min": 0,
+        "max": 1,
+        "chance": 0.01
+      },
+      "passives": [
+        "Guiding Star",
+        "Star Shower"
+      ],
+      "rules": "One amulet per type; all types worn together. A new roll replaces the old one only if accepted. Each group picks its stats without repeats (groups with 'select' n). A picked stat with 'chance' < 1 may then be dropped. Stat strength is rolled with a bias toward a value that rises with amulet quality; the min-max range is the same at every quality. Capacity multiplier is fixed per tier and is not one of the random lines. Stats do not scale by drive/round, only roll odds by quality.",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Star_Amulet",
+        "https://bee-swarm-simulator.fandom.com/wiki/Module:Amulet_Stats/data"
+      ],
+      "conf": "high"
+    },
+    {
+      "id": "star_supreme",
+      "name": "Supreme Star Amulet",
+      "slot": "star",
+      "tier": "Supreme",
+      "unlock": "40 gifted bee types discovered, 10,000,000,000 (or 500,000,000,000 to guarantee 2 passives) honey (Star Hall)",
+      "quality": "linear with gifted bee types discovered; max 45 (Supreme 50, above the 46 obtainable per wiki)",
+      "guaranteed": [
+        {
+          "stat": "Capacity",
+          "op": "mul",
+          "min": 2.5,
+          "max": 2.5
+        }
+      ],
+      "rollCount": {
+        "min": 5,
+        "max": 5
+      },
+      "groups": [
+        {
+          "group": 1,
+          "select": 5,
+          "of": 9
+        }
+      ],
+      "pool": [
+        {
+          "stat": "Convert Rate",
+          "op": "mul",
+          "min": 1.05,
+          "max": 1.25,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.2,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "White Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.7,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Red Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.7,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Blue Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.7,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Bee Ability Rate",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.07,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Critical Chance",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.07,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Bee Gather Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.7,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Instant Conversion",
+          "op": "pct",
+          "min": 0.03,
+          "max": 0.12,
+          "step": 0.01,
+          "group": 1
+        }
+      ],
+      "passiveCount": {
+        "min": 1,
+        "max": 2,
+        "chance": 0.02
+      },
+      "passives": [
+        "Guiding Star",
+        "Pop Star",
+        "Star Shower",
+        "Gummy Star",
+        "Scorching Star",
+        "Star Saw"
+      ],
+      "rules": "One amulet per type; all types worn together. A new roll replaces the old one only if accepted. Each group picks its stats without repeats (groups with 'select' n). A picked stat with 'chance' < 1 may then be dropped. Stat strength is rolled with a bias toward a value that rises with amulet quality; the min-max range is the same at every quality. Capacity multiplier is fixed per tier and is not one of the random lines. Stats do not scale by drive/round, only roll odds by quality.",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Star_Amulet",
+        "https://bee-swarm-simulator.fandom.com/wiki/Module:Amulet_Stats/data"
+      ],
+      "conf": "high"
+    },
+    {
+      "id": "king_beetle",
+      "unconfirmedStats": ["Max Blue Boost Stacks"],
+      "name": "King Beetle Amulet",
+      "slot": "kingBeetle",
+      "tier": null,
+      "unlock": "1/7 drop from King Beetle",
+      "quality": "King Beetle defeats, max 100",
+      "guaranteed": [
+        {
+          "stat": "Convert Rate",
+          "op": "pct",
+          "min": 0.25,
+          "max": 1,
+          "step": 0.01
+        }
+      ],
+      "rollCount": {
+        "min": 2,
+        "max": 4
+      },
+      "groups": [
+        {
+          "group": 1,
+          "select": 1,
+          "of": 3
+        },
+        {
+          "group": 2,
+          "select": 2,
+          "of": 5
+        },
+        {
+          "group": 3,
+          "select": 1,
+          "of": 1
+        }
+      ],
+      "pool": [
+        {
+          "stat": "Red Bee Attack",
+          "op": "add",
+          "min": 0,
+          "max": 1,
+          "step": 1,
+          "bias": [
+            1.5,
+            1
+          ],
+          "group": 1
+        },
+        {
+          "stat": "Blue Bee Attack",
+          "op": "add",
+          "min": 0,
+          "max": 1,
+          "step": 1,
+          "bias": [
+            1.5,
+            1
+          ],
+          "group": 1
+        },
+        {
+          "stat": "Bee Attack",
+          "op": "add",
+          "min": 0,
+          "max": 1,
+          "step": 1,
+          "bias": [
+            3,
+            1
+          ],
+          "group": 1
+        },
+        {
+          "stat": "Mushroom Field Pollen",
+          "op": "pct",
+          "min": 0.2,
+          "max": 1,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Blue Flower Field Pollen",
+          "op": "pct",
+          "min": 0.2,
+          "max": 1,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Clover Field Pollen",
+          "op": "pct",
+          "min": 0.2,
+          "max": 1,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Strawberry Field Pollen",
+          "op": "pct",
+          "min": 0.2,
+          "max": 1,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Bamboo Field Pollen",
+          "op": "pct",
+          "min": 0.2,
+          "max": 1,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Max Blue Boost Stacks",
+          "op": "add",
+          "min": 1,
+          "max": 1,
+          "group": 3,
+          "chance": null,
+          "conf": "low",
+          "src": "https://bssmeta.org/guides/beesmas",
+          "value": 1,
+          "note": "Unconfirmed, one source (BSSMeta). Chance unknown."
+        }
+      ],
+      "passiveCount": {
+        "min": 0,
+        "max": 0,
+        "chance": 0
+      },
+      "passives": [],
+      "rules": "One amulet per type; all types worn together. A new roll replaces the old one only if accepted. Each group picks its stats without repeats (groups with 'select' n). A picked stat with 'chance' < 1 may then be dropped. Stat strength is rolled with a bias toward a value that rises with amulet quality; the min-max range is the same at every quality. Convert Rate here is additive (+25% to +100%). A 0 roll of Bee Attack gives no line. December 2026 update added new stats; pre-update amulets do not have them.",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/King_Beetle_Amulet",
+        "https://bee-swarm-simulator.fandom.com/wiki/Module:Amulet_Stats/data"
+      ],
+      "conf": "medium"
+    },
+    {
+      "id": "moon",
+      "name": "Moon Amulet",
+      "slot": "moon",
+      "tier": null,
+      "unlock": "Moon Amulet Generator, 100 Moon Charms",
+      "quality": "number of Moon Amulets generated, max 40 (100 Moon Charms each)",
+      "guaranteed": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "min": 25000,
+          "max": 250000,
+          "step": 25000,
+          "formula": "25000 + 225000*min(1, quality/0.24875), rounded to nearest 25000 (+25k per amulet, 7th adds nothing)"
+        }
+      ],
+      "rollCount": {
+        "min": 2,
+        "max": 4
+      },
+      "groups": [
+        {
+          "group": 1,
+          "select": 1,
+          "of": 1
+        },
+        {
+          "group": 2,
+          "select": 1,
+          "of": 1
+        },
+        {
+          "group": 3,
+          "select": 1,
+          "of": 2
+        },
+        {
+          "group": 4,
+          "select": 1,
+          "of": 7
+        }
+      ],
+      "pool": [
+        {
+          "stat": "Ticket Chance",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.05,
+          "step": 0.01,
+          "chance": 0.01,
+          "bias": [
+            20,
+            1
+          ],
+          "group": 1
+        },
+        {
+          "stat": "Movement Collection",
+          "op": "add",
+          "min": 1,
+          "max": 3,
+          "step": 1,
+          "chance": 0.02,
+          "bias": [
+            20,
+            1
+          ],
+          "group": 2
+        },
+        {
+          "stat": "Bond From Treats",
+          "op": "pct",
+          "min": 0.03,
+          "max": 0.1,
+          "step": 0.01,
+          "bias": [
+            5,
+            1
+          ],
+          "group": 3
+        },
+        {
+          "stat": "White Pollen",
+          "op": "pct",
+          "min": 0.2,
+          "max": 0.5,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.05,
+          "step": 0.01,
+          "bias": [
+            10,
+            1
+          ],
+          "group": 4
+        },
+        {
+          "stat": "Honey Per Pollen",
+          "op": "pct",
+          "min": 0.02,
+          "max": 0.08,
+          "step": 0.01,
+          "bias": [
+            10,
+            1
+          ],
+          "group": 4
+        },
+        {
+          "stat": "Instant Conversion",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.05,
+          "step": 0.01,
+          "bias": [
+            10000,
+            1
+          ],
+          "group": 4
+        },
+        {
+          "stat": "Bond From Battle",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.12,
+          "step": 0.01,
+          "bias": [
+            5,
+            1
+          ],
+          "group": 4
+        },
+        {
+          "stat": "Tool Pollen",
+          "op": "pct",
+          "min": 0.1,
+          "max": 0.2,
+          "step": 0.01,
+          "bias": [
+            10,
+            1
+          ],
+          "group": 4
+        },
+        {
+          "stat": "Bee Gather Pollen",
+          "op": "pct",
+          "min": 0.1,
+          "max": 0.25,
+          "step": 0.01,
+          "bias": [
+            10,
+            1
+          ],
+          "group": 4
+        },
+        {
+          "stat": "Pineapple Patch Pollen",
+          "op": "pct",
+          "min": 0.5,
+          "max": 1.5,
+          "step": 0.01,
+          "group": 4
+        }
+      ],
+      "passiveCount": {
+        "min": 0,
+        "max": 0,
+        "chance": 0
+      },
+      "passives": [],
+      "rules": "One amulet per type; all types worn together. A new roll replaces the old one only if accepted. Each group picks its stats without repeats (groups with 'select' n). A picked stat with 'chance' < 1 may then be dropped. Stat strength is rolled with a bias toward a value that rises with amulet quality; the min-max range is the same at every quality. ",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Moon_Amulet",
+        "https://bee-swarm-simulator.fandom.com/wiki/Module:Amulet_Stats/data"
+      ],
+      "conf": "high"
+    },
+    {
+      "id": "ant_bronze",
+      "name": "Bronze Ant Amulet",
+      "slot": "ant",
+      "tier": "Bronze",
+      "unlock": "Ant Challenge score 0-24",
+      "quality": "linear with Ant Challenge score, max 400",
+      "guaranteed": [
+        {
+          "stat": "Convert Rate",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.35,
+          "step": 0.01
+        }
+      ],
+      "rollCount": {
+        "min": 2,
+        "max": 2
+      },
+      "groups": [
+        {
+          "group": 1,
+          "select": 2,
+          "of": 3
+        }
+      ],
+      "pool": [
+        {
+          "stat": "White Pollen",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.05,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Red Pollen",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.05,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Blue Pollen",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.05,
+          "step": 0.01,
+          "group": 1
+        }
+      ],
+      "passiveCount": {
+        "min": 0,
+        "max": 0,
+        "chance": 0
+      },
+      "passives": [],
+      "rules": "One amulet per type; all types worn together. A new roll replaces the old one only if accepted. Each group picks its stats without repeats (groups with 'select' n). A picked stat with 'chance' < 1 may then be dropped. Stat strength is rolled with a bias toward a value that rises with amulet quality; the min-max range is the same at every quality. ",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Ant_Amulet",
+        "https://bee-swarm-simulator.fandom.com/wiki/Module:Amulet_Stats/data"
+      ],
+      "conf": "high"
+    },
+    {
+      "id": "ant_silver",
+      "name": "Silver Ant Amulet",
+      "slot": "ant",
+      "tier": "Silver",
+      "unlock": "score 25-49",
+      "quality": "linear with Ant Challenge score, max 400",
+      "guaranteed": [
+        {
+          "stat": "Convert Rate",
+          "op": "pct",
+          "min": 0.4,
+          "max": 0.6,
+          "step": 0.01
+        }
+      ],
+      "rollCount": {
+        "min": 3,
+        "max": 3
+      },
+      "groups": [
+        {
+          "group": 1,
+          "select": 1,
+          "of": 3
+        },
+        {
+          "group": 2,
+          "select": 2,
+          "of": 3
+        }
+      ],
+      "pool": [
+        {
+          "stat": "Player Movespeed",
+          "op": "add",
+          "min": 1,
+          "max": 1,
+          "group": 1
+        },
+        {
+          "stat": "Critical Chance",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Critical Power",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.1,
+          "step": 0.01,
+          "bias": [
+            3,
+            1
+          ],
+          "group": 1
+        },
+        {
+          "stat": "White Pollen",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.1,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Red Pollen",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.1,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Blue Pollen",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.1,
+          "step": 0.01,
+          "group": 2
+        }
+      ],
+      "passiveCount": {
+        "min": 0,
+        "max": 0,
+        "chance": 0
+      },
+      "passives": [],
+      "rules": "One amulet per type; all types worn together. A new roll replaces the old one only if accepted. Each group picks its stats without repeats (groups with 'select' n). A picked stat with 'chance' < 1 may then be dropped. Stat strength is rolled with a bias toward a value that rises with amulet quality; the min-max range is the same at every quality. ",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Ant_Amulet",
+        "https://bee-swarm-simulator.fandom.com/wiki/Module:Amulet_Stats/data"
+      ],
+      "conf": "high"
+    },
+    {
+      "id": "ant_gold",
+      "name": "Gold Ant Amulet",
+      "slot": "ant",
+      "tier": "Gold",
+      "unlock": "score 50-99",
+      "quality": "linear with Ant Challenge score, max 400",
+      "guaranteed": [
+        {
+          "stat": "Convert Rate",
+          "op": "pct",
+          "min": 0.6,
+          "max": 0.8,
+          "step": 0.01
+        }
+      ],
+      "rollCount": {
+        "min": 3,
+        "max": 4
+      },
+      "groups": [
+        {
+          "group": 1,
+          "select": 1,
+          "of": 1
+        },
+        {
+          "group": 2,
+          "select": 1,
+          "of": 3
+        },
+        {
+          "group": 3,
+          "select": 2,
+          "of": 3
+        }
+      ],
+      "pool": [
+        {
+          "stat": "Bee Attack",
+          "op": "add",
+          "min": 0,
+          "max": 1,
+          "step": 1,
+          "chance": 0.05,
+          "bias": [
+            20,
+            1
+          ],
+          "group": 1
+        },
+        {
+          "stat": "Player Movespeed",
+          "op": "add",
+          "min": 1,
+          "max": 2,
+          "step": 1,
+          "group": 2
+        },
+        {
+          "stat": "Critical Chance",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.02,
+          "step": 0.01,
+          "bias": [
+            3,
+            1
+          ],
+          "group": 2
+        },
+        {
+          "stat": "Critical Power",
+          "op": "pct",
+          "min": 0.1,
+          "max": 0.25,
+          "step": 0.01,
+          "bias": [
+            3,
+            1
+          ],
+          "group": 2
+        },
+        {
+          "stat": "White Pollen",
+          "op": "pct",
+          "min": 0.1,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Red Pollen",
+          "op": "pct",
+          "min": 0.1,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Blue Pollen",
+          "op": "pct",
+          "min": 0.1,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 3
+        }
+      ],
+      "passiveCount": {
+        "min": 0,
+        "max": 0,
+        "chance": 0
+      },
+      "passives": [],
+      "rules": "One amulet per type; all types worn together. A new roll replaces the old one only if accepted. Each group picks its stats without repeats (groups with 'select' n). A picked stat with 'chance' < 1 may then be dropped. Stat strength is rolled with a bias toward a value that rises with amulet quality; the min-max range is the same at every quality. ",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Ant_Amulet",
+        "https://bee-swarm-simulator.fandom.com/wiki/Module:Amulet_Stats/data"
+      ],
+      "conf": "high"
+    },
+    {
+      "id": "ant_diamond",
+      "name": "Diamond Ant Amulet",
+      "slot": "ant",
+      "tier": "Diamond",
+      "unlock": "score 100-149",
+      "quality": "linear with Ant Challenge score, max 400",
+      "guaranteed": [
+        {
+          "stat": "Convert Rate",
+          "op": "pct",
+          "min": 0.8,
+          "max": 0.9,
+          "step": 0.01
+        }
+      ],
+      "rollCount": {
+        "min": 4,
+        "max": 4
+      },
+      "groups": [
+        {
+          "group": 1,
+          "select": 2,
+          "of": 3
+        },
+        {
+          "group": 2,
+          "select": 2,
+          "of": 3
+        }
+      ],
+      "pool": [
+        {
+          "stat": "Player Movespeed",
+          "op": "add",
+          "min": 2,
+          "max": 2,
+          "group": 1
+        },
+        {
+          "stat": "Critical Chance",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.02,
+          "step": 0.01,
+          "bias": [
+            3,
+            1
+          ],
+          "group": 1
+        },
+        {
+          "stat": "Critical Power",
+          "op": "pct",
+          "min": 0.25,
+          "max": 0.4,
+          "step": 0.01,
+          "bias": [
+            3,
+            1
+          ],
+          "group": 1
+        },
+        {
+          "stat": "White Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.2,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Red Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.2,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Blue Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.2,
+          "step": 0.01,
+          "group": 2
+        }
+      ],
+      "passiveCount": {
+        "min": 0,
+        "max": 0,
+        "chance": 0
+      },
+      "passives": [],
+      "rules": "One amulet per type; all types worn together. A new roll replaces the old one only if accepted. Each group picks its stats without repeats (groups with 'select' n). A picked stat with 'chance' < 1 may then be dropped. Stat strength is rolled with a bias toward a value that rises with amulet quality; the min-max range is the same at every quality. ",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Ant_Amulet",
+        "https://bee-swarm-simulator.fandom.com/wiki/Module:Amulet_Stats/data"
+      ],
+      "conf": "high"
+    },
+    {
+      "id": "ant_supreme",
+      "name": "Supreme Ant Amulet",
+      "slot": "ant",
+      "tier": "Supreme",
+      "unlock": "score 150+",
+      "quality": "linear with Ant Challenge score, max 400",
+      "guaranteed": [
+        {
+          "stat": "Convert Rate",
+          "op": "pct",
+          "min": 0.9,
+          "max": 1.1,
+          "step": 0.01
+        }
+      ],
+      "rollCount": {
+        "min": 5,
+        "max": 5
+      },
+      "groups": [
+        {
+          "group": 1,
+          "select": 3,
+          "of": 5
+        },
+        {
+          "group": 2,
+          "select": 2,
+          "of": 3
+        }
+      ],
+      "pool": [
+        {
+          "stat": "Player Movespeed",
+          "op": "add",
+          "min": 2,
+          "max": 3,
+          "step": 1,
+          "bias": [
+            20,
+            1
+          ],
+          "group": 1
+        },
+        {
+          "stat": "Critical Chance",
+          "op": "pct",
+          "min": 0.02,
+          "max": 0.03,
+          "step": 0.01,
+          "bias": [
+            10,
+            1
+          ],
+          "group": 1
+        },
+        {
+          "stat": "Critical Power",
+          "op": "pct",
+          "min": 0.35,
+          "max": 0.5,
+          "step": 0.01,
+          "bias": [
+            3,
+            1
+          ],
+          "group": 1
+        },
+        {
+          "stat": "Bee Attack",
+          "op": "add",
+          "min": 1,
+          "max": 1,
+          "bias": [
+            20,
+            1
+          ],
+          "group": 1
+        },
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.05,
+          "step": 0.01,
+          "bias": [
+            10,
+            1
+          ],
+          "group": 1
+        },
+        {
+          "stat": "White Pollen",
+          "op": "pct",
+          "min": 0.2,
+          "max": 0.3,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Red Pollen",
+          "op": "pct",
+          "min": 0.2,
+          "max": 0.3,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Blue Pollen",
+          "op": "pct",
+          "min": 0.2,
+          "max": 0.3,
+          "step": 0.01,
+          "group": 2
+        }
+      ],
+      "passiveCount": {
+        "min": 0,
+        "max": 0,
+        "chance": 0
+      },
+      "passives": [],
+      "rules": "One amulet per type; all types worn together. A new roll replaces the old one only if accepted. Each group picks its stats without repeats (groups with 'select' n). A picked stat with 'chance' < 1 may then be dropped. Stat strength is rolled with a bias toward a value that rises with amulet quality; the min-max range is the same at every quality. ",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Ant_Amulet",
+        "https://bee-swarm-simulator.fandom.com/wiki/Module:Amulet_Stats/data"
+      ],
+      "conf": "high"
+    },
+    {
+      "id": "shell_bronze",
+      "name": "Bronze Shell Amulet",
+      "slot": "shell",
+      "tier": "Bronze",
+      "unlock": "1+ Stump Snail defeats",
+      "quality": "Stump Snail kills, max unknown; also raises odds of higher tier",
+      "guaranteed": [
+        {
+          "stat": "Goo",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.02,
+          "step": 0.01
+        },
+        {
+          "stat": "Stump Field Pollen",
+          "op": "pct",
+          "min": 0.1,
+          "max": 0.25,
+          "step": 0.01
+        }
+      ],
+      "rollCount": {
+        "min": 2,
+        "max": 2
+      },
+      "groups": [
+        {
+          "group": 1,
+          "select": 1,
+          "of": 8
+        },
+        {
+          "group": 2,
+          "select": 1,
+          "of": 7
+        }
+      ],
+      "pool": [
+        {
+          "stat": "Honey From Tokens",
+          "op": "pct",
+          "min": 0.1,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Bond From Battle",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.05,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Convert Amount",
+          "op": "add",
+          "min": 2,
+          "max": 6,
+          "step": 1,
+          "group": 1
+        },
+        {
+          "stat": "Defense",
+          "op": "pct",
+          "min": 0.02,
+          "max": 0.03,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Tool Pollen",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.03,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "White Pollen",
+          "op": "pct",
+          "min": 0.08,
+          "max": 0.14,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Goo Conversion",
+          "op": "pct",
+          "min": 0.02,
+          "max": 0.03,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Cactus Field Pollen",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.1,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Pineapple Patch Pollen",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.1,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Pumpkin Patch Pollen",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.1,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Dandelion Field Pollen",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.1,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Clover Field Pollen",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.1,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Spider Field Pollen",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.1,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Sunflower Field Pollen",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.1,
+          "step": 0.01,
+          "group": 2
+        }
+      ],
+      "passiveCount": {
+        "min": 0,
+        "max": 0,
+        "chance": 0
+      },
+      "passives": [],
+      "rules": "One amulet per type; all types worn together. A new roll replaces the old one only if accepted. Each group picks its stats without repeats (groups with 'select' n). A picked stat with 'chance' < 1 may then be dropped. Stat strength is rolled with a bias toward a value that rises with amulet quality; the min-max range is the same at every quality. ",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Shell_Amulet",
+        "https://bee-swarm-simulator.fandom.com/wiki/Module:Amulet_Stats/data"
+      ],
+      "conf": "high"
+    },
+    {
+      "id": "shell_silver",
+      "name": "Silver Shell Amulet",
+      "slot": "shell",
+      "tier": "Silver",
+      "unlock": "1+ defeats",
+      "quality": "Stump Snail kills, max unknown; also raises odds of higher tier",
+      "guaranteed": [
+        {
+          "stat": "Goo",
+          "op": "pct",
+          "min": 0.02,
+          "max": 0.04,
+          "step": 0.01
+        },
+        {
+          "stat": "Stump Field Pollen",
+          "op": "pct",
+          "min": 0.26,
+          "max": 0.35,
+          "step": 0.01
+        }
+      ],
+      "rollCount": {
+        "min": 3,
+        "max": 3
+      },
+      "groups": [
+        {
+          "group": 1,
+          "select": 2,
+          "of": 8
+        },
+        {
+          "group": 2,
+          "select": 1,
+          "of": 7
+        }
+      ],
+      "pool": [
+        {
+          "stat": "Honey From Tokens",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.25,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Bond From Battle",
+          "op": "pct",
+          "min": 0.03,
+          "max": 0.08,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Convert Amount",
+          "op": "add",
+          "min": 6,
+          "max": 10,
+          "step": 1,
+          "group": 1
+        },
+        {
+          "stat": "Defense",
+          "op": "pct",
+          "min": 0.03,
+          "max": 0.04,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Tool Pollen",
+          "op": "pct",
+          "min": 0.03,
+          "max": 0.06,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.02,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "White Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.2,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Goo Conversion",
+          "op": "pct",
+          "min": 0.03,
+          "max": 0.04,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Cactus Field Pollen",
+          "op": "pct",
+          "min": 0.08,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Pineapple Patch Pollen",
+          "op": "pct",
+          "min": 0.08,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Pumpkin Patch Pollen",
+          "op": "pct",
+          "min": 0.08,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Dandelion Field Pollen",
+          "op": "pct",
+          "min": 0.08,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Clover Field Pollen",
+          "op": "pct",
+          "min": 0.08,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Spider Field Pollen",
+          "op": "pct",
+          "min": 0.08,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Sunflower Field Pollen",
+          "op": "pct",
+          "min": 0.08,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 2
+        }
+      ],
+      "passiveCount": {
+        "min": 0,
+        "max": 0,
+        "chance": 0
+      },
+      "passives": [],
+      "rules": "One amulet per type; all types worn together. A new roll replaces the old one only if accepted. Each group picks its stats without repeats (groups with 'select' n). A picked stat with 'chance' < 1 may then be dropped. Stat strength is rolled with a bias toward a value that rises with amulet quality; the min-max range is the same at every quality. ",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Shell_Amulet",
+        "https://bee-swarm-simulator.fandom.com/wiki/Module:Amulet_Stats/data"
+      ],
+      "conf": "high"
+    },
+    {
+      "id": "shell_gold",
+      "name": "Gold Shell Amulet",
+      "slot": "shell",
+      "tier": "Gold",
+      "unlock": "5+ defeats",
+      "quality": "Stump Snail kills, max unknown; also raises odds of higher tier",
+      "guaranteed": [
+        {
+          "stat": "Goo",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.08,
+          "step": 0.01
+        },
+        {
+          "stat": "Stump Field Pollen",
+          "op": "pct",
+          "min": 0.36,
+          "max": 0.45,
+          "step": 0.01
+        }
+      ],
+      "rollCount": {
+        "min": 4,
+        "max": 4
+      },
+      "groups": [
+        {
+          "group": 1,
+          "select": 2,
+          "of": 8
+        },
+        {
+          "group": 2,
+          "select": 2,
+          "of": 7
+        }
+      ],
+      "pool": [
+        {
+          "stat": "Honey From Tokens",
+          "op": "pct",
+          "min": 0.25,
+          "max": 0.35,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Bond From Battle",
+          "op": "pct",
+          "min": 0.08,
+          "max": 0.12,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Convert Amount",
+          "op": "add",
+          "min": 12,
+          "max": 15,
+          "step": 1,
+          "group": 1
+        },
+        {
+          "stat": "Defense",
+          "op": "pct",
+          "min": 0.04,
+          "max": 0.05,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Tool Pollen",
+          "op": "pct",
+          "min": 0.06,
+          "max": 0.1,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "min": 0.02,
+          "max": 0.03,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "White Pollen",
+          "op": "pct",
+          "min": 0.21,
+          "max": 0.25,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Goo Conversion",
+          "op": "pct",
+          "min": 0.04,
+          "max": 0.06,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Cactus Field Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.2,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Pineapple Patch Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.2,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Pumpkin Patch Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.2,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Dandelion Field Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.2,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Clover Field Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.2,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Spider Field Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.2,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Sunflower Field Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.2,
+          "step": 0.01,
+          "group": 2
+        }
+      ],
+      "passiveCount": {
+        "min": 0,
+        "max": 0,
+        "chance": 0
+      },
+      "passives": [],
+      "rules": "One amulet per type; all types worn together. A new roll replaces the old one only if accepted. Each group picks its stats without repeats (groups with 'select' n). A picked stat with 'chance' < 1 may then be dropped. Stat strength is rolled with a bias toward a value that rises with amulet quality; the min-max range is the same at every quality. ",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Shell_Amulet",
+        "https://bee-swarm-simulator.fandom.com/wiki/Module:Amulet_Stats/data"
+      ],
+      "conf": "high"
+    },
+    {
+      "id": "shell_diamond",
+      "name": "Diamond Shell Amulet",
+      "slot": "shell",
+      "tier": "Diamond",
+      "unlock": "7+ defeats",
+      "quality": "Stump Snail kills, max unknown; also raises odds of higher tier",
+      "guaranteed": [
+        {
+          "stat": "Goo",
+          "op": "pct",
+          "min": 0.08,
+          "max": 0.1,
+          "step": 0.01
+        },
+        {
+          "stat": "Stump Field Pollen",
+          "op": "pct",
+          "min": 0.46,
+          "max": 0.55,
+          "step": 0.01,
+          "bias": [
+            5,
+            1
+          ]
+        }
+      ],
+      "rollCount": {
+        "min": 4,
+        "max": 4
+      },
+      "groups": [
+        {
+          "group": 1,
+          "select": 2,
+          "of": 8
+        },
+        {
+          "group": 2,
+          "select": 2,
+          "of": 7
+        }
+      ],
+      "pool": [
+        {
+          "stat": "Honey From Tokens",
+          "op": "pct",
+          "min": 0.35,
+          "max": 0.4,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Bond From Battle",
+          "op": "pct",
+          "min": 0.12,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Convert Amount",
+          "op": "add",
+          "min": 15,
+          "max": 20,
+          "step": 1,
+          "group": 1
+        },
+        {
+          "stat": "Defense",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.05,
+          "group": 1
+        },
+        {
+          "stat": "Tool Pollen",
+          "op": "pct",
+          "min": 0.1,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "min": 0.03,
+          "max": 0.04,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "White Pollen",
+          "op": "pct",
+          "min": 0.26,
+          "max": 0.3,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Goo Conversion",
+          "op": "pct",
+          "min": 0.06,
+          "max": 0.08,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Cactus Field Pollen",
+          "op": "pct",
+          "min": 0.2,
+          "max": 0.25,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Pineapple Patch Pollen",
+          "op": "pct",
+          "min": 0.2,
+          "max": 0.25,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Pumpkin Patch Pollen",
+          "op": "pct",
+          "min": 0.2,
+          "max": 0.25,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Dandelion Field Pollen",
+          "op": "pct",
+          "min": 0.2,
+          "max": 0.25,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Clover Field Pollen",
+          "op": "pct",
+          "min": 0.2,
+          "max": 0.25,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Spider Field Pollen",
+          "op": "pct",
+          "min": 0.2,
+          "max": 0.25,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Sunflower Field Pollen",
+          "op": "pct",
+          "min": 0.2,
+          "max": 0.25,
+          "step": 0.01,
+          "group": 2
+        }
+      ],
+      "passiveCount": {
+        "min": 0,
+        "max": 0,
+        "chance": 0
+      },
+      "passives": [],
+      "rules": "One amulet per type; all types worn together. A new roll replaces the old one only if accepted. Each group picks its stats without repeats (groups with 'select' n). A picked stat with 'chance' < 1 may then be dropped. Stat strength is rolled with a bias toward a value that rises with amulet quality; the min-max range is the same at every quality. ",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Shell_Amulet",
+        "https://bee-swarm-simulator.fandom.com/wiki/Module:Amulet_Stats/data"
+      ],
+      "conf": "high"
+    },
+    {
+      "id": "shell_supreme",
+      "name": "Supreme Shell Amulet",
+      "slot": "shell",
+      "tier": "Supreme",
+      "unlock": "15+ defeats",
+      "quality": "Stump Snail kills, max unknown; also raises odds of higher tier",
+      "guaranteed": [
+        {
+          "stat": "Goo",
+          "op": "pct",
+          "min": 0.11,
+          "max": 0.15,
+          "step": 0.01
+        },
+        {
+          "stat": "Stump Field Pollen",
+          "op": "pct",
+          "min": 0.56,
+          "max": 0.65,
+          "step": 0.01,
+          "bias": [
+            5,
+            1
+          ]
+        }
+      ],
+      "rollCount": {
+        "min": 5,
+        "max": 5
+      },
+      "groups": [
+        {
+          "group": 1,
+          "select": 2,
+          "of": 8
+        },
+        {
+          "group": 2,
+          "select": 3,
+          "of": 7
+        }
+      ],
+      "pool": [
+        {
+          "stat": "Honey From Tokens",
+          "op": "pct",
+          "min": 0.41,
+          "max": 0.5,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Bond From Battle",
+          "op": "pct",
+          "min": 0.16,
+          "max": 0.2,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Convert Amount",
+          "op": "add",
+          "min": 21,
+          "max": 25,
+          "step": 1,
+          "group": 1
+        },
+        {
+          "stat": "Defense",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.05,
+          "group": 1
+        },
+        {
+          "stat": "Tool Pollen",
+          "op": "pct",
+          "min": 0.16,
+          "max": 0.2,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "min": 0.04,
+          "max": 0.05,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "White Pollen",
+          "op": "pct",
+          "min": 0.32,
+          "max": 0.4,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Goo Conversion",
+          "op": "pct",
+          "min": 0.08,
+          "max": 0.1,
+          "step": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Cactus Field Pollen",
+          "op": "pct",
+          "min": 0.26,
+          "max": 0.3,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Pineapple Patch Pollen",
+          "op": "pct",
+          "min": 0.26,
+          "max": 0.3,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Pumpkin Patch Pollen",
+          "op": "pct",
+          "min": 0.26,
+          "max": 0.3,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Dandelion Field Pollen",
+          "op": "pct",
+          "min": 0.26,
+          "max": 0.3,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Clover Field Pollen",
+          "op": "pct",
+          "min": 0.26,
+          "max": 0.3,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Spider Field Pollen",
+          "op": "pct",
+          "min": 0.26,
+          "max": 0.3,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Sunflower Field Pollen",
+          "op": "pct",
+          "min": 0.26,
+          "max": 0.3,
+          "step": 0.01,
+          "group": 2
+        }
+      ],
+      "passiveCount": {
+        "min": 0,
+        "max": 0,
+        "chance": 0
+      },
+      "passives": [],
+      "rules": "One amulet per type; all types worn together. A new roll replaces the old one only if accepted. Each group picks its stats without repeats (groups with 'select' n). A picked stat with 'chance' < 1 may then be dropped. Stat strength is rolled with a bias toward a value that rises with amulet quality; the min-max range is the same at every quality. ",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Shell_Amulet",
+        "https://bee-swarm-simulator.fandom.com/wiki/Module:Amulet_Stats/data"
+      ],
+      "conf": "high"
+    },
+    {
+      "id": "stick_bug_bronze",
+      "name": "Bronze Stick Bug Amulet",
+      "slot": "stickBug",
+      "tier": "Bronze",
+      "unlock": "Stick Bug Challenge score 1M+, Stick Bug level 5+",
+      "quality": "linear with challenge score, max 200M",
+      "guaranteed": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "min": 25000,
+          "max": 100000,
+          "step": 25000
+        },
+        {
+          "stat": "Convert Rate",
+          "op": "mul",
+          "min": 1.05,
+          "max": 1.1,
+          "step": 0.01
+        }
+      ],
+      "rollCount": {
+        "min": 2,
+        "max": 4
+      },
+      "groups": [
+        {
+          "group": 1,
+          "select": 1,
+          "of": 1
+        },
+        {
+          "group": 2,
+          "select": 1,
+          "of": 2
+        },
+        {
+          "group": 3,
+          "select": 1,
+          "of": 4
+        },
+        {
+          "group": 4,
+          "select": 1,
+          "of": 6
+        }
+      ],
+      "pool": [
+        {
+          "stat": "Tool Pollen",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.04,
+          "step": 0.01,
+          "chance": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Red Bee Attack",
+          "op": "add",
+          "min": 1,
+          "max": 1,
+          "chance": 0.02,
+          "group": 2
+        },
+        {
+          "stat": "Blue Bee Attack",
+          "op": "add",
+          "min": 1,
+          "max": 1,
+          "chance": 0.02,
+          "group": 2
+        },
+        {
+          "stat": "White Pollen",
+          "op": "pct",
+          "min": 0.1,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Red Pollen",
+          "op": "pct",
+          "min": 0.1,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Blue Pollen",
+          "op": "pct",
+          "min": 0.1,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.03,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Honey From Tokens",
+          "op": "pct",
+          "min": 0.2,
+          "max": 0.4,
+          "step": 0.01,
+          "group": 4
+        },
+        {
+          "stat": "Bee Attack",
+          "op": "pct",
+          "min": 0.03,
+          "max": 0.05,
+          "step": 0.01,
+          "group": 4
+        },
+        {
+          "stat": "Blue Bomb Pollen",
+          "op": "pct",
+          "min": 0.1,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 4
+        },
+        {
+          "stat": "Red Bomb Pollen",
+          "op": "pct",
+          "min": 0.1,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 4
+        },
+        {
+          "stat": "Buzz Bomb Pollen",
+          "op": "pct",
+          "min": 0.1,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 4
+        },
+        {
+          "stat": "Bomb Pollen",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.08,
+          "step": 0.01,
+          "group": 4
+        }
+      ],
+      "passiveCount": {
+        "min": 0,
+        "max": 0,
+        "chance": 0
+      },
+      "passives": [],
+      "rules": "One amulet per type; all types worn together. A new roll replaces the old one only if accepted. Each group picks its stats without repeats (groups with 'select' n). A picked stat with 'chance' < 1 may then be dropped. Stat strength is rolled with a bias toward a value that rises with amulet quality; the min-max range is the same at every quality. ",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Stick_Bug_Amulet",
+        "https://bee-swarm-simulator.fandom.com/wiki/Module:Amulet_Stats/data"
+      ],
+      "conf": "high"
+    },
+    {
+      "id": "stick_bug_silver",
+      "name": "Silver Stick Bug Amulet",
+      "slot": "stickBug",
+      "tier": "Silver",
+      "unlock": "score 8M+, level 8+",
+      "quality": "linear with challenge score, max 200M",
+      "guaranteed": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "min": 100000,
+          "max": 150000,
+          "step": 25000
+        },
+        {
+          "stat": "Convert Rate",
+          "op": "mul",
+          "min": 1.1,
+          "max": 1.15,
+          "step": 0.01
+        }
+      ],
+      "rollCount": {
+        "min": 2,
+        "max": 5
+      },
+      "groups": [
+        {
+          "group": 1,
+          "select": 1,
+          "of": 1
+        },
+        {
+          "group": 2,
+          "select": 1,
+          "of": 2
+        },
+        {
+          "group": 3,
+          "select": 1,
+          "of": 2
+        },
+        {
+          "group": 4,
+          "select": 1,
+          "of": 4
+        },
+        {
+          "group": 5,
+          "select": 1,
+          "of": 6
+        }
+      ],
+      "pool": [
+        {
+          "stat": "Tool Pollen",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.1,
+          "step": 0.01,
+          "chance": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Monster Respawn Time",
+          "op": "pct",
+          "min": -0.03,
+          "max": -0.01,
+          "step": 0.01,
+          "chance": 0.3333,
+          "group": 2
+        },
+        {
+          "stat": "Bond From Battle",
+          "op": "pct",
+          "min": 0.02,
+          "max": 0.03,
+          "step": 0.01,
+          "chance": 0.3333,
+          "group": 2
+        },
+        {
+          "stat": "Red Bee Attack",
+          "op": "add",
+          "min": 1,
+          "max": 1,
+          "chance": 0.1,
+          "group": 3
+        },
+        {
+          "stat": "Blue Bee Attack",
+          "op": "add",
+          "min": 1,
+          "max": 1,
+          "chance": 0.1,
+          "group": 3
+        },
+        {
+          "stat": "White Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.2,
+          "step": 0.01,
+          "group": 4
+        },
+        {
+          "stat": "Red Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.2,
+          "step": 0.01,
+          "group": 4
+        },
+        {
+          "stat": "Blue Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.2,
+          "step": 0.01,
+          "group": 4
+        },
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "min": 0.03,
+          "max": 0.05,
+          "step": 0.01,
+          "group": 4
+        },
+        {
+          "stat": "Honey From Tokens",
+          "op": "pct",
+          "min": 0.41,
+          "max": 0.6,
+          "step": 0.01,
+          "group": 5
+        },
+        {
+          "stat": "Bee Attack",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.07,
+          "step": 0.01,
+          "group": 5
+        },
+        {
+          "stat": "Blue Bomb Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.2,
+          "step": 0.01,
+          "group": 5
+        },
+        {
+          "stat": "Red Bomb Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.2,
+          "step": 0.01,
+          "group": 5
+        },
+        {
+          "stat": "Buzz Bomb Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.2,
+          "step": 0.01,
+          "group": 5
+        },
+        {
+          "stat": "Bomb Pollen",
+          "op": "pct",
+          "min": 0.08,
+          "max": 0.12,
+          "step": 0.01,
+          "group": 5
+        }
+      ],
+      "passiveCount": {
+        "min": 0,
+        "max": 0,
+        "chance": 0
+      },
+      "passives": [],
+      "rules": "One amulet per type; all types worn together. A new roll replaces the old one only if accepted. Each group picks its stats without repeats (groups with 'select' n). A picked stat with 'chance' < 1 may then be dropped. Stat strength is rolled with a bias toward a value that rises with amulet quality; the min-max range is the same at every quality. ",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Stick_Bug_Amulet",
+        "https://bee-swarm-simulator.fandom.com/wiki/Module:Amulet_Stats/data"
+      ],
+      "conf": "high"
+    },
+    {
+      "id": "stick_bug_gold",
+      "name": "Gold Stick Bug Amulet",
+      "slot": "stickBug",
+      "tier": "Gold",
+      "unlock": "score 20M+, level 11+",
+      "quality": "linear with challenge score, max 200M",
+      "guaranteed": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "min": 150000,
+          "max": 200000,
+          "step": 25000
+        },
+        {
+          "stat": "Convert Rate",
+          "op": "mul",
+          "min": 1.15,
+          "max": 1.2,
+          "step": 0.01
+        }
+      ],
+      "rollCount": {
+        "min": 2,
+        "max": 5
+      },
+      "groups": [
+        {
+          "group": 1,
+          "select": 1,
+          "of": 1
+        },
+        {
+          "group": 2,
+          "select": 1,
+          "of": 3
+        },
+        {
+          "group": 3,
+          "select": 1,
+          "of": 4
+        },
+        {
+          "group": 4,
+          "select": 1,
+          "of": 4
+        },
+        {
+          "group": 5,
+          "select": 1,
+          "of": 6
+        }
+      ],
+      "pool": [
+        {
+          "stat": "Tool Pollen",
+          "op": "pct",
+          "min": 0.1,
+          "max": 0.15,
+          "step": 0.01,
+          "chance": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Monster Respawn Time",
+          "op": "pct",
+          "min": -0.04,
+          "max": -0.03,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Bond From Battle",
+          "op": "pct",
+          "min": 0.04,
+          "max": 0.06,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Bee Attack",
+          "op": "add",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "group": 2
+        },
+        {
+          "stat": "Red Bee Attack",
+          "op": "add",
+          "min": 1,
+          "max": 1,
+          "chance": 0.3333,
+          "group": 3
+        },
+        {
+          "stat": "Blue Bee Attack",
+          "op": "add",
+          "min": 1,
+          "max": 1,
+          "chance": 0.3333,
+          "group": 3
+        },
+        {
+          "stat": "Red Bee Attack",
+          "op": "add",
+          "min": 1,
+          "max": 2,
+          "step": 1,
+          "chance": 0.1,
+          "group": 3
+        },
+        {
+          "stat": "Blue Bee Attack",
+          "op": "add",
+          "min": 1,
+          "max": 2,
+          "step": 1,
+          "chance": 0.1,
+          "group": 3
+        },
+        {
+          "stat": "White Pollen",
+          "op": "pct",
+          "min": 0.2,
+          "max": 0.25,
+          "step": 0.01,
+          "group": 4
+        },
+        {
+          "stat": "Red Pollen",
+          "op": "pct",
+          "min": 0.2,
+          "max": 0.25,
+          "step": 0.01,
+          "group": 4
+        },
+        {
+          "stat": "Blue Pollen",
+          "op": "pct",
+          "min": 0.2,
+          "max": 0.25,
+          "step": 0.01,
+          "group": 4
+        },
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.08,
+          "step": 0.01,
+          "group": 4
+        },
+        {
+          "stat": "Honey From Tokens",
+          "op": "pct",
+          "min": 0.61,
+          "max": 0.8,
+          "step": 0.01,
+          "group": 5
+        },
+        {
+          "stat": "Bee Attack",
+          "op": "pct",
+          "min": 0.07,
+          "max": 0.09,
+          "step": 0.01,
+          "group": 5
+        },
+        {
+          "stat": "Blue Bomb Pollen",
+          "op": "pct",
+          "min": 0.2,
+          "max": 0.25,
+          "step": 0.01,
+          "group": 5
+        },
+        {
+          "stat": "Red Bomb Pollen",
+          "op": "pct",
+          "min": 0.2,
+          "max": 0.25,
+          "step": 0.01,
+          "group": 5
+        },
+        {
+          "stat": "Buzz Bomb Pollen",
+          "op": "pct",
+          "min": 0.2,
+          "max": 0.25,
+          "step": 0.01,
+          "group": 5
+        },
+        {
+          "stat": "Bomb Pollen",
+          "op": "pct",
+          "min": 0.12,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 5
+        }
+      ],
+      "passiveCount": {
+        "min": 0,
+        "max": 0,
+        "chance": 0
+      },
+      "passives": [],
+      "rules": "One amulet per type; all types worn together. A new roll replaces the old one only if accepted. Each group picks its stats without repeats (groups with 'select' n). A picked stat with 'chance' < 1 may then be dropped. Stat strength is rolled with a bias toward a value that rises with amulet quality; the min-max range is the same at every quality. ",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Stick_Bug_Amulet",
+        "https://bee-swarm-simulator.fandom.com/wiki/Module:Amulet_Stats/data"
+      ],
+      "conf": "high"
+    },
+    {
+      "id": "stick_bug_diamond",
+      "name": "Diamond Stick Bug Amulet",
+      "slot": "stickBug",
+      "tier": "Diamond",
+      "unlock": "score 50M+, level 13+",
+      "quality": "linear with challenge score, max 200M",
+      "guaranteed": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "min": 200000,
+          "max": 300000,
+          "step": 25000,
+          "bias": [
+            3,
+            1
+          ]
+        },
+        {
+          "stat": "Convert Rate",
+          "op": "mul",
+          "min": 1.2,
+          "max": 1.25,
+          "step": 0.01
+        }
+      ],
+      "rollCount": {
+        "min": 4,
+        "max": 5
+      },
+      "groups": [
+        {
+          "group": 1,
+          "select": 1,
+          "of": 1
+        },
+        {
+          "group": 2,
+          "select": 1,
+          "of": 3
+        },
+        {
+          "group": 3,
+          "select": 1,
+          "of": 4
+        },
+        {
+          "group": 4,
+          "select": 1,
+          "of": 4
+        },
+        {
+          "group": 5,
+          "select": 1,
+          "of": 6
+        }
+      ],
+      "pool": [
+        {
+          "stat": "Tool Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.2,
+          "step": 0.01,
+          "chance": 0.01,
+          "group": 1
+        },
+        {
+          "stat": "Monster Respawn Time",
+          "op": "pct",
+          "min": -0.1,
+          "max": -0.05,
+          "step": 0.01,
+          "bias": [
+            5,
+            1
+          ],
+          "group": 2
+        },
+        {
+          "stat": "Bond From Battle",
+          "op": "pct",
+          "min": 0.08,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Bee Attack",
+          "op": "add",
+          "min": 1,
+          "max": 1,
+          "group": 2
+        },
+        {
+          "stat": "Red Bee Attack",
+          "op": "add",
+          "min": 1,
+          "max": 1,
+          "group": 3
+        },
+        {
+          "stat": "Blue Bee Attack",
+          "op": "add",
+          "min": 1,
+          "max": 1,
+          "group": 3
+        },
+        {
+          "stat": "Red Bee Attack",
+          "op": "add",
+          "min": 2,
+          "max": 2,
+          "group": 3
+        },
+        {
+          "stat": "Blue Bee Attack",
+          "op": "add",
+          "min": 2,
+          "max": 2,
+          "group": 3
+        },
+        {
+          "stat": "White Pollen",
+          "op": "pct",
+          "min": 0.25,
+          "max": 0.3,
+          "step": 0.01,
+          "group": 4
+        },
+        {
+          "stat": "Red Pollen",
+          "op": "pct",
+          "min": 0.25,
+          "max": 0.3,
+          "step": 0.01,
+          "group": 4
+        },
+        {
+          "stat": "Blue Pollen",
+          "op": "pct",
+          "min": 0.25,
+          "max": 0.3,
+          "step": 0.01,
+          "group": 4
+        },
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "min": 0.08,
+          "max": 0.1,
+          "step": 0.01,
+          "group": 4
+        },
+        {
+          "stat": "Honey From Tokens",
+          "op": "pct",
+          "min": 0.81,
+          "max": 1,
+          "step": 0.01,
+          "group": 5
+        },
+        {
+          "stat": "Bee Attack",
+          "op": "pct",
+          "min": 0.09,
+          "max": 0.1,
+          "step": 0.01,
+          "group": 5
+        },
+        {
+          "stat": "Blue Bomb Pollen",
+          "op": "pct",
+          "min": 0.25,
+          "max": 0.3,
+          "step": 0.01,
+          "group": 5
+        },
+        {
+          "stat": "Red Bomb Pollen",
+          "op": "pct",
+          "min": 0.25,
+          "max": 0.3,
+          "step": 0.01,
+          "group": 5
+        },
+        {
+          "stat": "Buzz Bomb Pollen",
+          "op": "pct",
+          "min": 0.25,
+          "max": 0.3,
+          "step": 0.01,
+          "group": 5
+        },
+        {
+          "stat": "Bomb Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.15,
+          "group": 5
+        }
+      ],
+      "passiveCount": {
+        "min": 0,
+        "max": 0,
+        "chance": 0
+      },
+      "passives": [],
+      "rules": "One amulet per type; all types worn together. A new roll replaces the old one only if accepted. Each group picks its stats without repeats (groups with 'select' n). A picked stat with 'chance' < 1 may then be dropped. Stat strength is rolled with a bias toward a value that rises with amulet quality; the min-max range is the same at every quality. ",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Stick_Bug_Amulet",
+        "https://bee-swarm-simulator.fandom.com/wiki/Module:Amulet_Stats/data"
+      ],
+      "conf": "high"
+    },
+    {
+      "id": "cog_bronze",
+      "name": "Bronze Cog Amulet",
+      "slot": "cog",
+      "tier": "Bronze",
+      "unlock": "Robo Bear Challenge round 5+",
+      "quality": "linear with total cogs collected in the run, max 1000",
+      "guaranteed": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "min": 22500,
+          "max": 27500,
+          "step": 500
+        }
+      ],
+      "rollCount": {
+        "min": 4,
+        "max": 4
+      },
+      "groups": [
+        {
+          "group": 1,
+          "select": 1,
+          "of": 1
+        },
+        {
+          "group": 2,
+          "select": 1,
+          "of": 3
+        },
+        {
+          "group": 3,
+          "select": 1,
+          "of": 4
+        },
+        {
+          "group": 4,
+          "select": 1,
+          "of": 3
+        }
+      ],
+      "pool": [
+        {
+          "stat": "Bee Attack",
+          "op": "pct",
+          "min": 0.03,
+          "max": 0.06,
+          "step": 0.01,
+          "bias": [
+            3,
+            1
+          ],
+          "group": 1
+        },
+        {
+          "stat": "White Pollen",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.1,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Red Pollen",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.1,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Blue Pollen",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.1,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Bubble Pollen",
+          "op": "pct",
+          "min": 0.04,
+          "max": 0.08,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Flame Pollen",
+          "op": "pct",
+          "min": 0.04,
+          "max": 0.08,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Bee Gather Pollen",
+          "op": "pct",
+          "min": 0.04,
+          "max": 0.08,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Event Bee Pollen",
+          "op": "pct",
+          "min": 0.03,
+          "max": 0.05,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Instant White Conversion",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.02,
+          "step": 0.01,
+          "group": 4
+        },
+        {
+          "stat": "Instant Red Conversion",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.02,
+          "step": 0.01,
+          "group": 4
+        },
+        {
+          "stat": "Instant Blue Conversion",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.02,
+          "step": 0.01,
+          "group": 4
+        }
+      ],
+      "passiveCount": {
+        "min": 0,
+        "max": 0,
+        "chance": 0
+      },
+      "passives": [],
+      "rules": "One amulet per type; all types worn together. A new roll replaces the old one only if accepted. Each group picks its stats without repeats (groups with 'select' n). A picked stat with 'chance' < 1 may then be dropped. Stat strength is rolled with a bias toward a value that rises with amulet quality; the min-max range is the same at every quality. Bee Attack group on Gold+: either a percent Bee Attack or a flat attack for ONE of Red/Colorless/Blue. Amulets rolled before 2024-05 keep old values.",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Cog_Amulet",
+        "https://bee-swarm-simulator.fandom.com/wiki/Module:Amulet_Stats/data"
+      ],
+      "conf": "high"
+    },
+    {
+      "id": "cog_silver",
+      "name": "Silver Cog Amulet",
+      "slot": "cog",
+      "tier": "Silver",
+      "unlock": "round 10+",
+      "quality": "linear with total cogs collected in the run, max 1000",
+      "guaranteed": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "min": 45000,
+          "max": 55000,
+          "step": 500
+        }
+      ],
+      "rollCount": {
+        "min": 4,
+        "max": 4
+      },
+      "groups": [
+        {
+          "group": 1,
+          "select": 1,
+          "of": 1
+        },
+        {
+          "group": 2,
+          "select": 1,
+          "of": 4
+        },
+        {
+          "group": 3,
+          "select": 1,
+          "of": 4
+        },
+        {
+          "group": 4,
+          "select": 1,
+          "of": 3
+        }
+      ],
+      "pool": [
+        {
+          "stat": "Bee Attack",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.08,
+          "step": 0.01,
+          "bias": [
+            3,
+            1
+          ],
+          "group": 1
+        },
+        {
+          "stat": "White Pollen",
+          "op": "pct",
+          "min": 0.1,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Red Pollen",
+          "op": "pct",
+          "min": 0.1,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Blue Pollen",
+          "op": "pct",
+          "min": 0.1,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "min": 0.01,
+          "max": 0.02,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Bubble Pollen",
+          "op": "pct",
+          "min": 0.1,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Flame Pollen",
+          "op": "pct",
+          "min": 0.1,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Bee Gather Pollen",
+          "op": "pct",
+          "min": 0.1,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Event Bee Pollen",
+          "op": "pct",
+          "min": 0.06,
+          "max": 0.1,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Instant White Conversion",
+          "op": "pct",
+          "min": 0.02,
+          "max": 0.03,
+          "step": 0.01,
+          "group": 4
+        },
+        {
+          "stat": "Instant Red Conversion",
+          "op": "pct",
+          "min": 0.02,
+          "max": 0.03,
+          "step": 0.01,
+          "group": 4
+        },
+        {
+          "stat": "Instant Blue Conversion",
+          "op": "pct",
+          "min": 0.02,
+          "max": 0.03,
+          "step": 0.01,
+          "group": 4
+        }
+      ],
+      "passiveCount": {
+        "min": 0,
+        "max": 0,
+        "chance": 0
+      },
+      "passives": [],
+      "rules": "One amulet per type; all types worn together. A new roll replaces the old one only if accepted. Each group picks its stats without repeats (groups with 'select' n). A picked stat with 'chance' < 1 may then be dropped. Stat strength is rolled with a bias toward a value that rises with amulet quality; the min-max range is the same at every quality. Bee Attack group on Gold+: either a percent Bee Attack or a flat attack for ONE of Red/Colorless/Blue. Amulets rolled before 2024-05 keep old values.",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Cog_Amulet",
+        "https://bee-swarm-simulator.fandom.com/wiki/Module:Amulet_Stats/data"
+      ],
+      "conf": "high"
+    },
+    {
+      "id": "cog_gold",
+      "name": "Gold Cog Amulet",
+      "slot": "cog",
+      "tier": "Gold",
+      "unlock": "round 15+",
+      "quality": "linear with total cogs collected in the run, max 1000",
+      "guaranteed": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "min": 90000,
+          "max": 110000,
+          "step": 1000
+        }
+      ],
+      "rollCount": {
+        "min": 4,
+        "max": 4
+      },
+      "groups": [
+        {
+          "group": 1,
+          "select": 1,
+          "of": 2
+        },
+        {
+          "group": 2,
+          "select": 1,
+          "of": 4
+        },
+        {
+          "group": 3,
+          "select": 1,
+          "of": 5
+        },
+        {
+          "group": 4,
+          "select": 1,
+          "of": 3
+        }
+      ],
+      "pool": [
+        {
+          "stat": "Bee Attack",
+          "op": "pct",
+          "min": 0.08,
+          "max": 0.1,
+          "step": 0.01,
+          "bias": [
+            3,
+            1
+          ],
+          "group": 1
+        },
+        {
+          "stat": "Red Bee Attack",
+          "op": "add",
+          "min": 1,
+          "max": 1,
+          "group": 1,
+          "oneColorAtRandom": true
+        },
+        {
+          "stat": "Colorless Bee Attack",
+          "op": "add",
+          "min": 1,
+          "max": 1,
+          "group": 1,
+          "oneColorAtRandom": true
+        },
+        {
+          "stat": "Blue Bee Attack",
+          "op": "add",
+          "min": 1,
+          "max": 1,
+          "group": 1,
+          "oneColorAtRandom": true
+        },
+        {
+          "stat": "White Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.2,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Red Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.2,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Blue Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.2,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "min": 0.02,
+          "max": 0.03,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Bubble Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.2,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Flame Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.2,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Bee Gather Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.2,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Mark Pollen",
+          "op": "pct",
+          "min": 0.08,
+          "max": 0.1,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Event Bee Pollen",
+          "op": "pct",
+          "min": 0.08,
+          "max": 0.1,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Instant White Conversion",
+          "op": "pct",
+          "min": 0.03,
+          "max": 0.04,
+          "step": 0.01,
+          "group": 4
+        },
+        {
+          "stat": "Instant Red Conversion",
+          "op": "pct",
+          "min": 0.03,
+          "max": 0.04,
+          "step": 0.01,
+          "group": 4
+        },
+        {
+          "stat": "Instant Blue Conversion",
+          "op": "pct",
+          "min": 0.03,
+          "max": 0.04,
+          "step": 0.01,
+          "group": 4
+        }
+      ],
+      "passiveCount": {
+        "min": 0,
+        "max": 0,
+        "chance": 0
+      },
+      "passives": [],
+      "rules": "One amulet per type; all types worn together. A new roll replaces the old one only if accepted. Each group picks its stats without repeats (groups with 'select' n). A picked stat with 'chance' < 1 may then be dropped. Stat strength is rolled with a bias toward a value that rises with amulet quality; the min-max range is the same at every quality. Bee Attack group on Gold+: either a percent Bee Attack or a flat attack for ONE of Red/Colorless/Blue. Amulets rolled before 2024-05 keep old values.",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Cog_Amulet",
+        "https://bee-swarm-simulator.fandom.com/wiki/Module:Amulet_Stats/data"
+      ],
+      "conf": "high"
+    },
+    {
+      "id": "cog_diamond",
+      "name": "Diamond Cog Amulet",
+      "slot": "cog",
+      "tier": "Diamond",
+      "unlock": "round 20+",
+      "quality": "linear with total cogs collected in the run, max 1000",
+      "guaranteed": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "min": 125000,
+          "max": 175000,
+          "step": 2500
+        }
+      ],
+      "rollCount": {
+        "min": 5,
+        "max": 5
+      },
+      "groups": [
+        {
+          "group": 1,
+          "select": 1,
+          "of": 2
+        },
+        {
+          "group": 2,
+          "select": 1,
+          "of": 4
+        },
+        {
+          "group": 3,
+          "select": 1,
+          "of": 5
+        },
+        {
+          "group": 4,
+          "select": 1,
+          "of": 4
+        },
+        {
+          "group": 5,
+          "select": 1,
+          "of": 3
+        }
+      ],
+      "pool": [
+        {
+          "stat": "Bee Attack",
+          "op": "pct",
+          "min": 0.09,
+          "max": 0.12,
+          "step": 0.01,
+          "bias": [
+            3,
+            1
+          ],
+          "group": 1
+        },
+        {
+          "stat": "Red Bee Attack",
+          "op": "add",
+          "min": 1,
+          "max": 1,
+          "group": 1,
+          "oneColorAtRandom": true
+        },
+        {
+          "stat": "Colorless Bee Attack",
+          "op": "add",
+          "min": 1,
+          "max": 1,
+          "group": 1,
+          "oneColorAtRandom": true
+        },
+        {
+          "stat": "Blue Bee Attack",
+          "op": "add",
+          "min": 1,
+          "max": 1,
+          "group": 1,
+          "oneColorAtRandom": true
+        },
+        {
+          "stat": "White Pollen",
+          "op": "pct",
+          "min": 0.2,
+          "max": 0.25,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Red Pollen",
+          "op": "pct",
+          "min": 0.2,
+          "max": 0.25,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Blue Pollen",
+          "op": "pct",
+          "min": 0.2,
+          "max": 0.25,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "min": 0.03,
+          "max": 0.05,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Bubble Pollen",
+          "op": "pct",
+          "min": 0.2,
+          "max": 0.25,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Flame Pollen",
+          "op": "pct",
+          "min": 0.2,
+          "max": 0.25,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Bee Gather Pollen",
+          "op": "pct",
+          "min": 0.2,
+          "max": 0.25,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Mark Pollen",
+          "op": "pct",
+          "min": 0.1,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Event Bee Pollen",
+          "op": "pct",
+          "min": 0.1,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Super-Crit Power",
+          "op": "pct",
+          "min": 0.1,
+          "max": 0.15,
+          "step": 0.01,
+          "group": 4
+        },
+        {
+          "stat": "Honey From Tokens",
+          "op": "pct",
+          "min": 0.25,
+          "max": 0.5,
+          "step": 0.01,
+          "group": 4
+        },
+        {
+          "stat": "Nectar",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.05,
+          "group": 4
+        },
+        {
+          "stat": "Ability Token Lifespan",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.05,
+          "group": 4
+        },
+        {
+          "stat": "Instant White Conversion",
+          "op": "pct",
+          "min": 0.04,
+          "max": 0.05,
+          "step": 0.01,
+          "group": 5
+        },
+        {
+          "stat": "Instant Red Conversion",
+          "op": "pct",
+          "min": 0.04,
+          "max": 0.05,
+          "step": 0.01,
+          "group": 5
+        },
+        {
+          "stat": "Instant Blue Conversion",
+          "op": "pct",
+          "min": 0.04,
+          "max": 0.05,
+          "step": 0.01,
+          "group": 5
+        }
+      ],
+      "passiveCount": {
+        "min": 0,
+        "max": 0,
+        "chance": 0
+      },
+      "passives": [],
+      "rules": "One amulet per type; all types worn together. A new roll replaces the old one only if accepted. Each group picks its stats without repeats (groups with 'select' n). A picked stat with 'chance' < 1 may then be dropped. Stat strength is rolled with a bias toward a value that rises with amulet quality; the min-max range is the same at every quality. Bee Attack group on Gold+: either a percent Bee Attack or a flat attack for ONE of Red/Colorless/Blue. Amulets rolled before 2024-05 keep old values.",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Cog_Amulet",
+        "https://bee-swarm-simulator.fandom.com/wiki/Module:Amulet_Stats/data"
+      ],
+      "conf": "high"
+    },
+    {
+      "id": "cog_supreme",
+      "name": "Supreme Cog Amulet",
+      "slot": "cog",
+      "tier": "Supreme",
+      "unlock": "round 25",
+      "quality": "linear with total cogs collected in the run, max 1000",
+      "guaranteed": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "min": 200000,
+          "max": 250000,
+          "step": 5000
+        }
+      ],
+      "rollCount": {
+        "min": 5,
+        "max": 5
+      },
+      "groups": [
+        {
+          "group": 1,
+          "select": 1,
+          "of": 2
+        },
+        {
+          "group": 2,
+          "select": 1,
+          "of": 4
+        },
+        {
+          "group": 3,
+          "select": 1,
+          "of": 5
+        },
+        {
+          "group": 4,
+          "select": 1,
+          "of": 4
+        },
+        {
+          "group": 5,
+          "select": 1,
+          "of": 3
+        }
+      ],
+      "pool": [
+        {
+          "stat": "Bee Attack",
+          "op": "pct",
+          "min": 0.1,
+          "max": 0.15,
+          "step": 0.01,
+          "bias": [
+            3,
+            1
+          ],
+          "group": 1
+        },
+        {
+          "stat": "Red Bee Attack",
+          "op": "add",
+          "min": 1,
+          "max": 2,
+          "step": 1,
+          "group": 1,
+          "oneColorAtRandom": true
+        },
+        {
+          "stat": "Colorless Bee Attack",
+          "op": "add",
+          "min": 1,
+          "max": 2,
+          "step": 1,
+          "group": 1,
+          "oneColorAtRandom": true
+        },
+        {
+          "stat": "Blue Bee Attack",
+          "op": "add",
+          "min": 1,
+          "max": 2,
+          "step": 1,
+          "group": 1,
+          "oneColorAtRandom": true
+        },
+        {
+          "stat": "White Pollen",
+          "op": "pct",
+          "min": 0.25,
+          "max": 0.3,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Red Pollen",
+          "op": "pct",
+          "min": 0.25,
+          "max": 0.3,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Blue Pollen",
+          "op": "pct",
+          "min": 0.25,
+          "max": 0.3,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "min": 0.06,
+          "max": 0.1,
+          "step": 0.01,
+          "group": 2
+        },
+        {
+          "stat": "Bubble Pollen",
+          "op": "pct",
+          "min": 0.25,
+          "max": 0.3,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Flame Pollen",
+          "op": "pct",
+          "min": 0.25,
+          "max": 0.3,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Bee Gather Pollen",
+          "op": "pct",
+          "min": 0.25,
+          "max": 0.3,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Mark Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.2,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Event Bee Pollen",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.2,
+          "step": 0.01,
+          "group": 3
+        },
+        {
+          "stat": "Super-Crit Power",
+          "op": "pct",
+          "min": 0.15,
+          "max": 0.25,
+          "step": 0.01,
+          "group": 4
+        },
+        {
+          "stat": "Honey From Tokens",
+          "op": "pct",
+          "min": 0.5,
+          "max": 0.75,
+          "step": 0.01,
+          "group": 4
+        },
+        {
+          "stat": "Nectar",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.05,
+          "group": 4
+        },
+        {
+          "stat": "Ability Token Lifespan",
+          "op": "pct",
+          "min": 0.05,
+          "max": 0.1,
+          "step": 0.01,
+          "group": 4
+        },
+        {
+          "stat": "Instant White Conversion",
+          "op": "pct",
+          "min": 0.04,
+          "max": 0.05,
+          "step": 0.01,
+          "group": 5
+        },
+        {
+          "stat": "Instant Red Conversion",
+          "op": "pct",
+          "min": 0.04,
+          "max": 0.05,
+          "step": 0.01,
+          "group": 5
+        },
+        {
+          "stat": "Instant Blue Conversion",
+          "op": "pct",
+          "min": 0.04,
+          "max": 0.05,
+          "step": 0.01,
+          "group": 5
+        }
+      ],
+      "passiveCount": {
+        "min": 0,
+        "max": 0,
+        "chance": 0
+      },
+      "passives": [],
+      "rules": "One amulet per type; all types worn together. A new roll replaces the old one only if accepted. Each group picks its stats without repeats (groups with 'select' n). A picked stat with 'chance' < 1 may then be dropped. Stat strength is rolled with a bias toward a value that rises with amulet quality; the min-max range is the same at every quality. Bee Attack group on Gold+: either a percent Bee Attack or a flat attack for ONE of Red/Colorless/Blue. Amulets rolled before 2024-05 keep old values.",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Cog_Amulet",
+        "https://bee-swarm-simulator.fandom.com/wiki/Module:Amulet_Stats/data"
+      ],
+      "conf": "high"
+    }
+  ],
+  "starPassives": [
+    {
+      "name": "Pop Star",
+      "tiers": [
+        "Supreme"
+      ],
+      "trigger": "every 30th Boost token collected",
+      "cooldownSeconds": 60,
+      "durationSeconds": 45,
+      "permanent": [
+        {
+          "stat": "Blue Field Capacity",
+          "op": "mul",
+          "value": 1.25
+        }
+      ],
+      "active": [
+        {
+          "stat": "Instant Blue Conversion",
+          "op": "pct",
+          "value": 0.1
+        },
+        {
+          "stat": "Blue Pollen",
+          "op": "mul",
+          "min": 2.0,
+          "max": 4.5,
+          "perStack": true,
+          "maxStacks": 250,
+          "formula": "2 + 0.01*bubblesPopped, cap 4.5"
+        }
+      ],
+      "bubbleBloat": {
+        "effects": [
+          {
+            "stat": "Blue Field Capacity",
+            "op": "mul",
+            "min": 1,
+            "max": 6
+          },
+          {
+            "stat": "Convert Rate At Hive",
+            "op": "mul",
+            "min": 1,
+            "max": 6
+          }
+        ],
+        "grantedOnActivationSeconds": 120,
+        "secondsPerBubble": {
+          "own": 4,
+          "golden": 6,
+          "otherPlayers": 1
+        },
+        "maxDurationSeconds": 9000,
+        "scalingFormula": null,
+        "note": "how the multiplier climbs from x1 to x6 is not documented"
+      },
+      "onEnd": "spawns bubbles over the field; count grows with bubbles popped (formula unknown)",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Passive_Abilities",
+        "https://bee-swarm-simulator.fandom.com/wiki/Buffs_%26_Debuffs",
+        "https://bee-swarm-simulator.fandom.com/wiki/Updates"
+      ],
+      "conf": "medium"
+    },
+    {
+      "name": "Scorching Star",
+      "tiers": [
+        "Supreme"
+      ],
+      "trigger": "every 30th Boost token collected (any colour since 2024-05; Buffs page still says red)",
+      "cooldownSeconds": 60,
+      "durationSeconds": 45,
+      "permanent": [
+        {
+          "stat": "Red Field Capacity",
+          "op": "mul",
+          "value": 1.25
+        }
+      ],
+      "active": [
+        {
+          "stat": "Instant Flame Conversion",
+          "op": "pct",
+          "value": 0.5
+        },
+        {
+          "stat": "Red Pollen",
+          "op": "mul",
+          "min": 2,
+          "max": 5,
+          "perStack": true,
+          "maxStacks": 250,
+          "formula": "2 + 0.012*stacks (linear assumed)"
+        },
+        {
+          "stat": "Convert Rate",
+          "op": "mul",
+          "min": 2,
+          "max": 5,
+          "perStack": true,
+          "maxStacks": 250
+        },
+        {
+          "stat": "Conversion Links",
+          "op": "add",
+          "min": 5,
+          "max": 30,
+          "perStack": true,
+          "maxStacks": 250
+        }
+      ],
+      "stacks": "gained while standing near flames; rate unknown",
+      "onEnd": "converts all pollen in the bag to honey",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Passive_Abilities",
+        "https://bee-swarm-simulator.fandom.com/wiki/Buffs_%26_Debuffs",
+        "https://bee-swarm-simulator.fandom.com/wiki/Updates"
+      ],
+      "conf": "medium"
+    },
+    {
+      "name": "Gummy Star",
+      "tiers": [
+        "Supreme"
+      ],
+      "trigger": "2% chance per Gumdrops use, guaranteed on 75th use after cooldown",
+      "cooldownSeconds": 60,
+      "durationSeconds": 45,
+      "permanent": [
+        {
+          "stat": "White Field Capacity",
+          "op": "mul",
+          "value": 1.25
+        }
+      ],
+      "active": [
+        {
+          "stat": "Instant White Conversion",
+          "op": "pct",
+          "value": 0.1
+        },
+        {
+          "stat": "Goo Conversion",
+          "op": "pct",
+          "value": 0.1
+        },
+        {
+          "stat": "White Pollen",
+          "op": "mul",
+          "min": 1,
+          "max": 2,
+          "cond": "grows with goo collected"
+        },
+        {
+          "stat": "Goo",
+          "op": "mul",
+          "min": 1,
+          "max": 2,
+          "cond": "grows with goo collected"
+        }
+      ],
+      "stacks": "grows with goo collected; goo needed for max unknown",
+      "onEnd": "honey tokens worth (1.5% * gifted colorless bee types) of goo collected, plus Gumdrops tokens scaling with goo",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Passive_Abilities",
+        "https://bee-swarm-simulator.fandom.com/wiki/Buffs_%26_Debuffs"
+      ],
+      "conf": "medium",
+      "note": "Buffs page lists x2 White Pollen / x2 Goo as max; its 'base' column omits them, so starting value x1 is inferred"
+    },
+    {
+      "name": "Guiding Star",
+      "tiers": [
+        "Diamond",
+        "Supreme"
+      ],
+      "trigger": "every 250th Boost token",
+      "cooldownSeconds": 300,
+      "durationSeconds": 600,
+      "permanent": [
+        {
+          "stat": "Capacity",
+          "op": "mul",
+          "value": 1.25
+        }
+      ],
+      "active": [
+        {
+          "stat": "Pollen",
+          "op": "mul",
+          "value": 2.5,
+          "cond": "summoner, in the star's field"
+        },
+        {
+          "stat": "Convert Rate",
+          "op": "mul",
+          "value": 2.5,
+          "cond": "summoner, in the star's field"
+        },
+        {
+          "stat": "Capacity",
+          "op": "mul",
+          "value": 2.5,
+          "cond": "summoner, in the star's field"
+        }
+      ],
+      "otherPlayers": [
+        {
+          "stat": "Pollen",
+          "op": "mul",
+          "value": 1.25
+        },
+        {
+          "stat": "Convert Rate",
+          "op": "mul",
+          "value": 1.25
+        },
+        {
+          "stat": "Capacity",
+          "op": "mul",
+          "value": 1.25
+        }
+      ],
+      "fieldChoice": "one of your 5 least-collected fields; n-th least has probability (6-n)/15",
+      "extra": "pollinates 15 + 1 per gifted bee type flowers every 15 s",
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Passive_Abilities",
+        "https://bee-swarm-simulator.fandom.com/wiki/Buffs_%26_Debuffs",
+        "https://bee-swarm-simulator.fandom.com/wiki/Updates"
+      ],
+      "conf": "high"
+    },
+    {
+      "name": "Star Shower",
+      "tiers": [
+        "Diamond",
+        "Supreme"
+      ],
+      "trigger": "every 40th Boost or Mark token",
+      "cooldownSeconds": 30,
+      "durationSeconds": null,
+      "permanent": [
+        {
+          "stat": "Capacity",
+          "op": "mul",
+          "value": 1.25
+        }
+      ],
+      "active": [],
+      "stars": {
+        "count": 10,
+        "flowersPerStar": 5,
+        "pollenCollected": "30 * (1 + 0.5*giftedBeeTypes), instantly converted",
+        "onCatchInstantConvert": "1000000 + convertTotal*(2 + fieldBoostStacks)",
+        "onCatchBuff": {
+          "name": "Inspire",
+          "effects": [
+            {
+              "stat": "Pollen",
+              "op": "mul",
+              "formula": "1 + stacks",
+              "maxStacks": 50
+            }
+          ],
+          "durationSeconds": 5
+        },
+        "note": "catches count toward Coconut Canister's Inspire Coconuts"
+      },
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Passive_Abilities",
+        "https://bee-swarm-simulator.fandom.com/wiki/Buffs_%26_Debuffs",
+        "https://bee-swarm-simulator.fandom.com/wiki/Updates"
+      ],
+      "conf": "medium"
+    },
+    {
+      "name": "Star Saw",
+      "tiers": [
+        "Supreme"
+      ],
+      "trigger": "use 3 Stingers (3rd is refunded)",
+      "cooldownSeconds": null,
+      "durationSeconds": 30,
+      "permanent": [],
+      "active": [],
+      "mechanics": {
+        "ticksPerSecond": 10,
+        "flowersPerTick": 5,
+        "pollenPerTick": "3 + 0.5 per 100 Total Attack",
+        "instantConversion": "converts what it gathers, plus an equal extra amount",
+        "mobDamage": "15% of Total Attack",
+        "accuracy": "average bee level of hive",
+        "other": "collects tokens, pops bubbles"
+      },
+      "src": [
+        "https://bee-swarm-simulator.fandom.com/wiki/Passive_Abilities"
+      ],
+      "conf": "medium"
+    }
+  ],
+  "doublePassive": {
+    "name": "Double-passive Supreme Star Amulet",
+    "amuletId": "star_supreme",
+    "note": "Not a separate item and only the Supreme tier has it: a Supreme Star Amulet with 2 passives. 1/50 (2%) on a normal 10B roll, guaranteed for 500B. Still 5 stat lines and x2.5 Capacity.",
+    "distinctPassives": "assumed two different ones (15 pairs)",
+    "conf": "high"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "hives": [
+    {
+      "file": "Recommended - Blue with combos (55x).hive.json",
+      "name": "Blue with combos (55x)",
+      "kind": "Recommended",
+      "colour": "Blue",
+      "about": "Level 20, end game, 55x blessing, five combos"
+    },
+    {
+      "file": "Guide - Post-SSA Blue.hive.json",
+      "name": "Post-SSA Blue",
+      "kind": "Guide",
+      "colour": "Blue",
+      "about": "Level 12, early game, 30x blessing"
+    },
+    {
+      "file": "Guide - Early Blue (Mid Blue).hive.json",
+      "name": "Early Blue (Mid Blue)",
+      "kind": "Guide",
+      "colour": "Blue",
+      "about": "Level 15, early game, 30x blessing"
+    },
+    {
+      "file": "Guide - Baseline Blue (bare minimum).hive.json",
+      "name": "Baseline Blue (bare minimum)",
+      "kind": "Guide",
+      "colour": "Blue",
+      "about": "The least that works, 10 slots still free, 40x blessing"
+    },
+    {
+      "file": "Guide - Transition Blue.hive.json",
+      "name": "Transition Blue",
+      "kind": "Guide",
+      "colour": "Blue",
+      "about": "Level 16, mid game, 40x blessing"
+    },
+    {
+      "file": "Guide - Transition Blue lvl 16.hive.json",
+      "name": "Transition Blue lvl 16",
+      "kind": "Guide",
+      "colour": "Blue",
+      "about": "Level 16, mid game, other beequips, 40x blessing"
+    },
+    {
+      "file": "Guide - Early Diamond Comp lvl 17.hive.json",
+      "name": "Early Diamond Comp lvl 17",
+      "kind": "Guide",
+      "colour": "Blue",
+      "about": "Level 17, mid game, 50x blessing"
+    },
+    {
+      "file": "Guide - Semi Diamond Comp (80x- Blue).hive.json",
+      "name": "Semi Diamond Comp (80x- Blue)",
+      "kind": "Guide",
+      "colour": "Blue",
+      "about": "Level 18 to 19, late game, 55x blessing"
+    },
+    {
+      "file": "Guide - Full Diamond Comp (80x+ Blue).hive.json",
+      "name": "Full Diamond Comp (80x+ Blue)",
+      "kind": "Guide",
+      "colour": "Blue",
+      "about": "Level 18 to 19, late game, 85x blessing"
+    },
+    {
+      "file": "Guide - 80x+ Blue (level 20).hive.json",
+      "name": "80x+ Blue (level 20)",
+      "kind": "Guide",
+      "colour": "Blue",
+      "about": "Level 20, best mutations, 98x blessing"
+    },
+    {
+      "file": "Guide - Blessing Boost Blue.hive.json",
+      "name": "Blessing Boost Blue",
+      "kind": "Guide",
+      "colour": "Blue",
+      "about": "Boosted field, boost gear, 55x blessing"
+    },
+    {
+      "file": "Guide - Blessing Boost with combos (Dec 25 2026).hive.json",
+      "name": "Blessing Boost with combos (Dec 25 2026)",
+      "kind": "Guide",
+      "colour": "Blue",
+      "about": "Boosted field, five combos, 55x blessing"
+    },
+    {
+      "file": "Guide - Honeyday Blue (4x macroing).hive.json",
+      "name": "Honeyday Blue (4x macroing)",
+      "kind": "Guide",
+      "colour": "Blue",
+      "about": "Honeyday with a boosted field, 98x blessing"
+    },
+    {
+      "file": "Guide - Perfect Blue macro hive.hive.json",
+      "name": "Perfect Blue macro hive",
+      "kind": "Guide",
+      "colour": "Blue",
+      "about": "Level 22 to 23, end game, 98x blessing"
+    },
+    {
+      "file": "Guide - Perfect Blue Honeyday hive.hive.json",
+      "name": "Perfect Blue Honeyday hive",
+      "kind": "Guide",
+      "colour": "Blue",
+      "about": "End game, Honeyday, 98x blessing"
+    }
+  ],
+  "earlier": [
+    "03DC265499DDD99D8D0F2ADF6EBCA8C4BAC8B7497340D8BBDA52802A5A40CBFA",
+    "0A9CFD6C3110E2D832CF57FD20E70E15363AFB7E98857C4F11B0957CBE1380CF",
+    "228331A573375390948A75C1BEF52256FCEFBC2EAD80006D3C030A53B17F7210",
+    "4AB9A98F5197048F61CC2AA906B5D2B0D2576CDEB1413089A00387FB7889B9F0",
+    "4D3B003011D84B202479F470DDCBAB314140DE0F21C484F19BDD55C2AB460A35",
+    "59C0020B3CDF9F065D20E0DDFB522D3C5767330D1999F27D11AD2A9DD4794DB1",
+    "5DE77A77C6CC786D5B57507E4C81583E6F98DFEF4094F6C6FF656B81886C63F0",
+    "5E56D13084DED7FA2DC4089CE5EC814814E4F9C184500CB464BF69D07B6A566C",
+    "64FA4963D6E7611D53BFC62D036E777BE0FFFB82BCD6ABDFCBBF8DF7F4646021",
+    "7A1D53EAEF7D9003DA9881853197BC0A24A7C78F0986018DAEAA5511C67835B6",
+    "80E93E32E78F17595D82B9A81A0C9DAD3ABAE22D5D756137884D7A5BB4471455",
+    "918B8C99F7FF8D52D76209E47D5AE23F3C9462D21DF95C7D7765647209BA0144",
+    "A511413FC6A33277A20DB2FDBE8A0F63FE0E08F7C9A32FC035D94BD81940D3F6",
+    "AFB3A066B2F6FB49F765886FF7DAF2B466CC5E1A3D8DA8A48464DB032A62B4EC",
+    "C9774B2C6B15B69E5CE693D7AD14AC7DBC71BFABC2316A6983CE92955FBC58EC",
+    "D2A395CFDE086A30C0B0683E7EA8B6D9B4B73CD29553B609DDF08BF7E25E38CA",
+    "DC238CC71B2A0C7E134897C763286F59310EAEA06775E4CBF7FD70C1AFD105A2"
+  ]
+}

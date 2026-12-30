@@ -1,0 +1,2556 @@
+{
+  "collectors": [
+    {
+      "id": "scooper",
+      "name": "Scooper",
+      "type": "collector",
+      "effects": [],
+      "passive": null,
+      "cost": "Free (starter), Noob Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Scooper",
+      "tool": {
+        "power": 2,
+        "patternOrArea": {
+          "pattern": "Line",
+          "patches": 2
+        },
+        "swingSeconds": 0.8,
+        "collects": {
+          "white": 2,
+          "red": 2,
+          "blue": 2
+        }
+      },
+      "conf": "high"
+    },
+    {
+      "id": "rake",
+      "name": "Rake",
+      "type": "collector",
+      "effects": [],
+      "passive": null,
+      "cost": "800 Honey, Noob Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Rake",
+      "tool": {
+        "power": 2,
+        "patternOrArea": {
+          "pattern": "Line",
+          "patches": 3
+        },
+        "swingSeconds": 0.7,
+        "collects": {
+          "white": 2,
+          "red": 2,
+          "blue": 2
+        }
+      },
+      "conf": "high"
+    },
+    {
+      "id": "clippers",
+      "name": "Clippers",
+      "type": "collector",
+      "effects": [],
+      "passive": null,
+      "cost": "2,200 Honey, Noob Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Clippers",
+      "tool": {
+        "power": 9,
+        "patternOrArea": {
+          "pattern": "Single",
+          "patches": 1
+        },
+        "swingSeconds": 0.6,
+        "collects": {
+          "white": 9,
+          "red": 9,
+          "blue": 9
+        }
+      },
+      "conf": "high"
+    },
+    {
+      "id": "magnet",
+      "name": "Magnet",
+      "type": "collector",
+      "effects": [],
+      "passive": null,
+      "cost": "5,500 Honey, Noob Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Magnet",
+      "tool": {
+        "power": 2,
+        "patternOrArea": {
+          "pattern": "Surround",
+          "patches": 9
+        },
+        "swingSeconds": 0.8,
+        "collects": {
+          "white": 2,
+          "red": 2,
+          "blue": 2
+        }
+      },
+      "conf": "high"
+    },
+    {
+      "id": "vacuum",
+      "name": "Vacuum",
+      "type": "collector",
+      "effects": [],
+      "passive": null,
+      "cost": "14,000 Honey, Noob Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Vacuum",
+      "tool": {
+        "power": 2,
+        "patternOrArea": {
+          "pattern": "Surround",
+          "patches": 13
+        },
+        "swingSeconds": 0.8,
+        "collects": {
+          "white": 2,
+          "red": 2,
+          "blue": 2
+        }
+      },
+      "conf": "high"
+    },
+    {
+      "id": "super-scooper",
+      "name": "Super-Scooper",
+      "type": "collector",
+      "effects": [],
+      "passive": null,
+      "cost": "40,000 Honey, Pro Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Super-Scooper",
+      "tool": {
+        "power": 4,
+        "patternOrArea": {
+          "pattern": "Line",
+          "patches": 5
+        },
+        "swingSeconds": 0.5,
+        "collects": {
+          "white": 4,
+          "red": 4,
+          "blue": 4
+        }
+      },
+      "conf": "high"
+    },
+    {
+      "id": "pulsar",
+      "name": "Pulsar",
+      "type": "collector",
+      "effects": [],
+      "passive": null,
+      "cost": "125,000 Honey, Pro Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Pulsar",
+      "tool": {
+        "power": 2,
+        "patternOrArea": {
+          "pattern": "Surround",
+          "patches": 29
+        },
+        "swingSeconds": 1.0,
+        "collects": {
+          "white": 2,
+          "red": 2,
+          "blue": 2
+        }
+      },
+      "conf": "high"
+    },
+    {
+      "id": "electro-magnet",
+      "name": "Electro-Magnet",
+      "type": "collector",
+      "effects": [],
+      "passive": null,
+      "cost": "300,000 Honey, Pro Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Electro-Magnet",
+      "tool": {
+        "power": 4,
+        "patternOrArea": {
+          "pattern": "Surround",
+          "patches": 9
+        },
+        "swingSeconds": 0.5,
+        "collects": {
+          "white": 4,
+          "red": 4,
+          "blue": 4
+        }
+      },
+      "conf": "high"
+    },
+    {
+      "id": "scissors",
+      "name": "Scissors",
+      "type": "collector",
+      "effects": [],
+      "passive": null,
+      "cost": "850,000 Honey, Pro Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Scissors",
+      "tool": {
+        "power": 30,
+        "patternOrArea": {
+          "pattern": "Single (digs the whole flower)",
+          "patches": 1
+        },
+        "swingSeconds": 0.5,
+        "collects": {
+          "white": 30,
+          "red": 30,
+          "blue": 30
+        },
+        "note": "Takes all pollen in the patch; 30 is the max (single flower 30 ... star 90)."
+      },
+      "conf": "high"
+    },
+    {
+      "id": "honey-dipper",
+      "name": "Honey Dipper",
+      "type": "collector",
+      "effects": [],
+      "passive": null,
+      "cost": "1,500,000 Honey, Pro Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Honey_Dipper",
+      "tool": {
+        "power": 2,
+        "patternOrArea": {
+          "pattern": "Surround",
+          "patches": 49
+        },
+        "swingSeconds": 0.9,
+        "collects": {
+          "white": 2,
+          "red": 2,
+          "blue": 2
+        }
+      },
+      "conf": "high"
+    },
+    {
+      "id": "bubble-wand",
+      "name": "Bubble Wand",
+      "type": "collector",
+      "effects": [],
+      "passive": "Every 10th swing spawns a bubble somewhere in the field. x2 pollen from blue flowers (tool only).",
+      "cost": "3,500,000 Honey, Blue HQ",
+      "uncounted": "the bubble every 10th swing",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Bubble_Wand",
+      "tool": {
+        "power": 6,
+        "patternOrArea": {
+          "pattern": "Ring",
+          "patches": 16
+        },
+        "swingSeconds": 0.8,
+        "collects": {
+          "white": 6,
+          "red": 6,
+          "blue": 12
+        }
+      },
+      "conf": "high"
+    },
+    {
+      "id": "scythe",
+      "name": "Scythe",
+      "type": "collector",
+      "effects": [],
+      "passive": "Every 20th swing spawns a flame. x2 pollen from red flowers (tool only).",
+      "cost": "3,500,000 Honey, Red HQ",
+      "uncounted": "the flame every 20th swing",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Scythe",
+      "tool": {
+        "power": 7,
+        "patternOrArea": {
+          "pattern": "Line",
+          "patches": 7
+        },
+        "swingSeconds": 0.47,
+        "collects": {
+          "white": 7,
+          "red": 14,
+          "blue": 7
+        }
+      },
+      "conf": "high"
+    },
+    {
+      "id": "sticker-seeker",
+      "name": "Sticker-Seeker",
+      "type": "collector",
+      "effects": [],
+      "passive": "Can dig up Stickers and find Seeker-Stickers; unlocks the Sticker-Seeker quest machine.",
+      "cost": "7,000,000 Honey, 1 Glue, 1 Oil, 5 Soft Wax, 5 Neonberry, 10 Micro-Converter, Hub Field Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Sticker-Seeker",
+      "tool": {
+        "power": 10,
+        "patternOrArea": {
+          "pattern": "Diamond",
+          "patches": 13
+        },
+        "swingSeconds": 1.0,
+        "collects": {
+          "white": 10,
+          "red": 10,
+          "blue": 10
+        }
+      },
+      "conf": "high"
+    },
+    {
+      "id": "golden-rake",
+      "name": "Golden Rake",
+      "type": "collector",
+      "effects": [],
+      "passive": "Every 5th swing is supercharged (4 lines of 12 patches). Wiki rate: 149.333/s plain, 238.933/s with supercharge (implies an average of 25.6 patches per swing).",
+      "cost": "20,000,000 Honey, Mountain Top Shop",
+      "uncounted": "the larger 5th swing",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Golden_Rake",
+      "tool": {
+        "power": 7,
+        "patternOrArea": {
+          "pattern": "4 lines of 4 patches; every 5th swing 4 lines of 12",
+          "patches": 16
+        },
+        "swingSeconds": 0.75,
+        "collects": {
+          "white": 7,
+          "red": 7,
+          "blue": 7
+        }
+      },
+      "conf": "high"
+    },
+    {
+      "id": "spark-staff",
+      "name": "Spark Staff",
+      "type": "collector",
+      "effects": [],
+      "passive": "Collects all pollen from the 3 fullest nearby flowers, +20% (tool only). Max 216/s on single flowers, 648/s on star flowers.",
+      "cost": "60,000,000 Honey, Mountain Top Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Spark_Staff",
+      "tool": {
+        "power": 30,
+        "patternOrArea": {
+          "pattern": "3 fullest nearby flowers",
+          "patches": 3
+        },
+        "swingSeconds": 0.5,
+        "collects": {
+          "white": 36,
+          "red": 36,
+          "blue": 36
+        },
+        "note": "collects = max per patch including x1.2."
+      },
+      "conf": "high"
+    },
+    {
+      "id": "porcelain-dipper",
+      "name": "Porcelain Dipper",
+      "type": "collector",
+      "effects": [],
+      "passive": "x1.5 white pollen (tool only). Every 10th swing summons a giant dipper and a pillar of light collecting from 29 flowers (5x5 around the player + 4 flowers 3 tiles out). Pillar amount per flower not documented.",
+      "cost": "150,000,000 Honey, Mountain Top Shop",
+      "uncounted": "the pillar of light",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Porcelain_Dipper",
+      "tool": {
+        "power": 3,
+        "patternOrArea": {
+          "pattern": "Surround",
+          "patches": 49
+        },
+        "swingSeconds": 0.7,
+        "collects": {
+          "white": 4.5,
+          "red": 3,
+          "blue": 3
+        }
+      },
+      "conf": "high"
+    },
+    {
+      "id": "petal-wand",
+      "name": "Petal Wand",
+      "type": "collector",
+      "effects": [],
+      "passive": "x2 (+100%) pollen from this tool. Every 3rd swing fires a Petal Shuriken: each bee it hits instantly converts 10,000 + 6% of its Convert Amount, + another 6% of Convert Amount per Field Boost stack of the current field. Shurikens pop bubbles and fuzz bombs; a bloom hit spawns a petal and takes 20% remaining HP + 5% max HP.",
+      "cost": "1,500,000,000 Honey, 1 Spirit Petal, 10 Star Jelly, 25 Glitter, 75 Enzymes, Petal Shop",
+      "uncounted": "Petal Shurikens",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Petal_Wand",
+      "tool": {
+        "power": 6,
+        "patternOrArea": {
+          "pattern": "Flower",
+          "patches": 37
+        },
+        "swingSeconds": 0.7,
+        "collects": {
+          "white": 12,
+          "red": 12,
+          "blue": 12
+        },
+        "note": "Average 634.29 pollen/s."
+      },
+      "conf": "high"
+    },
+    {
+      "id": "tide-popper",
+      "name": "Tide Popper",
+      "type": "collector",
+      "effects": [],
+      "passive": "Every 3rd swing releases a water wave that collects pollen, pops bubbles and makes hit bees convert (bee conversion scales with Field Boost stacks). Each of your bubbles popped gives 1 Tide Power stack (gold bubble 2): faster swings (x1.01 up to x2.5 at 500) and stronger waves. From 495 stacks every swing sends a large wave. At 500 stacks: Tidal Surge for 10s (swing speed x2.5 decaying to x1.5, every swing a large wave; popping bubbles extends it). A Surge grants 1 min Tide Blessing. A tidal wave hitting your Balloon makes it convert up to 8% of Convert Total into Honey Tokens worth x2.5 (no Token Link); golden balloon also +Tide Blessing time. Tide Blessing stacks up to 4h.",
+      "cost": "2,500,000,000,000 Honey, 1,500 Blue Extract, 150 Stinger, 150 Tropical Drink, 75 Swirled Wax, 50 Super Smoothie, 3 Comforting Vial; needs 250 Gifted Bucko Bee quests, Blue HQ",
+      "uncounted": "its water waves and a possible ×1.25 Blue Pollen",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Tide_Popper",
+      "tool": {
+        "power": 5,
+        "patternOrArea": {
+          "pattern": "Spike",
+          "patches": 22
+        },
+        "swingSeconds": 1.0,
+        "collects": {
+          "white": 6,
+          "red": 5,
+          "blue": 12.5
+        },
+        "note": "collects values are datamined (Dec 2024): 5 red, 6 white (x1.2), 12.5 blue (x2.5). Wiki infobox also lists 'Special Multiplier: x1.25 Blue Pollen' without saying whether it is a player stat or already inside the 12.5. Range given as 22 (19 in the wiki image)."
+      },
+      "conf": "medium",
+      "unverifiedEffects": [
+        {
+          "stat": "Blue Pollen",
+          "op": "mul",
+          "value": 1.25,
+          "conf": "low",
+          "cond": "wiki infobox special multiplier; may already be part of the tool blue value"
+        }
+      ],
+      "buffs": [
+        {
+          "name": "Tide Blessing",
+          "effects": [
+            {
+              "stat": "Blue Pollen",
+              "op": "mul",
+              "min": 1.01,
+              "max": 1.2
+            },
+            {
+              "stat": "Honey From Tokens",
+              "op": "mul",
+              "min": 1.01,
+              "max": 1.2
+            },
+            {
+              "stat": "Convert Rate At Hive",
+              "op": "mul",
+              "min": 1.01,
+              "max": 1.2
+            },
+            {
+              "stat": "Bee Gather Pollen",
+              "op": "mul",
+              "min": 1.01,
+              "max": 1.2
+            },
+            {
+              "stat": "Tool Pollen",
+              "op": "mul",
+              "min": 1.01,
+              "max": 1.2
+            }
+          ],
+          "cond": "while Tide Blessing lasts (up to 4h, lost on tool switch); stack count for max unknown"
+        },
+        {
+          "name": "Tide Power / Tidal Surge",
+          "effects": [
+            {
+              "stat": "Tool Swing Speed",
+              "op": "mul",
+              "min": 1.01,
+              "max": 2.5
+            }
+          ],
+          "maxStacks": 500,
+          "cond": "with Tide Popper"
+        }
+      ]
+    },
+    {
+      "id": "dark-scythe",
+      "name": "Dark Scythe",
+      "type": "collector",
+      "effects": [],
+      "passive": "Flames hit by the scoop become Dark Flames (lifespan reset, Flame Fuel reapplied). Each Dark Flame = 1 Dark Heat stack: first stack +10% Instant Red Ability Conversion and x1.05 Super-Crit Power, each further +1% and +x0.05, capping at 109% and x6 (100 stacks). Dark Flames deal +50% damage; touching one gives Scorching Star 33% more growth than a normal flame.",
+      "cost": "2,500,000,000,000 Honey, 1,500 Red Extract, 150 Stinger, 100 Hard Wax, 50 Caustic Wax, 50 Super Smoothie, 3 Invigorating Vial; needs 250 Gifted Riley Bee quests, Red HQ",
+      "assumed": "13 pollen from every flower colour",
+      "uncounted": "Dark Flames",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Dark_Scythe",
+      "tool": {
+        "power": 13,
+        "patternOrArea": {
+          "pattern": "Crescent",
+          "patches": "30-36"
+        },
+        "swingSeconds": 0.5,
+        "collects": {
+          "white": 13,
+          "red": 13,
+          "blue": 13
+        },
+        "note": "~871 pollen/s average at ~33.5 patches. No colour multiplier documented (wiki special multiplier \"?\")."
+      },
+      "conf": "medium",
+      "buffs": [
+        {
+          "name": "Dark Heat",
+          "effects": [
+            {
+              "stat": "Super-Crit Power",
+              "op": "mul",
+              "min": 1.05,
+              "max": 6
+            },
+            {
+              "stat": "Instant Red Ability Conversion",
+              "op": "pct",
+              "min": 0.1,
+              "max": 1.09
+            }
+          ],
+          "maxStacks": 100,
+          "cond": "while Dark Flames are active"
+        }
+      ]
+    },
+    {
+      "id": "gummyballer",
+      "name": "Gummyballer",
+      "type": "collector",
+      "effects": [],
+      "passive": "x2.5 pollen (tool). Each swing absorbs goo into Gummyball stacks (12s, max 1000; fresher goo = more) giving up to x1.1 White Pollen. At 1000 stacks, or swinging mid-jump in a field, launches a Gummyball that bounces around the field, leaves goo, collects pollen, grabs tokens and pops bubbles (size/duration scale with stacks). Gummyball Combo (8s, max 1000): +2 per wall, +1 ability token, +3 honey token, +8 mark, +30 precise mark; x1.1 White Pollen and x1.01 up to x11 Goo.",
+      "cost": "10,000,000,000,000 Honey, 1,500 Glue, 2,000 Gumdrops, 50 Caustic Wax, 50 Super Smoothie, 5 Turpentine, 3 Satisfying Vial, Gummy Bear's Lair",
+      "uncounted": "goo and the rolling Gummyball",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Gummyballer",
+      "tool": {
+        "power": 9,
+        "patternOrArea": {
+          "pattern": "Ball",
+          "patches": 29
+        },
+        "swingSeconds": 1.0,
+        "collects": {
+          "white": 22.5,
+          "red": 22.5,
+          "blue": 22.5
+        },
+        "note": "Base collection datamined (652.5 pollen/s)."
+      },
+      "conf": "medium",
+      "buffs": [
+        {
+          "name": "Gummyball",
+          "effects": [
+            {
+              "stat": "White Pollen",
+              "op": "mul",
+              "min": 1.01,
+              "max": 1.1
+            }
+          ],
+          "maxStacks": 1000
+        },
+        {
+          "name": "Gummyball Combo",
+          "effects": [
+            {
+              "stat": "White Pollen",
+              "op": "mul",
+              "value": 1.1
+            },
+            {
+              "stat": "Goo",
+              "op": "mul",
+              "min": 1.01,
+              "max": 11
+            }
+          ],
+          "maxStacks": 1000
+        }
+      ]
+    }
+  ],
+  "bags": [
+    {
+      "id": "pouch",
+      "name": "Pouch",
+      "type": "bag",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 200
+        }
+      ],
+      "passive": null,
+      "cost": "Free, Noob Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Pouch",
+      "conf": "high"
+    },
+    {
+      "id": "jar",
+      "name": "Jar",
+      "type": "bag",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 750
+        }
+      ],
+      "passive": null,
+      "cost": "650 Honey, Noob Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Jar",
+      "conf": "high"
+    },
+    {
+      "id": "backpack",
+      "name": "Backpack",
+      "type": "bag",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 3500
+        }
+      ],
+      "passive": null,
+      "cost": "5,500 Honey, Noob Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Backpack",
+      "conf": "high"
+    },
+    {
+      "id": "canister",
+      "name": "Canister",
+      "type": "bag",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 10000
+        },
+        {
+          "stat": "Convert Rate",
+          "op": "pct",
+          "value": 0.3
+        }
+      ],
+      "passive": null,
+      "cost": "22,000 Honey, Noob Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Canister",
+      "conf": "high"
+    },
+    {
+      "id": "mega-jug",
+      "name": "Mega-Jug",
+      "type": "bag",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 25000
+        },
+        {
+          "stat": "Convert Rate",
+          "op": "pct",
+          "value": 0.4
+        }
+      ],
+      "passive": null,
+      "cost": "50,000 Honey, Pro Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Mega-Jug",
+      "conf": "high"
+    },
+    {
+      "id": "compressor",
+      "name": "Compressor",
+      "type": "bag",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 50000
+        },
+        {
+          "stat": "Convert Rate",
+          "op": "pct",
+          "value": 0.55
+        }
+      ],
+      "passive": null,
+      "cost": "160,000 Honey, Pro Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Compressor",
+      "conf": "high"
+    },
+    {
+      "id": "elite-barrel",
+      "name": "Elite Barrel",
+      "type": "bag",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 125000
+        },
+        {
+          "stat": "Convert Rate",
+          "op": "pct",
+          "value": 0.7
+        }
+      ],
+      "passive": null,
+      "cost": "650,000 Honey, Pro Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Elite_Barrel",
+      "conf": "high"
+    },
+    {
+      "id": "port-o-hive",
+      "name": "Port-O-Hive",
+      "type": "bag",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 250000
+        },
+        {
+          "stat": "Convert Rate",
+          "op": "pct",
+          "value": 1.0
+        },
+        {
+          "stat": "Instant Conversion",
+          "op": "pct",
+          "value": 0.05
+        }
+      ],
+      "passive": null,
+      "cost": "1,250,000 Honey, Pro Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Port-O-Hive",
+      "conf": "high"
+    },
+    {
+      "id": "blue-port-o-hive",
+      "name": "Blue Port-O-Hive",
+      "type": "bag",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 400000
+        },
+        {
+          "stat": "Convert Rate",
+          "op": "pct",
+          "value": 1.5
+        },
+        {
+          "stat": "Convert Rate",
+          "op": "pct",
+          "value": 0.1,
+          "scope": "color:Blue"
+        },
+        {
+          "stat": "Instant Blue Conversion",
+          "op": "pct",
+          "value": 0.1
+        },
+        {
+          "stat": "Blue Pollen",
+          "op": "pct",
+          "value": 0.1
+        }
+      ],
+      "passive": null,
+      "cost": "12,500,000 Honey, 2 Blue Extract, 2 Soft Wax, Blue HQ",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Blue_Port-O-Hive",
+      "conf": "high"
+    },
+    {
+      "id": "red-port-o-hive",
+      "name": "Red Port-O-Hive",
+      "type": "bag",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 400000
+        },
+        {
+          "stat": "Convert Rate",
+          "op": "pct",
+          "value": 1.5
+        },
+        {
+          "stat": "Convert Rate",
+          "op": "pct",
+          "value": 0.1,
+          "scope": "color:Red"
+        },
+        {
+          "stat": "Instant Red Conversion",
+          "op": "pct",
+          "value": 0.1
+        },
+        {
+          "stat": "Red Pollen",
+          "op": "pct",
+          "value": 0.1
+        }
+      ],
+      "passive": null,
+      "cost": "12,500,000 Honey, 2 Red Extract, 2 Soft Wax, Red HQ",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Red_Port-O-Hive",
+      "conf": "high"
+    },
+    {
+      "id": "porcelain-port-o-hive",
+      "name": "Porcelain Port-O-Hive",
+      "type": "bag",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 600000
+        },
+        {
+          "stat": "Convert Rate",
+          "op": "pct",
+          "value": 2.5
+        },
+        {
+          "stat": "Convert Rate At Hive",
+          "op": "mul",
+          "value": 1.25
+        },
+        {
+          "stat": "Instant Conversion",
+          "op": "pct",
+          "value": 0.1
+        },
+        {
+          "stat": "White Pollen",
+          "op": "pct",
+          "value": 0.5
+        }
+      ],
+      "passive": null,
+      "cost": "250,000,000 Honey, 3 Glitter, 3 Soft Wax, 10 Moon Charm, Mountain Top Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Porcelain_Port-O-Hive",
+      "conf": "high"
+    },
+    {
+      "id": "coconut-canister",
+      "name": "Coconut Canister",
+      "type": "bag",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 1000000
+        },
+        {
+          "stat": "Coconut Field Capacity",
+          "op": "mul",
+          "value": 1.25,
+          "conf": "medium"
+        },
+        {
+          "stat": "Convert Rate",
+          "op": "pct",
+          "value": 4.0
+        },
+        {
+          "stat": "Convert Rate At Hive",
+          "op": "mul",
+          "value": 1.5
+        },
+        {
+          "stat": "Instant Conversion",
+          "op": "pct",
+          "value": 0.1
+        },
+        {
+          "stat": "Instant White Conversion",
+          "op": "pct",
+          "value": 0.1
+        },
+        {
+          "stat": "White Pollen",
+          "op": "pct",
+          "value": 1.0
+        }
+      ],
+      "passive": "Emergency Coconut Shield: on direct mob damage, 5 falling coconuts and for 10s +100% Defense and x1.25 Bee Attack (5 min cooldown). Inspire Coconuts: every 5th Inspire stack (Inspire token, Star Shower star or Beesmas Light) summons 5 falling coconuts.",
+      "cost": "25,000,000,000 Honey, 150 Tropical Drink, 250 Coconut, 150 Red Extract, 150 Blue Extract, 2 Refreshing Vial, Coconut Cave",
+      "uncounted": "falling coconuts",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Coconut_Canister",
+      "buffs": [
+        {
+          "name": "Coconut Shield",
+          "effects": [
+            {
+              "stat": "Defense",
+              "op": "pct",
+              "value": 1.0
+            },
+            {
+              "stat": "Bee Attack",
+              "op": "mul",
+              "value": 1.25
+            }
+          ],
+          "cond": "10s after taking damage; 5 min cooldown"
+        }
+      ],
+      "conf": "high"
+    }
+  ],
+  "masks": [
+    {
+      "id": "helmet",
+      "name": "Helmet",
+      "type": "mask",
+      "effects": [
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "value": 0.1
+        },
+        {
+          "stat": "Defense",
+          "op": "pct",
+          "value": 0.25
+        }
+      ],
+      "passive": null,
+      "cost": "30,000 Honey, 5 Pineapple, 1 Moon Charm, Noob Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Helmet",
+      "conf": "high"
+    },
+    {
+      "id": "propeller-hat",
+      "name": "Propeller Hat",
+      "type": "mask",
+      "effects": [
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "value": 0.15
+        },
+        {
+          "stat": "Bee Ability Rate",
+          "op": "pct",
+          "value": 0.05
+        },
+        {
+          "stat": "Defense",
+          "op": "pct",
+          "value": 0.1
+        },
+        {
+          "stat": "Jump Power",
+          "op": "add",
+          "value": 10
+        }
+      ],
+      "passive": null,
+      "cost": "2,500,000 Honey, 25 Gumdrops, 100 Pineapple, 5 Moon Charm, Pro Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Propeller_Hat",
+      "conf": "high"
+    },
+    {
+      "id": "beekeepers-mask",
+      "name": "Beekeeper's Mask",
+      "type": "mask",
+      "effects": [
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "value": 0.2
+        },
+        {
+          "stat": "Bee Gather Pollen",
+          "op": "pct",
+          "value": 0.2
+        },
+        {
+          "stat": "Bee Ability Rate",
+          "op": "pct",
+          "value": 0.1
+        },
+        {
+          "stat": "Defense",
+          "op": "pct",
+          "value": 0.25
+        }
+      ],
+      "passive": null,
+      "cost": "20,000,000 Honey, 5 Enzymes, 3 Glue, 1 Glitter, Mountain Top Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Beekeeper's_Mask",
+      "conf": "high"
+    },
+    {
+      "id": "honey-mask",
+      "name": "Honey Mask",
+      "type": "mask",
+      "effects": [
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "value": 0.25
+        },
+        {
+          "stat": "Bee Gather Pollen",
+          "op": "pct",
+          "value": 0.25
+        },
+        {
+          "stat": "Capacity",
+          "op": "mul",
+          "value": 1.25
+        },
+        {
+          "stat": "Honey From Tokens",
+          "op": "pct",
+          "value": 0.5
+        },
+        {
+          "stat": "Convert Amount",
+          "op": "add",
+          "value": 80
+        },
+        {
+          "stat": "Defense",
+          "op": "pct",
+          "value": 0.3
+        },
+        {
+          "stat": "Bee Ability Rate",
+          "op": "pct",
+          "value": 0.15
+        }
+      ],
+      "passive": "Coin Scatter: every 20th Mark token converts pollen equal to 300% of Convert Total into 24 honey tokens in the field (min 1,000 honey each, scales with Honey From Tokens, last 60s, no Token Link). 2 min cooldown.",
+      "cost": "100,000,000 Honey, 9,999 Treat, 50 Oil, 25 Enzymes, 5 Gold Egg, Badge Bearer's Guild (Ace Shop)",
+      "uncounted": "Coin Scatter",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Honey_Mask",
+      "conf": "high"
+    },
+    {
+      "id": "fire-mask",
+      "name": "Fire Mask",
+      "type": "mask",
+      "effects": [
+        {
+          "stat": "Red Pollen",
+          "op": "mul",
+          "value": 1.5
+        },
+        {
+          "stat": "Instant Red Conversion",
+          "op": "pct",
+          "value": 0.15
+        },
+        {
+          "stat": "Capacity",
+          "op": "mul",
+          "value": 1.5
+        },
+        {
+          "stat": "Instant Flame Conversion",
+          "op": "pct",
+          "value": 0.5
+        },
+        {
+          "stat": "Bee Attack",
+          "op": "pct",
+          "value": 0.15
+        },
+        {
+          "stat": "Defense",
+          "op": "pct",
+          "value": 0.35
+        },
+        {
+          "stat": "Bee Ability Rate",
+          "op": "pct",
+          "value": 0.15
+        }
+      ],
+      "passive": "Ignite: every 15th red ability token makes 5 flames in a + (4s), each collecting from 9 flowers (6 red / 3 white / 1 blue, +2% per red bee, +4% per gifted red bee), 15 damage/s. No cooldown.",
+      "cost": "100,000,000 Honey, 500 Strawberry, 50 Red Extract, 25 Enzymes, 15 Glue, Red HQ",
+      "uncounted": "Ignite flames",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Fire_Mask",
+      "buffs": [
+        {
+          "name": "Flame Heat",
+          "effects": [
+            {
+              "stat": "Red Pollen",
+              "op": "mul",
+              "min": 1.2,
+              "max": 2.0
+            },
+            {
+              "stat": "Bee Attack",
+              "op": "pct",
+              "min": 0.05,
+              "max": 0.25
+            }
+          ],
+          "cond": "standing near Ignite/X-Flame/bee flames; builds up to the max, up to 20s"
+        }
+      ],
+      "conf": "high"
+    },
+    {
+      "id": "bubble-mask",
+      "name": "Bubble Mask",
+      "type": "mask",
+      "effects": [
+        {
+          "stat": "Blue Pollen",
+          "op": "mul",
+          "value": 1.5
+        },
+        {
+          "stat": "Capacity",
+          "op": "mul",
+          "value": 1.5
+        },
+        {
+          "stat": "Blue Field Capacity",
+          "op": "mul",
+          "value": 1.25
+        },
+        {
+          "stat": "Bubble Pollen",
+          "op": "mul",
+          "value": 1.25
+        },
+        {
+          "stat": "Defense",
+          "op": "pct",
+          "value": 0.3
+        },
+        {
+          "stat": "Bee Ability Rate",
+          "op": "pct",
+          "value": 0.15
+        }
+      ],
+      "passive": "Bubble Bombs: every 25th Bomb token spawns 25 bubbles (8s). Popping one collects 4 red / 6 white / 8 blue pollen (+15% per gifted blue bee type) from 29 flowers and grows them. 2 min cooldown.",
+      "cost": "100,000,000 Honey, 500 Blueberry, 50 Blue Extract, 25 Oil, 15 Glitter, Blue HQ",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Bubble_Mask",
+      "conf": "high"
+    },
+    {
+      "id": "diamond-mask",
+      "name": "Diamond Mask",
+      "type": "mask",
+      "effects": [
+        {
+          "stat": "Blue Pollen",
+          "op": "mul",
+          "value": 1.5
+        },
+        {
+          "stat": "Instant Blue Conversion",
+          "op": "pct",
+          "value": 0.15
+        },
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "value": 0.25
+        },
+        {
+          "stat": "Capacity",
+          "op": "mul",
+          "value": 3
+        },
+        {
+          "stat": "Bubble Pollen",
+          "op": "mul",
+          "value": 1.5
+        },
+        {
+          "stat": "Defense",
+          "op": "pct",
+          "value": 0.35
+        },
+        {
+          "stat": "Bee Ability Rate",
+          "op": "pct",
+          "value": 0.2
+        }
+      ],
+      "passive": "Diamond Drain: every 30th blue ability token (45s cooldown) converts 5,000,000 pollen + your Convert Total, the Convert Total part +10% per blue bee and +50% per gifted blue bee type; pollinates 10 (+3 per blue bee) blue flowers. Bubble Bombs: every 25th Bomb token spawns 25 bubbles (8s). Popping one collects 4 red / 6 white / 8 blue pollen (+15% per gifted blue bee type) from 29 flowers and grows them. 2 min cooldown. (needs Bubble Mask owned)",
+      "cost": "5,000,000,000 Honey, 250 Blue Extract, 150 Oil, 100 Glitter, 5 Diamond Egg, 1 Comforting Vial, Diamond Room",
+      "uncounted": "Diamond Drain",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Diamond_Mask",
+      "formulas": {
+        "diamondDrainConverted": "5000000 + ConvertTotal * (1 + 0.10*blueBees + 0.50*giftedBlueBeeTypes)",
+        "diamondDrainPollinated": "10 + 3*blueBees",
+        "note": "additive vs multiplicative combination of the two bonuses is not documented"
+      },
+      "conf": "high"
+    },
+    {
+      "id": "demon-mask",
+      "name": "Demon Mask",
+      "type": "mask",
+      "effects": [
+        {
+          "stat": "Red Pollen",
+          "op": "mul",
+          "value": 1.5
+        },
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "value": 0.25
+        },
+        {
+          "stat": "Capacity",
+          "op": "mul",
+          "value": 1.5
+        },
+        {
+          "stat": "Red Field Capacity",
+          "op": "mul",
+          "value": 1.5
+        },
+        {
+          "stat": "Instant Red Conversion",
+          "op": "pct",
+          "value": 0.2
+        },
+        {
+          "stat": "Instant Flame Conversion",
+          "op": "pct",
+          "value": 0.5
+        },
+        {
+          "stat": "Flame Pollen",
+          "op": "mul",
+          "value": 1.25
+        },
+        {
+          "stat": "Bee Attack",
+          "op": "pct",
+          "value": 0.25
+        },
+        {
+          "stat": "Defense",
+          "op": "pct",
+          "value": 0.35
+        },
+        {
+          "stat": "Bee Ability Rate",
+          "op": "pct",
+          "value": 0.2
+        }
+      ],
+      "passive": "X-Flame: every 25th battle ability token (20s cooldown) spawns 29 flames in an X (3s); each second each collects 4 red / 2 white / 1 blue (+2% per red bee, +4% if gifted) from 9 flowers, 15 damage, grants Flame Heat. Ignite: every 15th red ability token makes 5 flames in a + (4s), each collecting from 9 flowers (4 red / 2 white / 1 blue, +2% per red bee, +4% per gifted red bee), 15 damage/s. No cooldown. (needs Fire Mask owned)",
+      "cost": "5,000,000,000 Honey, 500 Stinger, 250 Red Extract, 150 Enzymes, 100 Glue, 1 Invigorating Vial, Lava Obby shop",
+      "uncounted": "X-Flame and Ignite flames",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Demon_Mask",
+      "buffs": [
+        {
+          "name": "Flame Heat",
+          "effects": [
+            {
+              "stat": "Red Pollen",
+              "op": "mul",
+              "min": 1.2,
+              "max": 2.0
+            },
+            {
+              "stat": "Bee Attack",
+              "op": "pct",
+              "min": 0.05,
+              "max": 0.25
+            }
+          ],
+          "cond": "standing near Ignite/X-Flame/bee flames; builds up to the max, up to 20s"
+        }
+      ],
+      "conf": "high"
+    },
+    {
+      "id": "gummy-mask",
+      "name": "Gummy Mask",
+      "type": "mask",
+      "effects": [
+        {
+          "stat": "Goo",
+          "op": "pct",
+          "value": 0.75
+        },
+        {
+          "stat": "Goo Conversion",
+          "op": "pct",
+          "value": 0.1
+        },
+        {
+          "stat": "White Pollen",
+          "op": "mul",
+          "value": 1.25
+        },
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "value": 0.25
+        },
+        {
+          "stat": "Capacity",
+          "op": "mul",
+          "value": 1.5
+        },
+        {
+          "stat": "White Field Capacity",
+          "op": "mul",
+          "value": 1.5
+        },
+        {
+          "stat": "Defense",
+          "op": "pct",
+          "value": 0.3
+        },
+        {
+          "stat": "Bee Ability Rate",
+          "op": "pct",
+          "value": 0.2
+        }
+      ],
+      "passive": "Gummy Morph: every 30 gumdrops used or 10 Gummy Bee ability tokens (1 token = 3 gumdrops), become Gummy Bear: field fully covered in goo, +75% Goo, +100% Goo Conversion, +24 Player Movespeed, +60 Jump Power; Gummy Bee glows 10s with +1000% gather amount, +300 attack, +200% movespeed. No cooldown. Coin Scatter: every 20th Mark token converts pollen equal to 300% of Convert Total into 24 honey tokens in the field (min 1,000 honey each, scales with Honey From Tokens, last 60s, no Token Link). 2 min cooldown. (needs Honey Mask owned)",
+      "cost": "5,000,000,000 Honey, 250 Glue, 100 Enzymes, 100 Oil, 100 Glitter, 1 Satisfying Vial, Gummy Bear's Lair",
+      "uncounted": "Coin Scatter",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Gummy_Mask",
+      "buffs": [
+        {
+          "name": "Gummy Morph",
+          "effects": [
+            {
+              "stat": "Goo",
+              "op": "pct",
+              "value": 0.75
+            },
+            {
+              "stat": "Goo Conversion",
+              "op": "pct",
+              "value": 1.0
+            },
+            {
+              "stat": "Player Movespeed",
+              "op": "add",
+              "value": 24
+            },
+            {
+              "stat": "Jump Power",
+              "op": "add",
+              "value": 60
+            }
+          ],
+          "cond": "while morphed; duration not documented"
+        },
+        {
+          "name": "Gummy Bee glow",
+          "effects": [
+            {
+              "stat": "Bee Gather Pollen",
+              "op": "pct",
+              "value": 10.0,
+              "scope": "bee:Gummy"
+            },
+            {
+              "stat": "Bee Attack",
+              "op": "add",
+              "value": 300,
+              "scope": "bee:Gummy"
+            },
+            {
+              "stat": "Bee Movespeed",
+              "op": "pct",
+              "value": 2.0,
+              "scope": "bee:Gummy"
+            }
+          ],
+          "cond": "10s"
+        }
+      ],
+      "conf": "high"
+    },
+    {
+      "id": "strange-goggles",
+      "name": "Strange Goggles",
+      "type": "mask",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 77
+        },
+        {
+          "stat": "Defense",
+          "op": "pct",
+          "value": 0.07
+        }
+      ],
+      "passive": null,
+      "cost": "77 Honey, 1 Micro-Converter, 7 7-Pronged Cog (no longer obtainable)",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Strange_Goggles",
+      "unobtainable": true,
+      "conf": "high"
+    },
+    {
+      "id": "bubble-bee-man-mask",
+      "name": "Bubble Bee Man Mask",
+      "type": "mask",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 75000
+        },
+        {
+          "stat": "Convert Amount",
+          "op": "add",
+          "value": 25
+        },
+        {
+          "stat": "Honey From Tokens",
+          "op": "pct",
+          "value": 0.5
+        },
+        {
+          "stat": "Blue Bee Attack",
+          "op": "add",
+          "value": 1
+        }
+      ],
+      "passive": null,
+      "cost": "Beesmas 2018 quest reward (unobtainable)",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/B.B.M._Mask",
+      "unobtainable": true,
+      "conf": "high"
+    },
+    {
+      "id": "mondo-b-b-m-mask",
+      "name": "Mondo B.B.M. Mask",
+      "type": "mask",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 250000
+        },
+        {
+          "stat": "Convert Amount",
+          "op": "add",
+          "value": 50
+        },
+        {
+          "stat": "Honey From Tokens",
+          "op": "pct",
+          "value": 1.0
+        },
+        {
+          "stat": "Bee Attack",
+          "op": "add",
+          "value": 1
+        }
+      ],
+      "passive": null,
+      "cost": "Beesmas 2018 quest reward (unobtainable)",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Mondo_B.B.M._Mask",
+      "unobtainable": true,
+      "conf": "low",
+      "alternateStats": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 500000
+        },
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "value": 0.1
+        },
+        {
+          "stat": "Bee Gather Pollen",
+          "op": "pct",
+          "value": 0.1
+        },
+        {
+          "stat": "Convert Rate",
+          "op": "pct",
+          "value": 0.5
+        },
+        {
+          "stat": "Honey From Tokens",
+          "op": "pct",
+          "value": 0.5
+        },
+        {
+          "stat": "Bee Attack",
+          "op": "add",
+          "value": 1
+        }
+      ]
+    }
+  ],
+  "belts": [
+    {
+      "id": "belt-pocket",
+      "name": "Belt Pocket",
+      "type": "belt",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 5000
+        },
+        {
+          "stat": "Convert Amount",
+          "op": "add",
+          "value": 10
+        },
+        {
+          "stat": "Loot Luck",
+          "op": "pct",
+          "value": 0.25
+        }
+      ],
+      "passive": null,
+      "cost": "14,000 Honey, 10 Sunflower Seed, Noob Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Belt_Pocket",
+      "conf": "high"
+    },
+    {
+      "id": "belt-bag",
+      "name": "Belt Bag",
+      "type": "belt",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 25000
+        },
+        {
+          "stat": "Convert Amount",
+          "op": "add",
+          "value": 20
+        },
+        {
+          "stat": "Loot Luck",
+          "op": "pct",
+          "value": 0.5
+        }
+      ],
+      "passive": null,
+      "cost": "440,000 Honey, 50 Pineapple, 50 Sunflower Seed, 3 Stinger, Pro Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Belt_Bag",
+      "conf": "high"
+    },
+    {
+      "id": "mondo-belt-bag",
+      "name": "Mondo Belt Bag",
+      "type": "belt",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 100000
+        },
+        {
+          "stat": "Buzz Bomb Pollen",
+          "op": "pct",
+          "value": 0.1
+        },
+        {
+          "stat": "Colorless Bee Attack",
+          "op": "add",
+          "value": 1
+        },
+        {
+          "stat": "Convert Amount",
+          "op": "add",
+          "value": 50
+        },
+        {
+          "stat": "Loot Luck",
+          "op": "pct",
+          "value": 0.75
+        }
+      ],
+      "passive": null,
+      "cost": "12,400,000 Honey, 1 Soft Wax, 150 Pineapple, 150 Sunflower Seed, 10 Stinger, Mountain Top Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Mondo_Belt_Bag",
+      "conf": "high"
+    },
+    {
+      "id": "honeycomb-belt",
+      "name": "Honeycomb Belt",
+      "type": "belt",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 150000
+        },
+        {
+          "stat": "Capacity",
+          "op": "pct",
+          "value": 0.25
+        },
+        {
+          "stat": "Buzz Bomb Pollen",
+          "op": "pct",
+          "value": 0.2
+        },
+        {
+          "stat": "Honey From Tokens",
+          "op": "pct",
+          "value": 0.5
+        },
+        {
+          "stat": "Colorless Bee Attack",
+          "op": "add",
+          "value": 1
+        },
+        {
+          "stat": "Convert Amount",
+          "op": "add",
+          "value": 75
+        },
+        {
+          "stat": "Loot Luck",
+          "op": "pct",
+          "value": 1.0
+        }
+      ],
+      "passive": null,
+      "cost": "75,000,000 Honey, 50 Enzymes, 50 Glue, 25 Oil, Badge Bearer's Guild",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Honeycomb_Belt",
+      "conf": "high"
+    },
+    {
+      "id": "petal-belt",
+      "name": "Petal Belt",
+      "type": "belt",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 250000
+        },
+        {
+          "stat": "Capacity",
+          "op": "pct",
+          "value": 0.5
+        },
+        {
+          "stat": "Honey From Tokens",
+          "op": "pct",
+          "value": 0.75
+        },
+        {
+          "stat": "Buzz Bomb Pollen",
+          "op": "pct",
+          "value": 0.3
+        },
+        {
+          "stat": "Colorless Bee Attack",
+          "op": "add",
+          "value": 1
+        },
+        {
+          "stat": "Convert Amount",
+          "op": "add",
+          "value": 100
+        },
+        {
+          "stat": "Loot Luck",
+          "op": "pct",
+          "value": 1.01
+        }
+      ],
+      "passive": "Petal Storm: every 30th boost token (30s cooldown) fires 30 Petal Shurikens; each bee hit instantly converts 10,000 + 6% of its Convert Amount, + another 6% per Field Boost stack (changelog 2024-05-23; wiki belt page says +4% per stack).",
+      "cost": "15,000,000,000 Honey, 1 Spirit Petal, 25 Star Jelly, 50 Glitter, 100 Glue, Petal Shop",
+      "uncounted": "Petal Storm",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Petal_Belt",
+      "conf": "high"
+    },
+    {
+      "id": "coconut-belt",
+      "name": "Coconut Belt",
+      "type": "belt",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 350000
+        },
+        {
+          "stat": "Capacity",
+          "op": "pct",
+          "value": 0.75
+        },
+        {
+          "stat": "Honey From Tokens",
+          "op": "pct",
+          "value": 1.0
+        },
+        {
+          "stat": "Coconut Field Pollen",
+          "op": "mul",
+          "value": 1.1
+        },
+        {
+          "stat": "Gifted Bee Pollen",
+          "op": "pct",
+          "value": 0.1
+        },
+        {
+          "stat": "Bee Attack",
+          "op": "add",
+          "value": 1
+        },
+        {
+          "stat": "Convert Amount",
+          "op": "add",
+          "value": 120
+        },
+        {
+          "stat": "Loot Luck",
+          "op": "pct",
+          "value": 1.02
+        }
+      ],
+      "passive": "Combo Coconuts: every 40th coconut you drop is a Combo Coconut; catching kicks it again (speeds up, adds Coconut Combo stacks: 1 base, +1 new field, +1..4 by time since same field colour, +10 new player in new field colour; max 50 kicks). Buff: 25-75% Unique Instant Conversion, x1.2-x2 Pollen, +1-50% Red/Blue/White Pollen, Bee Attack and Honey From Tokens (the belt wiki page instead words all of these as x1.2-x2); reapplied to all catchers when it finally misses. Petal Storm: every 30th boost token (30s cooldown) fires 30 Petal Shurikens; each bee hit instantly converts 10,000 + 6% of its Convert Amount, + another 6% per Field Boost stack (changelog 2024-05-23; wiki belt page says +4% per stack). (needs Petal Belt owned)",
+      "cost": "7,500,000,000,000 Honey, 500 Coconut, 1,500 Tropical Drink, 200 Purple Potion, 200 Hard Wax, 3 Turpentine, 3 Refreshing Vial, Coconut Cave",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Coconut_Belt",
+      "buffs": [
+        {
+          "name": "Coconut Combo",
+          "effects": [
+            {
+              "stat": "Unique Instant Conversion",
+              "op": "pct",
+              "min": 0.25,
+              "max": 0.75
+            },
+            {
+              "stat": "Pollen",
+              "op": "mul",
+              "min": 1.2,
+              "max": 2.0
+            },
+            {
+              "stat": "Red Pollen",
+              "op": "pct",
+              "min": 0.01,
+              "max": 0.5,
+              "conf": "low"
+            },
+            {
+              "stat": "Blue Pollen",
+              "op": "pct",
+              "min": 0.01,
+              "max": 0.5,
+              "conf": "low"
+            },
+            {
+              "stat": "White Pollen",
+              "op": "pct",
+              "min": 0.01,
+              "max": 0.5,
+              "conf": "low"
+            },
+            {
+              "stat": "Bee Attack",
+              "op": "pct",
+              "min": 0.01,
+              "max": 0.5,
+              "conf": "low"
+            },
+            {
+              "stat": "Honey From Tokens",
+              "op": "pct",
+              "min": 0.01,
+              "max": 0.5,
+              "conf": "low"
+            }
+          ],
+          "cond": "after catching Combo Coconuts; stacks needed for max and duration unknown"
+        }
+      ],
+      "conf": "high"
+    }
+  ],
+  "leftGuards": [
+    {
+      "id": "bomber-guard",
+      "name": "Bomber Guard",
+      "type": "leftGuard",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 15000
+        },
+        {
+          "stat": "White Pollen",
+          "op": "pct",
+          "value": 0.05
+        },
+        {
+          "stat": "Bomb Pollen",
+          "op": "pct",
+          "value": 0.15
+        }
+      ],
+      "passive": null,
+      "cost": "300,000 Honey, 25 Sunflower Seed, Pro Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Bomber_Guard",
+      "conf": "high"
+    },
+    {
+      "id": "looker-guard",
+      "name": "Looker Guard",
+      "type": "leftGuard",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 15000
+        },
+        {
+          "stat": "Critical Chance",
+          "op": "pct",
+          "value": 0.01
+        },
+        {
+          "stat": "Critical Power",
+          "op": "pct",
+          "value": 0.25
+        }
+      ],
+      "passive": null,
+      "cost": "300,000 Honey, 25 Sunflower Seed, Pro Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Looker_Guard",
+      "conf": "high"
+    },
+    {
+      "id": "red-guard",
+      "name": "Red Guard",
+      "type": "leftGuard",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 25000
+        },
+        {
+          "stat": "Red Pollen",
+          "op": "pct",
+          "value": 0.15
+        },
+        {
+          "stat": "Defense",
+          "op": "pct",
+          "value": 0.05
+        },
+        {
+          "stat": "Red Bee Attack",
+          "op": "add",
+          "value": 1
+        }
+      ],
+      "passive": null,
+      "cost": "750,000 Honey, 50 Strawberry, 1 Royal Jelly, 1 Stinger, Red HQ",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Red_Guard",
+      "conf": "high"
+    },
+    {
+      "id": "elite-red-guard",
+      "name": "Elite Red Guard",
+      "type": "leftGuard",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 75000
+        },
+        {
+          "stat": "Red Pollen",
+          "op": "pct",
+          "value": 0.25
+        },
+        {
+          "stat": "Defense",
+          "op": "pct",
+          "value": 0.07
+        },
+        {
+          "stat": "Critical Chance",
+          "op": "pct",
+          "value": 0.05
+        },
+        {
+          "stat": "Red Bee Attack",
+          "op": "add",
+          "value": 1
+        }
+      ],
+      "passive": null,
+      "cost": "5,000,000 Honey, 3 Red Extract, 50 Strawberry, 5 Royal Jelly, 5 Stinger, Red HQ",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Elite_Red_Guard",
+      "conf": "high"
+    },
+    {
+      "id": "riley-guard",
+      "name": "Riley Guard",
+      "type": "leftGuard",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 150000
+        },
+        {
+          "stat": "Red Pollen",
+          "op": "pct",
+          "value": 0.35
+        },
+        {
+          "stat": "Defense",
+          "op": "pct",
+          "value": 0.1
+        },
+        {
+          "stat": "Critical Chance",
+          "op": "pct",
+          "value": 0.08
+        },
+        {
+          "stat": "Red Bee Attack",
+          "op": "add",
+          "value": 2
+        },
+        {
+          "stat": "Red Bomb Pollen",
+          "op": "pct",
+          "value": 0.1
+        }
+      ],
+      "passive": null,
+      "cost": "30,000,000 Honey, 10 Red Extract, 100 Strawberry, 5 Glue, 25 Stinger, Red HQ",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Riley_Guard",
+      "conf": "high"
+    },
+    {
+      "id": "crimson-guard",
+      "name": "Crimson Guard",
+      "type": "leftGuard",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 250000
+        },
+        {
+          "stat": "Red Pollen",
+          "op": "pct",
+          "value": 0.5
+        },
+        {
+          "stat": "Red Bomb Pollen",
+          "op": "pct",
+          "value": 0.2
+        },
+        {
+          "stat": "Red Bee Attack",
+          "op": "add",
+          "value": 3
+        },
+        {
+          "stat": "Defense",
+          "op": "pct",
+          "value": 0.1
+        },
+        {
+          "stat": "Critical Chance",
+          "op": "pct",
+          "value": 0.1
+        }
+      ],
+      "passive": "Focus Pulser: every 30th Focus token releases a Red Pulse hopping between your red bees, collecting from 9 flowers around each (more each hop; +10% per bee level). If you have a gifted Crimson Bee, hit bees also instantly convert 25% of Convert Amount x Field Boost stacks. Never triggers a blue pulse.",
+      "cost": "200,000,000 Honey, 100 Red Extract, 100 Stinger, 50 Oil, 25 Glitter, Badge Bearer's Guild",
+      "uncounted": "the Red Pulse from Focus tokens",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Crimson_Guard",
+      "conf": "high"
+    }
+  ],
+  "rightGuards": [
+    {
+      "id": "brave-guard",
+      "name": "Brave Guard",
+      "type": "rightGuard",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 15000
+        },
+        {
+          "stat": "White Pollen",
+          "op": "pct",
+          "value": 0.05
+        },
+        {
+          "stat": "Colorless Bee Attack",
+          "op": "add",
+          "value": 1
+        }
+      ],
+      "passive": null,
+      "cost": "300,000 Honey, 3 Stinger, Pro Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Brave_Guard",
+      "conf": "high"
+    },
+    {
+      "id": "hasty-guard",
+      "name": "Hasty Guard",
+      "type": "rightGuard",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 15000
+        },
+        {
+          "stat": "Bee Movespeed",
+          "op": "pct",
+          "value": 0.01
+        },
+        {
+          "stat": "Player Movespeed",
+          "op": "mul",
+          "value": 1.1
+        }
+      ],
+      "passive": null,
+      "cost": "300,000 Honey, 5 Moon Charm, Pro Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Hasty_Guard",
+      "conf": "high"
+    },
+    {
+      "id": "blue-guard",
+      "name": "Blue Guard",
+      "type": "rightGuard",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 25000
+        },
+        {
+          "stat": "Blue Pollen",
+          "op": "pct",
+          "value": 0.15
+        },
+        {
+          "stat": "Defense",
+          "op": "pct",
+          "value": 0.05
+        },
+        {
+          "stat": "Blue Bee Attack",
+          "op": "add",
+          "value": 1
+        }
+      ],
+      "passive": null,
+      "cost": "1,000,000 Honey, 50 Blueberry, 1 Royal Jelly, 3 Moon Charm, Blue HQ",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Blue_Guard",
+      "conf": "high"
+    },
+    {
+      "id": "elite-blue-guard",
+      "name": "Elite Blue Guard",
+      "type": "rightGuard",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 75000
+        },
+        {
+          "stat": "Blue Pollen",
+          "op": "pct",
+          "value": 0.25
+        },
+        {
+          "stat": "Defense",
+          "op": "pct",
+          "value": 0.07
+        },
+        {
+          "stat": "Critical Power",
+          "op": "pct",
+          "value": 0.5
+        },
+        {
+          "stat": "Blue Bee Attack",
+          "op": "add",
+          "value": 1
+        }
+      ],
+      "passive": null,
+      "cost": "5,000,000 Honey, 3 Blue Extract, 50 Blueberry, 5 Royal Jelly, 15 Moon Charm, Blue HQ",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Elite_Blue_Guard",
+      "conf": "high"
+    },
+    {
+      "id": "bucko-guard",
+      "name": "Bucko Guard",
+      "type": "rightGuard",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 150000
+        },
+        {
+          "stat": "Blue Pollen",
+          "op": "pct",
+          "value": 0.35
+        },
+        {
+          "stat": "Defense",
+          "op": "pct",
+          "value": 0.1
+        },
+        {
+          "stat": "Critical Power",
+          "op": "pct",
+          "value": 0.75
+        },
+        {
+          "stat": "Blue Bee Attack",
+          "op": "add",
+          "value": 2
+        },
+        {
+          "stat": "Blue Bomb Pollen",
+          "op": "pct",
+          "value": 0.1
+        }
+      ],
+      "passive": null,
+      "cost": "30,000,000 Honey, 10 Blue Extract, 100 Blueberry, 5 Glue, 75 Moon Charm, Blue HQ",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Bucko_Guard",
+      "conf": "high"
+    },
+    {
+      "id": "cobalt-guard",
+      "name": "Cobalt Guard",
+      "type": "rightGuard",
+      "effects": [
+        {
+          "stat": "Capacity",
+          "op": "add",
+          "value": 250000
+        },
+        {
+          "stat": "Blue Pollen",
+          "op": "pct",
+          "value": 0.5
+        },
+        {
+          "stat": "Blue Bomb Pollen",
+          "op": "pct",
+          "value": 0.2
+        },
+        {
+          "stat": "Blue Bee Attack",
+          "op": "add",
+          "value": 3
+        },
+        {
+          "stat": "Defense",
+          "op": "pct",
+          "value": 0.1
+        },
+        {
+          "stat": "Critical Power",
+          "op": "pct",
+          "value": 1.0
+        }
+      ],
+      "passive": "Haste Pulser: every 30th Haste token releases a Blue Pulse hopping between your blue bees, collecting from 9 flowers around each (more each hop; +10% per bee level). If you have a gifted Cobalt Bee, hit bees also instantly convert 25% of Convert Amount x Field Boost stacks. Never triggers a red pulse.",
+      "cost": "200,000,000 Honey, 100 Blue Extract, 100 Stinger, 50 Enzymes, 25 Glitter, Badge Bearer's Guild",
+      "uncounted": "the Blue Pulse from Haste tokens",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Cobalt_Guard",
+      "conf": "high"
+    }
+  ],
+  "boots": [
+    {
+      "id": "basic-boots",
+      "name": "Basic Boots",
+      "type": "boots",
+      "effects": [
+        {
+          "stat": "Player Movespeed",
+          "op": "add",
+          "value": 4
+        },
+        {
+          "stat": "Movement Collection",
+          "op": "add",
+          "value": 2
+        }
+      ],
+      "passive": null,
+      "cost": "4,400 Honey, 3 Sunflower Seed, 3 Blueberry, Noob Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Basic_Boots",
+      "conf": "high"
+    },
+    {
+      "id": "hiking-boots",
+      "name": "Hiking Boots",
+      "type": "boots",
+      "effects": [
+        {
+          "stat": "Player Movespeed",
+          "op": "add",
+          "value": 5
+        },
+        {
+          "stat": "Jump Power",
+          "op": "add",
+          "value": 10
+        },
+        {
+          "stat": "Movement Collection",
+          "op": "add",
+          "value": 6
+        },
+        {
+          "stat": "Bee Attack",
+          "op": "add",
+          "value": 1
+        }
+      ],
+      "passive": null,
+      "cost": "2,200,000 Honey, 50 Strawberry, 50 Blueberry, Pro Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Hiking_Boots",
+      "conf": "high"
+    },
+    {
+      "id": "beekeepers-boots",
+      "name": "Beekeeper's Boots",
+      "type": "boots",
+      "effects": [
+        {
+          "stat": "Bee Gather Pollen",
+          "op": "pct",
+          "value": 0.25
+        },
+        {
+          "stat": "Player Movespeed",
+          "op": "add",
+          "value": 6
+        },
+        {
+          "stat": "Jump Power",
+          "op": "add",
+          "value": 20
+        },
+        {
+          "stat": "Movement Collection",
+          "op": "add",
+          "value": 10
+        },
+        {
+          "stat": "Bee Attack",
+          "op": "add",
+          "value": 1
+        }
+      ],
+      "passive": null,
+      "cost": "15,000,000 Honey, 5 Oil, 3 Red Extract, 3 Blue Extract, Mountain Top Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Beekeeper's_Boots",
+      "conf": "high"
+    },
+    {
+      "id": "coconut-clogs",
+      "name": "Coconut Clogs",
+      "type": "boots",
+      "effects": [
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "value": 0.15
+        },
+        {
+          "stat": "Coconut Field Pollen",
+          "op": "mul",
+          "value": 1.15
+        },
+        {
+          "stat": "Honey From Tokens",
+          "op": "pct",
+          "value": 0.25
+        },
+        {
+          "stat": "Bee Attack",
+          "op": "add",
+          "value": 2
+        },
+        {
+          "stat": "Player Movespeed",
+          "op": "add",
+          "value": 7
+        },
+        {
+          "stat": "Jump Power",
+          "op": "add",
+          "value": 22
+        },
+        {
+          "stat": "Movement Collection",
+          "op": "add",
+          "value": 14
+        }
+      ],
+      "passive": "Coconut Haste: catching a falling coconut gives 1 Haste stack and a 2s Coconut Surge: x1.5 Bee Movespeed, +10 Player Movespeed.",
+      "cost": "10,000,000,000 Honey, 150 Coconut, 50 Tropical Drink, 100 Glue, 100 Oil, 1 Refreshing Vial, Coconut Cave",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Coconut_Clogs",
+      "buffs": [
+        {
+          "name": "Coconut Surge",
+          "effects": [
+            {
+              "stat": "Bee Movespeed",
+              "op": "mul",
+              "value": 1.5
+            },
+            {
+              "stat": "Player Movespeed",
+              "op": "add",
+              "value": 10
+            }
+          ],
+          "cond": "2s after catching a coconut (plus 1 Haste stack)"
+        }
+      ],
+      "conf": "high"
+    },
+    {
+      "id": "gummy-boots",
+      "name": "Gummy Boots",
+      "type": "boots",
+      "effects": [
+        {
+          "stat": "Goo",
+          "op": "pct",
+          "value": 0.25
+        },
+        {
+          "stat": "Pollen",
+          "op": "pct",
+          "value": 0.2
+        },
+        {
+          "stat": "Honey From Tokens",
+          "op": "pct",
+          "value": 0.5
+        },
+        {
+          "stat": "Bee Attack",
+          "op": "add",
+          "value": 3
+        },
+        {
+          "stat": "Player Movespeed",
+          "op": "add",
+          "value": 9
+        },
+        {
+          "stat": "Jump Power",
+          "op": "add",
+          "value": 22
+        },
+        {
+          "stat": "Movement Collection",
+          "op": "add",
+          "value": 16
+        }
+      ],
+      "passive": "Goo Trail: walking in a field covers 5 surrounding flowers in goo (most behind you). Coconut Haste: catching a falling coconut gives 1 Haste stack and a 2s Coconut Surge: x1.5 Bee Movespeed, +10 Player Movespeed.",
+      "cost": "100,000,000,000 Honey, 500 Glue, 250 Glitter, 250 Red Extract, 250 Blue Extract, 1 Motivating Vial, 1 Satisfying Vial, Gummy Bear's Lair",
+      "uncounted": "the goo trail",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Gummy_Boots",
+      "buffs": [
+        {
+          "name": "Coconut Surge",
+          "effects": [
+            {
+              "stat": "Bee Movespeed",
+              "op": "mul",
+              "value": 1.5
+            },
+            {
+              "stat": "Player Movespeed",
+              "op": "add",
+              "value": 10
+            }
+          ],
+          "cond": "2s after catching a coconut (plus 1 Haste stack)"
+        }
+      ],
+      "conf": "high"
+    }
+  ],
+  "parachutes": [
+    {
+      "id": "parachute",
+      "name": "Parachute",
+      "type": "parachute",
+      "effects": [],
+      "passive": "Glide: jump again in mid-air. Speed 30, Float -14. Unaffected by movespeed boosts.",
+      "cost": "500,000 Honey, Pro Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Parachute",
+      "glide": {
+        "speed": 30,
+        "float": -14
+      },
+      "conf": "high"
+    },
+    {
+      "id": "glider",
+      "name": "Glider",
+      "type": "parachute",
+      "effects": [],
+      "passive": "Glide: jump again in mid-air. Speed 70, Float -24. Unaffected by movespeed boosts.",
+      "cost": "5,000,000 Honey, Mountain Top Shop",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Glider",
+      "glide": {
+        "speed": 70,
+        "float": -24
+      },
+      "conf": "high"
+    }
+  ],
+  "sprinklers": [
+    {
+      "id": "basic-sprinkler",
+      "name": "Basic Sprinkler",
+      "type": "sprinkler",
+      "effects": [],
+      "passive": null,
+      "cost": "1,111,111 Honey; 10 Cadet badges",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Basic_Sprinkler",
+      "sprinkler": {
+        "radius": 7,
+        "power": 7,
+        "rate": 5,
+        "setup": 6,
+        "max": 1
+      },
+      "conf": "high"
+    },
+    {
+      "id": "silver-soakers",
+      "name": "Silver Soakers",
+      "type": "sprinkler",
+      "effects": [],
+      "passive": null,
+      "cost": "22,222,222 Honey; 10 Hotshot badges",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Silver_Soakers",
+      "sprinkler": {
+        "radius": 7,
+        "power": 7,
+        "rate": 4.5,
+        "setup": 5,
+        "max": 2
+      },
+      "conf": "high"
+    },
+    {
+      "id": "golden-gushers",
+      "name": "Golden Gushers",
+      "type": "sprinkler",
+      "effects": [],
+      "passive": null,
+      "cost": "333,333,333 Honey; 10 Ace badges",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Golden_Gushers",
+      "sprinkler": {
+        "radius": 8,
+        "power": 8,
+        "rate": 4.5,
+        "setup": 5,
+        "max": 3
+      },
+      "conf": "high"
+    },
+    {
+      "id": "diamond-drenchers",
+      "name": "Diamond Drenchers",
+      "type": "sprinkler",
+      "effects": [],
+      "passive": null,
+      "cost": "4,444,444,444 Honey; 10 Master badges",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/Diamond_Drenchers",
+      "sprinkler": {
+        "radius": 8,
+        "power": 9,
+        "rate": 4,
+        "setup": 4,
+        "max": 4
+      },
+      "conf": "high"
+    },
+    {
+      "id": "the-supreme-saturator",
+      "name": "The Supreme Saturator",
+      "type": "sprinkler",
+      "effects": [],
+      "passive": null,
+      "cost": "55,555,555,555 Honey; 10 Grandmaster badges",
+      "src": "https://bee-swarm-simulator.fandom.com/wiki/The_Supreme_Saturator",
+      "sprinkler": {
+        "radius": 16,
+        "power": 10,
+        "rate": 1,
+        "setup": 3,
+        "max": 1
+      },
+      "conf": "high"
+    }
+  ]
+}

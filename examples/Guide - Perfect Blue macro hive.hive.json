@@ -1,0 +1,1650 @@
+{
+  "formatVersion": 1,
+  "name": "Guide - Perfect Blue macro hive",
+  "notes": "From a published blue hive guide. Level 22 to 23, end game. Assumes Pine Tree Forest, a 98x blessing and 15 beequips. Beequip rolls and buffs are estimates.",
+  "slotCount": 50,
+  "beequipLimit": 15,
+  "slots": [
+    {
+      "bee": "Gummy",
+      "gifted": true,
+      "level": 22,
+      "mutation": "Movespeed",
+      "mutationValue": 6,
+      "beequip": null
+    },
+    {
+      "bee": "Puppy",
+      "gifted": true,
+      "level": 22,
+      "mutation": "Movespeed",
+      "mutationValue": 6,
+      "beequip": {
+        "id": "Reindeer Antlers",
+        "values": {
+          "bee:Focus:Add": 1,
+          "bee:Baby Love:Add": 1,
+          "hive:Capacity:Pct": 0.03,
+          "bee:Convert Amount:Pct": 0.51,
+          "bee:Bee Ability Pollen:Pct": 0.15,
+          "bee:Reindeer Fetch:Add": 1
+        }
+      }
+    },
+    {
+      "bee": "Digital",
+      "gifted": true,
+      "level": 23,
+      "mutation": "GatherMul",
+      "mutationValue": 1.29,
+      "beequip": null
+    },
+    {
+      "bee": "Bear",
+      "gifted": true,
+      "level": 22,
+      "mutation": "AbilityRate",
+      "mutationValue": 1.05,
+      "beequip": {
+        "id": "Pinecone",
+        "values": {
+          "hive:Pine Tree Forest Capacity:Pct": 0.17,
+          "hive:Pine Tree Forest Pollen:Pct": 0.1,
+          "bee:Convert Amount:Pct": 0.3,
+          "bee:Bee Ability Rate:Pct": 0.01
+        }
+      }
+    },
+    {
+      "bee": "Festive",
+      "gifted": true,
+      "level": 22,
+      "mutation": "AbilityRate",
+      "mutationValue": 1.05,
+      "beequip": {
+        "id": "Festive Wreath",
+        "values": {
+          "bee:Convert Amount:Add": 30,
+          "bee:Gather Amount:Add": 15,
+          "bee:Red Bomb Pollen:Pct": 0.4,
+          "bee:Mark Duration:Pct": 0.08,
+          "bee:Bee Ability Rate:Pct": 0.01,
+          "bee:Festive Mark:Add": 1,
+          "hive:Capacity:Add": 19000
+        }
+      }
+    },
+    {
+      "bee": "Music",
+      "gifted": true,
+      "level": 22,
+      "mutation": "Movespeed",
+      "mutationValue": 6,
+      "beequip": null
+    },
+    {
+      "bee": "Diamond",
+      "gifted": true,
+      "level": 23,
+      "mutation": "ConvRateMul",
+      "mutationValue": 1.29,
+      "beequip": null
+    },
+    {
+      "bee": "Music",
+      "gifted": true,
+      "level": 22,
+      "mutation": "Movespeed",
+      "mutationValue": 6,
+      "beequip": null
+    },
+    {
+      "bee": "Diamond",
+      "gifted": true,
+      "level": 23,
+      "mutation": "ConvRateMul",
+      "mutationValue": 1.29,
+      "beequip": null
+    },
+    {
+      "bee": "Music",
+      "gifted": true,
+      "level": 22,
+      "mutation": "Movespeed",
+      "mutationValue": 6,
+      "beequip": null
+    },
+    {
+      "bee": "Diamond",
+      "gifted": true,
+      "level": 23,
+      "mutation": "ConvRateMul",
+      "mutationValue": 1.29,
+      "beequip": null
+    },
+    {
+      "bee": "Diamond",
+      "gifted": true,
+      "level": 23,
+      "mutation": "ConvRateMul",
+      "mutationValue": 1.29,
+      "beequip": {
+        "id": "Candy Ring",
+        "values": {
+          "hive:Honey At Hive:Pct": 0.08,
+          "bee:Convert Amount:Pct": 0.3,
+          "bee:Bee Energy:Add": 160,
+          "bee:Bee Ability Rate:Pct": 0.02,
+          "hive:Honey Per Goo:Pct": 0.01
+        }
+      }
+    },
+    {
+      "bee": "Diamond",
+      "gifted": true,
+      "level": 23,
+      "mutation": "ConvRateMul",
+      "mutationValue": 1.29,
+      "beequip": {
+        "id": "Charm Bracelet",
+        "values": {
+          "bee:Melody:Add": 1,
+          "bee:Convert Amount:Pct": 0.2,
+          "bee:Critical Chance:Pct": 0.15,
+          "bee:Bee Ability Rate:Pct": 0.06
+        }
+      }
+    },
+    {
+      "bee": "Diamond",
+      "gifted": true,
+      "level": 23,
+      "mutation": "ConvRateMul",
+      "mutationValue": 1.29,
+      "beequip": {
+        "id": "Snow Tiara",
+        "values": {
+          "hive:Blue Field Capacity:Pct": 0.06,
+          "bee:Convert Amount:Pct": 0.45,
+          "bee:Convert Rate At Hive:Pct": 0.25,
+          "bee:Blue Gather Amount:Pct": 0.25,
+          "bee:White Gather Amount:Pct": 0.25,
+          "bee:Critical Chance:Pct": 0.01,
+          "hive:White Field Capacity:Pct": 0.05,
+          "hive:Honey From Tokens:Pct": 0.05
+        }
+      }
+    },
+    {
+      "bee": "Diamond",
+      "gifted": true,
+      "level": 23,
+      "mutation": "ConvRateMul",
+      "mutationValue": 1.29,
+      "beequip": null
+    },
+    {
+      "bee": "Diamond",
+      "gifted": true,
+      "level": 23,
+      "mutation": "ConvRateMul",
+      "mutationValue": 1.29,
+      "beequip": {
+        "id": "Beret",
+        "values": {
+          "hive:Blue Field Capacity:Pct": 0.02,
+          "hive:Capacity:Add": 24000,
+          "bee:Convert Amount:Add": 22,
+          "bee:Convert Amount:Pct": 0.12,
+          "bee:Bee Ability Pollen:Pct": 0.05
+        }
+      }
+    },
+    {
+      "bee": "Diamond",
+      "gifted": true,
+      "level": 23,
+      "mutation": "ConvRateMul",
+      "mutationValue": 1.29,
+      "beequip": {
+        "id": "Elf Cap",
+        "values": {
+          "hive:Honey At Hive:Pct": 0.03,
+          "hive:Convert Rate At Hive:Pct": 0.04,
+          "bee:Convert Amount:Add": 65,
+          "bee:Convert Rate At Hive:Pct": 0.2
+        }
+      }
+    },
+    {
+      "bee": "Diamond",
+      "gifted": true,
+      "level": 23,
+      "mutation": "ConvRateMul",
+      "mutationValue": 1.29,
+      "beequip": {
+        "id": "Rose Headband",
+        "values": {
+          "hive:Capacity:Add": 41000,
+          "bee:Convert Amount:Pct": 1.2,
+          "bee:Bee Attack:Add": 4,
+          "bee:Gather Pollination Chance:Pct": 0.15,
+          "bee:Bee Ability Rate:Pct": 0.02,
+          "bee:Critical Chance:Pct": 0.1,
+          "hive:Rose Field Pollen:Pct": 0.2,
+          "hive:Red Field Capacity:Pct": 0.1
+        }
+      }
+    },
+    {
+      "bee": "Diamond",
+      "gifted": true,
+      "level": 23,
+      "mutation": "ConvRateMul",
+      "mutationValue": 1.29,
+      "beequip": {
+        "id": "Elf Cap",
+        "values": {
+          "hive:Honey At Hive:Pct": 0.03,
+          "hive:Convert Rate At Hive:Pct": 0.04,
+          "bee:Convert Amount:Add": 65,
+          "bee:Convert Rate At Hive:Pct": 0.2
+        }
+      }
+    },
+    {
+      "bee": "Diamond",
+      "gifted": true,
+      "level": 23,
+      "mutation": "ConvRateMul",
+      "mutationValue": 1.29,
+      "beequip": {
+        "id": "Beret",
+        "values": {
+          "hive:Blue Field Capacity:Pct": 0.02,
+          "hive:Capacity:Add": 24000,
+          "bee:Convert Amount:Add": 22,
+          "bee:Convert Amount:Pct": 0.12,
+          "bee:Bee Ability Pollen:Pct": 0.05
+        }
+      }
+    },
+    {
+      "bee": "Diamond",
+      "gifted": true,
+      "level": 23,
+      "mutation": "ConvRateMul",
+      "mutationValue": 1.29,
+      "beequip": null
+    },
+    {
+      "bee": "Diamond",
+      "gifted": true,
+      "level": 23,
+      "mutation": "ConvRateMul",
+      "mutationValue": 1.29,
+      "beequip": {
+        "id": "Beesmas Tree Hat",
+        "values": {
+          "hive:Convert Rate At Hive:Pct": 0.06,
+          "hive:Capacity:Add": 22000,
+          "bee:Convert Amount:Pct": 0.2,
+          "bee:Critical Chance:Pct": 0.05,
+          "bee:Bee Ability Pollen:Pct": 0.05,
+          "bee:Bee Ability Rate:Pct": 0.01
+        }
+      }
+    },
+    {
+      "bee": "Diamond",
+      "gifted": true,
+      "level": 23,
+      "mutation": "ConvRateMul",
+      "mutationValue": 1.29,
+      "beequip": {
+        "id": "Autumn Sunhat",
+        "values": {
+          "hive:Capacity:Add": 76000,
+          "bee:Convert Amount:Add": 170,
+          "bee:Convert Amount:Pct": 0.2,
+          "bee:White Gather Amount:Pct": 0.6,
+          "bee:Bee Ability Rate:Pct": 0.15,
+          "hive:Sunflower Field Pollen:Pct": 0.24,
+          "hive:Pumpkin Patch Pollen:Pct": 0.24,
+          "hive:White Field Capacity:Pct": 0.1
+        }
+      }
+    },
+    {
+      "bee": "Diamond",
+      "gifted": true,
+      "level": 23,
+      "mutation": "ConvRateMul",
+      "mutationValue": 1.29,
+      "beequip": {
+        "id": "Beesmas Tree Hat",
+        "values": {
+          "hive:Convert Rate At Hive:Pct": 0.06,
+          "hive:Capacity:Add": 22000,
+          "bee:Convert Amount:Pct": 0.2,
+          "bee:Critical Chance:Pct": 0.05,
+          "bee:Bee Ability Pollen:Pct": 0.05,
+          "bee:Bee Ability Rate:Pct": 0.01
+        }
+      }
+    },
+    {
+      "bee": "Diamond",
+      "gifted": true,
+      "level": 23,
+      "mutation": "ConvRateMul",
+      "mutationValue": 1.29,
+      "beequip": null
+    },
+    {
+      "bee": "Exhausted",
+      "gifted": true,
+      "level": 22,
+      "mutation": "Movespeed",
+      "mutationValue": 6,
+      "beequip": null
+    },
+    {
+      "bee": "Diamond",
+      "gifted": true,
+      "level": 23,
+      "mutation": "ConvRateMul",
+      "mutationValue": 1.29,
+      "beequip": null
+    },
+    {
+      "bee": "Diamond",
+      "gifted": true,
+      "level": 23,
+      "mutation": "ConvRateMul",
+      "mutationValue": 1.29,
+      "beequip": null
+    },
+    {
+      "bee": "Diamond",
+      "gifted": true,
+      "level": 23,
+      "mutation": "ConvRateMul",
+      "mutationValue": 1.29,
+      "beequip": null
+    },
+    {
+      "bee": "Bucko",
+      "gifted": true,
+      "level": 22,
+      "mutation": "Movespeed",
+      "mutationValue": 6,
+      "beequip": null
+    },
+    {
+      "bee": "Tadpole",
+      "gifted": true,
+      "level": 22,
+      "mutation": "Movespeed",
+      "mutationValue": 6,
+      "beequip": null
+    },
+    {
+      "bee": "Tadpole",
+      "gifted": true,
+      "level": 22,
+      "mutation": "Movespeed",
+      "mutationValue": 6,
+      "beequip": null
+    },
+    {
+      "bee": "Bumble",
+      "gifted": true,
+      "level": 22,
+      "mutation": "Movespeed",
+      "mutationValue": 6,
+      "beequip": {
+        "id": "Pinecone",
+        "values": {
+          "hive:Pine Tree Forest Capacity:Pct": 0.17,
+          "hive:Pine Tree Forest Pollen:Pct": 0.1,
+          "bee:Convert Amount:Pct": 0.3,
+          "bee:Bee Ability Rate:Pct": 0.01
+        }
+      }
+    },
+    {
+      "bee": "Tadpole",
+      "gifted": true,
+      "level": 22,
+      "mutation": "Movespeed",
+      "mutationValue": 6,
+      "beequip": null
+    },
+    {
+      "bee": "Tadpole",
+      "gifted": true,
+      "level": 22,
+      "mutation": "Movespeed",
+      "mutationValue": 6,
+      "beequip": null
+    },
+    {
+      "bee": "Buoyant",
+      "gifted": true,
+      "level": 22,
+      "mutation": "Movespeed",
+      "mutationValue": 6,
+      "beequip": null
+    },
+    {
+      "bee": "Buoyant",
+      "gifted": true,
+      "level": 22,
+      "mutation": "Movespeed",
+      "mutationValue": 6,
+      "beequip": null
+    },
+    {
+      "bee": "Tadpole",
+      "gifted": true,
+      "level": 22,
+      "mutation": "Movespeed",
+      "mutationValue": 6,
+      "beequip": null
+    },
+    {
+      "bee": "Buoyant",
+      "gifted": true,
+      "level": 22,
+      "mutation": "Movespeed",
+      "mutationValue": 6,
+      "beequip": null
+    },
+    {
+      "bee": "Buoyant",
+      "gifted": true,
+      "level": 22,
+      "mutation": "Movespeed",
+      "mutationValue": 6,
+      "beequip": null
+    },
+    {
+      "bee": "Buoyant",
+      "gifted": true,
+      "level": 22,
+      "mutation": "Movespeed",
+      "mutationValue": 6,
+      "beequip": null
+    },
+    {
+      "bee": "Buoyant",
+      "gifted": true,
+      "level": 22,
+      "mutation": "Movespeed",
+      "mutationValue": 6,
+      "beequip": null
+    },
+    {
+      "bee": "Buoyant",
+      "gifted": true,
+      "level": 22,
+      "mutation": "Movespeed",
+      "mutationValue": 6,
+      "beequip": null
+    },
+    {
+      "bee": "Buoyant",
+      "gifted": true,
+      "level": 22,
+      "mutation": "Movespeed",
+      "mutationValue": 6,
+      "beequip": null
+    },
+    {
+      "bee": "Buoyant",
+      "gifted": true,
+      "level": 22,
+      "mutation": "Movespeed",
+      "mutationValue": 6,
+      "beequip": null
+    },
+    {
+      "bee": "Buoyant",
+      "gifted": true,
+      "level": 22,
+      "mutation": "Movespeed",
+      "mutationValue": 6,
+      "beequip": null
+    },
+    {
+      "bee": "Buoyant",
+      "gifted": true,
+      "level": 22,
+      "mutation": "Movespeed",
+      "mutationValue": 6,
+      "beequip": null
+    },
+    {
+      "bee": "Buoyant",
+      "gifted": true,
+      "level": 22,
+      "mutation": "Movespeed",
+      "mutationValue": 6,
+      "beequip": null
+    },
+    {
+      "bee": "Buoyant",
+      "gifted": true,
+      "level": 22,
+      "mutation": "Movespeed",
+      "mutationValue": 6,
+      "beequip": null
+    },
+    {
+      "bee": "Buoyant",
+      "gifted": true,
+      "level": 22,
+      "mutation": "Movespeed",
+      "mutationValue": 6,
+      "beequip": null
+    }
+  ],
+  "gear": {
+    "mask": "diamond-mask",
+    "bag": "coconut-canister",
+    "collector": "tide-popper",
+    "belt": "coconut-belt",
+    "leftGuard": "crimson-guard",
+    "rightGuard": "cobalt-guard",
+    "boots": "gummy-boots",
+    "parachute": "glider",
+    "sprinkler": "the-supreme-saturator"
+  },
+  "amulets": {
+    "star": {
+      "id": "star_supreme",
+      "stats": [
+        {
+          "stat": "Capacity",
+          "op": "Mul",
+          "value": 2.5,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Convert Rate",
+          "op": "Mul",
+          "value": 1.25,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Blue Pollen",
+          "op": "Pct",
+          "value": 0.7,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Bee Ability Rate",
+          "op": "Pct",
+          "value": 0.07,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Critical Chance",
+          "op": "Pct",
+          "value": 0.07,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Pollen",
+          "op": "Pct",
+          "value": 0.2,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        }
+      ],
+      "passives": [
+        "Pop Star",
+        "Star Shower"
+      ]
+    },
+    "moon": {
+      "id": "moon",
+      "stats": [
+        {
+          "stat": "Capacity",
+          "op": "Add",
+          "value": 250000,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "White Pollen",
+          "op": "Pct",
+          "value": 0.5,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Honey Per Pollen",
+          "op": "Pct",
+          "value": 0.08,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        }
+      ],
+      "passives": []
+    },
+    "kingBeetle": {
+      "id": "king_beetle",
+      "stats": [
+        {
+          "stat": "Convert Rate",
+          "op": "Pct",
+          "value": 1,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Bee Attack",
+          "op": "Add",
+          "value": 1,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Blue Flower Field Pollen",
+          "op": "Pct",
+          "value": 1,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Bamboo Field Pollen",
+          "op": "Pct",
+          "value": 1,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        }
+      ],
+      "passives": []
+    },
+    "ant": {
+      "id": "ant_supreme",
+      "stats": [
+        {
+          "stat": "Convert Rate",
+          "op": "Pct",
+          "value": 1.1,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Player Movespeed",
+          "op": "Add",
+          "value": 3,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Critical Chance",
+          "op": "Pct",
+          "value": 0.03,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Critical Power",
+          "op": "Pct",
+          "value": 0.5,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Blue Pollen",
+          "op": "Pct",
+          "value": 0.3,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "White Pollen",
+          "op": "Pct",
+          "value": 0.3,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        }
+      ],
+      "passives": []
+    },
+    "shell": {
+      "id": "shell_supreme",
+      "stats": [
+        {
+          "stat": "Goo",
+          "op": "Pct",
+          "value": 0.15,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Stump Field Pollen",
+          "op": "Pct",
+          "value": 0.65,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Pollen",
+          "op": "Pct",
+          "value": 0.05,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Convert Amount",
+          "op": "Add",
+          "value": 25,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Cactus Field Pollen",
+          "op": "Pct",
+          "value": 0.3,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Pineapple Patch Pollen",
+          "op": "Pct",
+          "value": 0.3,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Spider Field Pollen",
+          "op": "Pct",
+          "value": 0.3,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        }
+      ],
+      "passives": []
+    },
+    "stickBug": {
+      "id": "stick_bug_diamond",
+      "stats": [
+        {
+          "stat": "Capacity",
+          "op": "Add",
+          "value": 300000,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Convert Rate",
+          "op": "Mul",
+          "value": 1.25,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Tool Pollen",
+          "op": "Pct",
+          "value": 0.2,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Bond From Battle",
+          "op": "Pct",
+          "value": 0.15,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Blue Bee Attack",
+          "op": "Add",
+          "value": 2,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Blue Pollen",
+          "op": "Pct",
+          "value": 0.3,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Blue Bomb Pollen",
+          "op": "Pct",
+          "value": 0.3,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        }
+      ],
+      "passives": []
+    },
+    "cog": {
+      "id": "cog_supreme",
+      "stats": [
+        {
+          "stat": "Capacity",
+          "op": "Add",
+          "value": 250000,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Blue Bee Attack",
+          "op": "Add",
+          "value": 2,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Blue Pollen",
+          "op": "Pct",
+          "value": 0.3,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Bubble Pollen",
+          "op": "Pct",
+          "value": 0.3,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Ability Token Lifespan",
+          "op": "Pct",
+          "value": 0.1,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        },
+        {
+          "stat": "Instant Blue Conversion",
+          "op": "Pct",
+          "value": 0.05,
+          "min": null,
+          "max": null,
+          "step": null,
+          "perLevel": 0,
+          "stackOf": null,
+          "formula": null,
+          "tiers": null,
+          "perStack": false,
+          "maxStacks": null,
+          "cond": null,
+          "scope": "player"
+        }
+      ],
+      "passives": []
+    }
+  },
+  "buffs": {
+    "badge_honey": {
+      "on": true,
+      "auto": false,
+      "amount": 5,
+      "uptime": 1
+    },
+    "badge_quest": {
+      "on": true,
+      "auto": false,
+      "amount": 5,
+      "uptime": 1
+    },
+    "badge_battle": {
+      "on": true,
+      "auto": false,
+      "amount": 5,
+      "uptime": 1
+    },
+    "badge_ability": {
+      "on": true,
+      "auto": false,
+      "amount": 5,
+      "uptime": 1
+    },
+    "badge_goo": {
+      "on": true,
+      "auto": false,
+      "amount": 5,
+      "uptime": 1
+    },
+    "badge_playtime": {
+      "on": true,
+      "auto": false,
+      "amount": 5,
+      "uptime": 1
+    },
+    "badge_sticker_stack": {
+      "on": true,
+      "auto": false,
+      "amount": 4,
+      "uptime": 1
+    },
+    "badge_hive_combo": {
+      "on": true,
+      "auto": false,
+      "amount": 5,
+      "uptime": 1
+    },
+    "badge_sunflower": {
+      "on": true,
+      "auto": false,
+      "amount": 5,
+      "uptime": 1
+    },
+    "badge_dandelion": {
+      "on": true,
+      "auto": false,
+      "amount": 5,
+      "uptime": 1
+    },
+    "badge_mushroom": {
+      "on": true,
+      "auto": false,
+      "amount": 5,
+      "uptime": 1
+    },
+    "badge_blue_flower": {
+      "on": true,
+      "auto": false,
+      "amount": 5,
+      "uptime": 1
+    },
+    "badge_clover": {
+      "on": true,
+      "auto": false,
+      "amount": 5,
+      "uptime": 1
+    },
+    "badge_spider": {
+      "on": true,
+      "auto": false,
+      "amount": 5,
+      "uptime": 1
+    },
+    "badge_strawberry": {
+      "on": true,
+      "auto": false,
+      "amount": 5,
+      "uptime": 1
+    },
+    "badge_bamboo": {
+      "on": true,
+      "auto": false,
+      "amount": 5,
+      "uptime": 1
+    },
+    "badge_pineapple": {
+      "on": true,
+      "auto": false,
+      "amount": 5,
+      "uptime": 1
+    },
+    "badge_pumpkin": {
+      "on": true,
+      "auto": false,
+      "amount": 5,
+      "uptime": 1
+    },
+    "badge_cactus": {
+      "on": true,
+      "auto": false,
+      "amount": 5,
+      "uptime": 1
+    },
+    "badge_rose": {
+      "on": true,
+      "auto": false,
+      "amount": 5,
+      "uptime": 1
+    },
+    "badge_pine_tree": {
+      "on": true,
+      "auto": false,
+      "amount": 5,
+      "uptime": 1
+    },
+    "badge_stump": {
+      "on": true,
+      "auto": false,
+      "amount": 5,
+      "uptime": 1
+    },
+    "badge_coconut": {
+      "on": true,
+      "auto": false,
+      "amount": 5,
+      "uptime": 1
+    },
+    "badge_pepper": {
+      "on": true,
+      "auto": false,
+      "amount": 5,
+      "uptime": 1
+    },
+    "badge_hive_hub": {
+      "on": true,
+      "auto": false,
+      "amount": 5,
+      "uptime": 1
+    },
+    "badge_mountain_top": {
+      "on": true,
+      "auto": false,
+      "amount": 5,
+      "uptime": 1
+    },
+    "red_boost": {
+      "on": true,
+      "auto": true,
+      "amount": 1,
+      "uptime": 1
+    },
+    "blue_boost": {
+      "on": true,
+      "auto": true,
+      "amount": 1,
+      "uptime": 1
+    },
+    "white_boost": {
+      "on": true,
+      "auto": true,
+      "amount": 1,
+      "uptime": 1
+    },
+    "haste": {
+      "on": true,
+      "auto": true,
+      "amount": 1,
+      "uptime": 1
+    },
+    "focus": {
+      "on": true,
+      "auto": true,
+      "amount": 1,
+      "uptime": 1
+    },
+    "melody": {
+      "on": true,
+      "auto": true,
+      "amount": 1,
+      "uptime": 1
+    },
+    "rage": {
+      "on": true,
+      "auto": true,
+      "amount": 1,
+      "uptime": 1
+    },
+    "baby_love": {
+      "on": true,
+      "auto": true,
+      "amount": 1,
+      "uptime": 1
+    },
+    "bomb_combo": {
+      "on": true,
+      "auto": true,
+      "amount": 1,
+      "uptime": 1
+    },
+    "inspire": {
+      "on": true,
+      "auto": true,
+      "amount": 1,
+      "uptime": 1
+    },
+    "pollen_mark": {
+      "on": true,
+      "auto": true,
+      "amount": 1,
+      "uptime": 1
+    },
+    "honey_mark": {
+      "on": true,
+      "auto": true,
+      "amount": 1,
+      "uptime": 1
+    },
+    "red_bomb_sync": {
+      "on": true,
+      "auto": true,
+      "amount": 1,
+      "uptime": 1
+    },
+    "blue_bomb_sync": {
+      "on": true,
+      "auto": true,
+      "amount": 1,
+      "uptime": 1
+    },
+    "black_bear_morph": {
+      "on": true,
+      "auto": true,
+      "amount": 1,
+      "uptime": 1
+    },
+    "puppy_love": {
+      "on": true,
+      "auto": true,
+      "amount": 1,
+      "uptime": 1
+    },
+    "balloon_aura": {
+      "on": true,
+      "auto": true,
+      "amount": 1,
+      "uptime": 1
+    },
+    "flame_fuel": {
+      "on": true,
+      "auto": true,
+      "amount": 1,
+      "uptime": 1
+    },
+    "pop_star_aura": {
+      "on": true,
+      "auto": true,
+      "amount": 1,
+      "uptime": 1
+    },
+    "x2_bee_gather": {
+      "on": true,
+      "auto": false,
+      "amount": 1,
+      "uptime": 1
+    },
+    "x2_convert_speed": {
+      "on": true,
+      "auto": false,
+      "amount": 1,
+      "uptime": 1
+    },
+    "x2_ticket_chance": {
+      "on": true,
+      "auto": false,
+      "amount": 1,
+      "uptime": 1
+    },
+    "blue_extract": {
+      "on": true,
+      "auto": false,
+      "amount": 1,
+      "uptime": 1
+    },
+    "oil": {
+      "on": true,
+      "auto": false,
+      "amount": 1,
+      "uptime": 1
+    },
+    "enzymes": {
+      "on": true,
+      "auto": false,
+      "amount": 1,
+      "uptime": 1
+    },
+    "comforting_nectar": {
+      "on": true,
+      "auto": false,
+      "amount": 24,
+      "uptime": 1
+    },
+    "motivating_nectar": {
+      "on": true,
+      "auto": false,
+      "amount": 24,
+      "uptime": 1
+    },
+    "satisfying_nectar": {
+      "on": true,
+      "auto": false,
+      "amount": 24,
+      "uptime": 1
+    },
+    "refreshing_nectar": {
+      "on": true,
+      "auto": false,
+      "amount": 24,
+      "uptime": 1
+    },
+    "invigorating_nectar": {
+      "on": true,
+      "auto": false,
+      "amount": 24,
+      "uptime": 1
+    },
+    "science_enhancement": {
+      "on": true,
+      "auto": false,
+      "amount": 31,
+      "uptime": 1
+    },
+    "bubble_bloat": {
+      "on": true,
+      "auto": false,
+      "amount": 2.5,
+      "uptime": 1
+    },
+    "polar_power": {
+      "on": true,
+      "auto": false,
+      "amount": 1500,
+      "uptime": 1
+    },
+    "balloon_blessing": {
+      "on": true,
+      "auto": false,
+      "amount": 98,
+      "uptime": 1
+    },
+    "red_drive_bee": {
+      "on": true,
+      "auto": false,
+      "amount": 500,
+      "uptime": 1
+    },
+    "blue_drive_bee": {
+      "on": true,
+      "auto": false,
+      "amount": 500,
+      "uptime": 1
+    },
+    "white_drive_bee": {
+      "on": true,
+      "auto": false,
+      "amount": 500,
+      "uptime": 1
+    },
+    "glitched_drive_bee": {
+      "on": true,
+      "auto": false,
+      "amount": 500,
+      "uptime": 1
+    },
+    "tide_blessing": {
+      "on": true,
+      "auto": false,
+      "amount": 4,
+      "uptime": 1
+    },
+    "sticker_stack_max": {
+      "on": true,
+      "auto": false,
+      "amount": 1,
+      "uptime": 1
+    }
+  },
+  "stickers": [],
+  "custom": [],
+  "scenario": {
+    "fieldBoostIncludesBase": true,
+    "matchingColorGather": 2,
+    "abilityLevelIncludesBase": true,
+    "multiplyGatherMutation": false,
+    "conversionEfficiency": 1,
+    "balloonHeight": 21.418,
+    "bagHeight": 5,
+    "balloonFieldBoostFactor": 1,
+    "flowerShares": {},
+    "field": "Pine Tree Forest",
+    "gatherMinutes": 8,
+    "atHive": false,
+    "timeAveraged": true
+  }
+}

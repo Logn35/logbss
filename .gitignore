@@ -1,0 +1,21 @@
+# Only the program itself is shared. Everything else in this folder is private or built:
+# hives, reports, recordings, research, notes, dist and release.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/HiveCalc.slnx
+!/publish.ps1
+!/release.ps1
+!/src/
+!/data/
+!/examples/
+!/packaging/
+bin/
+obj/
+*.user
+*.bak
+*.pdb
+# Hives and reports of real players
+/src/HiveCalc.Tests/Layouts/
+/src/HiveCalc.Tests/Private/

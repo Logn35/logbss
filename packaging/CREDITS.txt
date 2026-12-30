@@ -1,0 +1,22 @@
+Bee Swarm Simulator and its pictures belong to their owner, Onett.
+Hive Calculator is made by players. It is not connected to Onett or Roblox.
+
+Game data
+  Bee Swarm Simulator Wiki, bee-swarm-simulator.fandom.com
+    (text under CC BY-SA)
+  bss-tools.com                 bees, combos, mutations
+  bssmeta.org                   blooms, amulets
+  outputlag.com                 buffs
+  mixante                       combos, for comparison
+  Community sheets by players   beequips, tokens
+
+Examples
+  From published guides for blue hives. "Blue with combos" was worked out
+  with this program.
+
+Reading report pictures
+  Reports of Revolution Macro.
+  Digits after the typeface Roboto, Google, Apache License 2.0.
+
+Program
+  .NET, Microsoft and contributors, MIT License, dotnet.microsoft.com

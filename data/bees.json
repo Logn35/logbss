@@ -1,0 +1,2596 @@
+{
+ "source": {
+  "stats": "https://bss-tools.com hive data (game files), compared with the wiki page of every bee",
+  "checked": "2026-12-27"
+ },
+ "rules": {
+  "giftedMultiplier": {
+   "gather": 1.5,
+   "convert": 1.5,
+   "attack": 1.5
+  },
+  "buffs": "token buffs: research/findings/mechanics.json",
+  "perLevel": "see mechanics.json \"bee\"",
+  "eventUnique": "only one of each Event bee can be in the hive",
+  "giftedEffects": "hive bonus; counts once per gifted bee type"
+ },
+ "bees": [
+  {
+   "id": "Basic",
+   "name": "Basic Bee",
+   "color": "Colorless",
+   "rarity": "Common",
+   "gather": 10,
+   "gatherTime": 4,
+   "convert": 80,
+   "convertTime": 4,
+   "attack": 1,
+   "energy": 20,
+   "speed": 14,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "x1.2 Pollen",
+   "giftedEffects": [
+    {
+     "stat": "Pollen",
+     "op": "mul",
+     "value": 1.2,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Basic_Bee"
+    }
+   ],
+   "tokens": [],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": "Sunflower Seed",
+   "eventUnique": false,
+   "bonuses": "",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Basic_Bee",
+   "likesFields": [
+    "Sunflower Field",
+    "Clover Field",
+    "Mountain Top Field"
+   ],
+   "dislikesFields": [
+    "Spider Field"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Bomber",
+   "name": "Bomber Bee",
+   "color": "Colorless",
+   "rarity": "Rare",
+   "gather": 10,
+   "gatherTime": 4,
+   "convert": 120,
+   "convertTime": 4,
+   "attack": 2,
+   "energy": 20,
+   "speed": 15.4,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "x1.1 Bomb Pollen",
+   "giftedEffects": [
+    {
+     "stat": "Bomb Pollen",
+     "op": "mul",
+     "value": 1.1,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Bomber_Bee"
+    }
+   ],
+   "tokens": [
+    "Buzz Bomb"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": "Sunflower Seed",
+   "eventUnique": false,
+   "bonuses": "+10% Movespeed, +40 Convert Amount, +1 Attack",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Bomber_Bee",
+   "likesFields": [
+    "Dandelion Field",
+    "Cactus Field"
+   ],
+   "dislikesFields": [
+    "Pumpkin Patch"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Brave",
+   "name": "Brave Bee",
+   "color": "Colorless",
+   "rarity": "Rare",
+   "gather": 10,
+   "gatherTime": 4,
+   "convert": 200,
+   "convertTime": 4,
+   "attack": 6,
+   "energy": 30,
+   "speed": 16.8,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "+1 Bee Attack",
+   "giftedEffects": [
+    {
+     "stat": "Bee Attack",
+     "op": "add",
+     "value": 1,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Brave_Bee"
+    }
+   ],
+   "tokens": [],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": "Pineapple",
+   "eventUnique": false,
+   "bonuses": "+20% Movespeed, +50% Energy, +120 Convert Amount, +5 Attack",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Brave_Bee",
+   "likesFields": [
+    "Clover Field",
+    "Spider Field"
+   ],
+   "dislikesFields": [
+    "Dandelion Field"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Bumble",
+   "name": "Bumble Bee",
+   "color": "Blue",
+   "rarity": "Rare",
+   "gather": 18,
+   "gatherTime": 4,
+   "convert": 80,
+   "convertTime": 4,
+   "attack": 1,
+   "energy": 40,
+   "speed": 10.5,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "x1.1 Capacity",
+   "giftedEffects": [
+    {
+     "stat": "Capacity",
+     "op": "mul",
+     "value": 1.1,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Bumble_Bee"
+    }
+   ],
+   "tokens": [
+    "Blue Bomb"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": "Blueberry",
+   "eventUnique": false,
+   "bonuses": "+100% Energy, +8 Gather Amount, -25% Movespeed",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Bumble_Bee",
+   "likesFields": [
+    "Blue Flower Field",
+    "Stump Field"
+   ],
+   "dislikesFields": [
+    "Mushroom Field"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Cool",
+   "name": "Cool Bee",
+   "color": "Blue",
+   "rarity": "Rare",
+   "gather": 10,
+   "gatherTime": 3,
+   "convert": 120,
+   "convertTime": 4,
+   "attack": 2,
+   "energy": 20,
+   "speed": 14,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "x1.1 Blue Pollen",
+   "giftedEffects": [
+    {
+     "stat": "Blue Pollen",
+     "op": "mul",
+     "value": 1.1,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Cool_Bee"
+    }
+   ],
+   "tokens": [
+    "Blue Boost"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": "Blueberry",
+   "eventUnique": false,
+   "bonuses": "+25% Gather Speed, +40 Convert Amount, +1 Attack",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Cool_Bee",
+   "likesFields": [
+    "Bamboo Field",
+    "Pine Tree Forest"
+   ],
+   "dislikesFields": [
+    "Strawberry Field"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Hasty",
+   "name": "Hasty Bee",
+   "color": "Colorless",
+   "rarity": "Rare",
+   "gather": 10,
+   "gatherTime": 3,
+   "convert": 80,
+   "convertTime": 3,
+   "attack": 1,
+   "energy": 20,
+   "speed": 19.6,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "+15% Player Movespeed",
+   "giftedEffects": [
+    {
+     "stat": "Player Movespeed",
+     "op": "mul",
+     "value": 1.15,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Hasty_Bee"
+    }
+   ],
+   "tokens": [
+    "Haste"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": "Pineapple",
+   "eventUnique": false,
+   "bonuses": "+40% Movespeed, +25% Gather and Convert Speed",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Hasty_Bee",
+   "likesFields": [
+    "Sunflower Field",
+    "Cactus Field"
+   ],
+   "dislikesFields": [
+    "Pumpkin Patch",
+    "Stump Field"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Looker",
+   "name": "Looker Bee",
+   "color": "Colorless",
+   "rarity": "Rare",
+   "gather": 13,
+   "gatherTime": 4,
+   "convert": 160,
+   "convertTime": 4,
+   "attack": 1,
+   "energy": 20,
+   "speed": 14,
+   "critChance": 0.05,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "+25% Critical Power",
+   "giftedEffects": [
+    {
+     "stat": "Critical Power",
+     "op": "pct",
+     "value": 0.25,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Looker_Bee"
+    }
+   ],
+   "tokens": [
+    "Focus"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": "Sunflower Seed",
+   "eventUnique": false,
+   "bonuses": "+80 Convert Amount, +3 Gather Amount, +5% Critical Chance",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Looker_Bee",
+   "likesFields": [
+    "Clover Field",
+    "Mountain Top Field"
+   ],
+   "dislikesFields": [
+    "Sunflower Field",
+    "Pepper Patch"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Rad",
+   "name": "Rad Bee",
+   "color": "Red",
+   "rarity": "Rare",
+   "gather": 13,
+   "gatherTime": 4,
+   "convert": 80,
+   "convertTime": 3,
+   "attack": 1,
+   "energy": 20,
+   "speed": 14,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "x1.1 Red Pollen",
+   "giftedEffects": [
+    {
+     "stat": "Red Pollen",
+     "op": "mul",
+     "value": 1.1,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Rad_Bee"
+    }
+   ],
+   "tokens": [
+    "Red Boost"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": "Strawberry",
+   "eventUnique": false,
+   "bonuses": "+25% Convert Speed, +3 Gather Amount",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Rad_Bee",
+   "likesFields": [
+    "Mushroom Field",
+    "Rose Field"
+   ],
+   "dislikesFields": [
+    "Pine Tree Forest"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Rascal",
+   "name": "Rascal Bee",
+   "color": "Red",
+   "rarity": "Rare",
+   "gather": 10,
+   "gatherTime": 4,
+   "convert": 80,
+   "convertTime": 4,
+   "attack": 3,
+   "energy": 20,
+   "speed": 16.1,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "x1.25 Red Bomb Pollen",
+   "giftedEffects": [
+    {
+     "stat": "Red Bomb Pollen",
+     "op": "mul",
+     "value": 1.25,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Rascal_Bee"
+    }
+   ],
+   "tokens": [
+    "Red Bomb"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": "Strawberry",
+   "eventUnique": false,
+   "bonuses": "+15% Movespeed, +2 Attack",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Rascal_Bee",
+   "likesFields": [
+    "Mushroom Field",
+    "Rose Field"
+   ],
+   "dislikesFields": [
+    "Pine Tree Forest"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Stubborn",
+   "name": "Stubborn Bee",
+   "color": "Colorless",
+   "rarity": "Rare",
+   "gather": 10,
+   "gatherTime": 4,
+   "convert": 80,
+   "convertTime": 3,
+   "attack": 2,
+   "energy": 20,
+   "speed": 11.9,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "+15% Ability Token Lifespan",
+   "giftedEffects": [
+    {
+     "stat": "Ability Token Lifespan",
+     "op": "pct",
+     "value": 0.15,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Stubborn_Bee"
+    }
+   ],
+   "tokens": [
+    "Pollen Mark"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": "Strawberry",
+   "eventUnique": false,
+   "bonuses": "-15% Movespeed, +25% Convert Speed, +1 Attack",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Stubborn_Bee",
+   "likesFields": [
+    "Dandelion Field",
+    "Pineapple Patch"
+   ],
+   "dislikesFields": [
+    "Rose Field"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Bubble",
+   "name": "Bubble Bee",
+   "color": "Blue",
+   "rarity": "Epic",
+   "gather": 10,
+   "gatherTime": 4,
+   "convert": 160,
+   "convertTime": 4,
+   "attack": 3,
+   "energy": 20,
+   "speed": 16.1,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "x1.25 Bubble Pollen",
+   "giftedEffects": [
+    {
+     "stat": "Bubble Pollen",
+     "op": "mul",
+     "value": 1.25,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Bubble_Bee"
+    }
+   ],
+   "tokens": [
+    "Blue Bomb"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [
+    {
+     "name": "Gathering Bubbles",
+     "text": "35% chance (50% if gifted) to spawn a Bubble when gathering.",
+     "effects": [
+      {
+       "stat": "Gathering Bubbles Chance",
+       "op": "pct",
+       "value": 0.35,
+       "scope": "bee"
+      }
+     ],
+     "giftedOnly": false,
+     "replacedWhenGifted": true
+    },
+    {
+     "name": "Gathering Bubbles",
+     "text": "35% chance (50% if gifted) to spawn a Bubble when gathering.",
+     "effects": [
+      {
+       "stat": "Gathering Bubbles Chance",
+       "op": "pct",
+       "value": 0.5,
+       "scope": "bee"
+      }
+     ],
+     "giftedOnly": true
+    }
+   ],
+   "favTreat": "Blueberry",
+   "eventUnique": false,
+   "bonuses": "+15% Movespeed, +80 Convert Amount, +2 Attack",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Bubble_Bee",
+   "likesFields": [
+    "Blue Flower Field",
+    "Pine Tree Forest"
+   ],
+   "dislikesFields": [
+    "Strawberry Field"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Bucko",
+   "name": "Bucko Bee",
+   "color": "Blue",
+   "rarity": "Epic",
+   "gather": 17,
+   "gatherTime": 4,
+   "convert": 80,
+   "convertTime": 3,
+   "attack": 6,
+   "energy": 30,
+   "speed": 15.4,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "+20% Blue Field Capacity",
+   "giftedEffects": [
+    {
+     "stat": "Blue Field Capacity",
+     "op": "pct",
+     "value": 0.2,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Bucko_Bee"
+    }
+   ],
+   "tokens": [
+    "Blue Boost"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": "Blueberry",
+   "eventUnique": false,
+   "bonuses": "+10% Movespeed, +50% Energy, +5 Attack, +7 Gather Amount, +25% Convert Speed",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Bucko_Bee",
+   "likesFields": [
+    "Blue Flower Field",
+    "Bamboo Field",
+    "Pine Tree Forest"
+   ],
+   "dislikesFields": [
+    "Strawberry Field",
+    "Rose Field"
+   ],
+   "wikiDiff": {
+    "attack": 5
+   },
+   "conf": "medium"
+  },
+  {
+   "id": "Commander",
+   "name": "Commander Bee",
+   "color": "Colorless",
+   "rarity": "Epic",
+   "gather": 15,
+   "gatherTime": 4,
+   "convert": 80,
+   "convertTime": 4,
+   "attack": 4,
+   "energy": 30,
+   "speed": 14,
+   "critChance": 0.05,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "+3% Critical Chance",
+   "giftedEffects": [
+    {
+     "stat": "Critical Chance",
+     "op": "pct",
+     "value": 0.03,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Commander_Bee"
+    }
+   ],
+   "tokens": [
+    "Focus",
+    "Buzz Bomb"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": "Sunflower Seed",
+   "eventUnique": false,
+   "bonuses": "+50% Energy, +5 Gather Amount, +5% Critical Chance, +3 Attack",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Commander_Bee",
+   "likesFields": [
+    "Spider Field",
+    "Cactus Field"
+   ],
+   "dislikesFields": [
+    "Dandelion Field"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Demo",
+   "name": "Demo Bee",
+   "color": "Colorless",
+   "rarity": "Epic",
+   "gather": 10,
+   "gatherTime": 4,
+   "convert": 330,
+   "convertTime": 4,
+   "attack": 3,
+   "energy": 20,
+   "speed": 16.8,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "x1.25 Buzz Bomb Pollen",
+   "giftedEffects": [
+    {
+     "stat": "Buzz Bomb Pollen",
+     "op": "mul",
+     "value": 1.25,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Demo_Bee"
+    }
+   ],
+   "tokens": [
+    "Buzz Bomb+"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": "Sunflower Seed",
+   "eventUnique": false,
+   "bonuses": "+20% Movespeed, +170 Convert Amount, +2 Attack",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Demo_Bee",
+   "likesFields": [
+    "Dandelion Field",
+    "Cactus Field"
+   ],
+   "dislikesFields": [
+    "Rose Field"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Exhausted",
+   "name": "Exhausted Bee",
+   "color": "Colorless",
+   "rarity": "Epic",
+   "gather": 10,
+   "gatherTime": 4.6,
+   "convert": 240,
+   "convertTime": 4,
+   "attack": 2,
+   "energy": null,
+   "speed": 10.5,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "unlimitedEnergy": true,
+   "giftedText": "+20% White Field Capacity",
+   "giftedEffects": [
+    {
+     "stat": "White Field Capacity",
+     "op": "pct",
+     "value": 0.2,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Exhausted_Bee"
+    }
+   ],
+   "tokens": [
+    "Buzz Bomb",
+    "Token Link"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [
+    {
+     "name": "Doesn't sleep",
+     "text": "Doesn't require sleep (unlimited energy).",
+     "effects": [],
+     "giftedOnly": false
+    }
+   ],
+   "favTreat": "Pineapple",
+   "eventUnique": false,
+   "bonuses": "-15% Movespeed and Gather Speed, +160 Convert Amount, +1 Attack. Doesn't require sleep",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Exhausted_Bee",
+   "likesFields": [
+    "Stump Field",
+    "Sunflower Field",
+    "Dandelion Field"
+   ],
+   "dislikesFields": [
+    "Cactus Field"
+   ],
+   "wikiDiff": {
+    "favTreat": null
+   },
+   "conf": "medium"
+  },
+  {
+   "id": "Fire",
+   "name": "Fire Bee",
+   "color": "Red",
+   "rarity": "Epic",
+   "gather": 10,
+   "gatherTime": 4,
+   "convert": 80,
+   "convertTime": 4,
+   "attack": 4,
+   "energy": 25,
+   "speed": 11.2,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "x1.25 Flame Pollen",
+   "giftedEffects": [
+    {
+     "stat": "Flame Pollen",
+     "op": "mul",
+     "value": 1.25,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Fire_Bee"
+    }
+   ],
+   "tokens": [
+    "Red Bomb+"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [
+    {
+     "name": "Gathering Flames",
+     "text": "35% chance (50% if gifted) to spawn a Flame when gathering.",
+     "effects": [
+      {
+       "stat": "Gathering Flames Chance",
+       "op": "pct",
+       "value": 0.35,
+       "scope": "bee"
+      }
+     ],
+     "giftedOnly": false,
+     "replacedWhenGifted": true
+    },
+    {
+     "name": "Gathering Flames",
+     "text": "35% chance (50% if gifted) to spawn a Flame when gathering.",
+     "effects": [
+      {
+       "stat": "Gathering Flames Chance",
+       "op": "pct",
+       "value": 0.5,
+       "scope": "bee"
+      }
+     ],
+     "giftedOnly": true
+    }
+   ],
+   "favTreat": "Pineapple",
+   "eventUnique": false,
+   "bonuses": "-20% Movespeed, +25% Energy, +3 Attack",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Fire_Bee",
+   "likesFields": [
+    "Mushroom Field",
+    "Strawberry Field"
+   ],
+   "dislikesFields": [
+    "Pine Tree Forest"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Frosty",
+   "name": "Frosty Bee",
+   "color": "Blue",
+   "rarity": "Epic",
+   "gather": 10,
+   "gatherTime": 4,
+   "convert": 80,
+   "convertTime": 4,
+   "attack": 2,
+   "energy": 25,
+   "speed": 11.2,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "x1.25 Blue Bomb Pollen",
+   "giftedEffects": [
+    {
+     "stat": "Blue Bomb Pollen",
+     "op": "mul",
+     "value": 1.25,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Frosty_Bee"
+    }
+   ],
+   "tokens": [
+    "Blue Boost",
+    "Blue Bomb+"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": "Blueberry",
+   "eventUnique": false,
+   "bonuses": "+25% Energy, -20% Movespeed, +1 Attack",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Frosty_Bee",
+   "likesFields": [
+    "Blue Flower Field",
+    "Mountain Top Field"
+   ],
+   "dislikesFields": [
+    "Mushroom Field",
+    "Pepper Patch"
+   ],
+   "wikiDiff": {
+    "attack": 1
+   },
+   "conf": "medium"
+  },
+  {
+   "id": "Honey",
+   "name": "Honey Bee",
+   "color": "Colorless",
+   "rarity": "Epic",
+   "gather": 10,
+   "gatherTime": 4,
+   "convert": 360,
+   "convertTime": 2,
+   "attack": 2,
+   "energy": 20,
+   "speed": 14,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "x1.5 Honey From Tokens",
+   "giftedEffects": [
+    {
+     "stat": "Honey From Tokens",
+     "op": "mul",
+     "value": 1.5,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Honey_Bee"
+    }
+   ],
+   "tokens": [
+    "Honey Gift",
+    "Honey Mark"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": "Pineapple",
+   "eventUnique": false,
+   "bonuses": "+280 Convert Amount, +50% Convert Speed, +1 Attack",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Honey_Bee",
+   "likesFields": [
+    "Pumpkin Patch",
+    "Mountain Top Field"
+   ],
+   "dislikesFields": [
+    "Spider Field"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Rage",
+   "name": "Rage Bee",
+   "color": "Red",
+   "rarity": "Epic",
+   "gather": 10,
+   "gatherTime": 4,
+   "convert": 80,
+   "convertTime": 4,
+   "attack": 5,
+   "energy": 20,
+   "speed": 15.4,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "+10% Bee Attack",
+   "giftedEffects": [
+    {
+     "stat": "Bee Attack",
+     "op": "pct",
+     "value": 0.1,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Rage_Bee"
+    }
+   ],
+   "tokens": [
+    "Rage",
+    "Token Link"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": "Strawberry",
+   "eventUnique": false,
+   "bonuses": "+4 Attack, +10% Movespeed",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Rage_Bee",
+   "likesFields": [
+    "Spider Field",
+    "Rose Field"
+   ],
+   "dislikesFields": [
+    "Blue Flower Field"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Riley",
+   "name": "Riley Bee",
+   "color": "Red",
+   "rarity": "Epic",
+   "gather": 10,
+   "gatherTime": 2,
+   "convert": 140,
+   "convertTime": 4,
+   "attack": 6,
+   "energy": 25,
+   "speed": 15.4,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "+20% Red Field Capacity",
+   "giftedEffects": [
+    {
+     "stat": "Red Field Capacity",
+     "op": "pct",
+     "value": 0.2,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Riley_Bee"
+    }
+   ],
+   "tokens": [
+    "Red Boost"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": "Strawberry",
+   "eventUnique": false,
+   "bonuses": "+10% Movespeed, +25% Energy, +5 Attack, +50% Gather Speed, +60 Convert Amount",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Riley_Bee",
+   "likesFields": [
+    "Mushroom Field",
+    "Strawberry Field",
+    "Rose Field"
+   ],
+   "dislikesFields": [
+    "Bamboo Field",
+    "Pine Tree Forest"
+   ],
+   "wikiDiff": {
+    "attack": 5
+   },
+   "conf": "medium"
+  },
+  {
+   "id": "Shocked",
+   "name": "Shocked Bee",
+   "color": "Colorless",
+   "rarity": "Epic",
+   "gather": 10,
+   "gatherTime": 4,
+   "convert": 80,
+   "convertTime": 2,
+   "attack": 2,
+   "energy": 20,
+   "speed": 19.6,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "x1.1 White Pollen",
+   "giftedEffects": [
+    {
+     "stat": "White Pollen",
+     "op": "mul",
+     "value": 1.1,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Shocked_Bee"
+    }
+   ],
+   "tokens": [
+    "Haste",
+    "Token Link"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [
+    {
+     "name": "Short Sleep",
+     "text": "-50% sleep time.",
+     "effects": [
+      {
+       "stat": "Sleep Time",
+       "op": "pct",
+       "value": -0.5,
+       "scope": "bee"
+      }
+     ],
+     "giftedOnly": false
+    }
+   ],
+   "favTreat": "Pineapple",
+   "eventUnique": false,
+   "bonuses": "+40% Movespeed, +50% Convert Speed, +1 Attack, -50% Sleep Time",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Shocked_Bee",
+   "likesFields": [
+    "Spider Field",
+    "Pineapple Patch"
+   ],
+   "dislikesFields": [
+    "Mushroom Field"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Baby",
+   "name": "Baby Bee",
+   "color": "Colorless",
+   "rarity": "Legendary",
+   "gather": 10,
+   "gatherTime": 5,
+   "convert": 80,
+   "convertTime": 5,
+   "attack": 0,
+   "energy": 15,
+   "speed": 10.5,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "+25% Loot Luck",
+   "giftedEffects": [
+    {
+     "stat": "Loot Luck",
+     "op": "pct",
+     "value": 0.25,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Baby_Bee"
+    }
+   ],
+   "tokens": [
+    "Baby Love"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": "Strawberry",
+   "eventUnique": false,
+   "bonuses": "-25% Speed and Energy. Can't attack",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Baby_Bee",
+   "likesFields": [
+    "Dandelion Field",
+    "Sunflower Field",
+    "Mushroom Field",
+    "Blue Flower Field"
+   ],
+   "dislikesFields": [
+    "Rose Field",
+    "Cactus Field",
+    "Pine Tree Forest",
+    "Spider Field",
+    "Pepper Patch",
+    "Stump Field"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Carpenter",
+   "name": "Carpenter Bee",
+   "color": "Colorless",
+   "rarity": "Legendary",
+   "gather": 10,
+   "gatherTime": 3,
+   "convert": 120,
+   "convertTime": 4,
+   "attack": 5,
+   "energy": 25,
+   "speed": 11.2,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "x1.25 Tool Pollen",
+   "giftedEffects": [
+    {
+     "stat": "Tool Pollen",
+     "op": "mul",
+     "value": 1.25,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Carpenter_Bee"
+    }
+   ],
+   "tokens": [
+    "Honey Mark+",
+    "Pollen Mark"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": "Sunflower Seed",
+   "eventUnique": false,
+   "bonuses": "-20% Movespeed, +25% Energy, +25% Gather Speed, +40 Convert Amount, +4 Attack",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Carpenter_Bee",
+   "likesFields": [
+    "Bamboo Field",
+    "Pine Tree Forest"
+   ],
+   "dislikesFields": [
+    "Mountain Top Field"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Demon",
+   "name": "Demon Bee",
+   "color": "Red",
+   "rarity": "Legendary",
+   "gather": 35,
+   "gatherTime": 4,
+   "convert": 60,
+   "convertTime": 4,
+   "attack": 8,
+   "energy": 20,
+   "speed": 10.5,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0.1,
+   "giftedText": "+20% Instant Bomb Conversion",
+   "giftedEffects": [
+    {
+     "stat": "Instant Bomb Conversion",
+     "op": "pct",
+     "value": 0.2,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Demon_Bee"
+    }
+   ],
+   "tokens": [
+    "Red Bomb",
+    "Red Bomb+"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [
+    {
+     "name": "Gathering Flames",
+     "text": "65% chance (85% if gifted) to spawn a Flame when gathering.",
+     "effects": [
+      {
+       "stat": "Gathering Flames Chance",
+       "op": "pct",
+       "value": 0.65,
+       "scope": "bee"
+      }
+     ],
+     "giftedOnly": false,
+     "replacedWhenGifted": true
+    },
+    {
+     "name": "Gathering Flames",
+     "text": "65% chance (85% if gifted) to spawn a Flame when gathering.",
+     "effects": [
+      {
+       "stat": "Gathering Flames Chance",
+       "op": "pct",
+       "value": 0.85,
+       "scope": "bee"
+      }
+     ],
+     "giftedOnly": true
+    },
+    {
+     "name": "Gifted Instant Conversion",
+     "text": "+20% Instant Conversion instead of +10% when gifted.",
+     "effects": [
+      {
+       "stat": "Instant Conversion",
+       "op": "pct",
+       "value": 0.1,
+       "cond": "added to the base 10%",
+       "scope": "bee"
+      }
+     ],
+     "giftedOnly": true
+    }
+   ],
+   "favTreat": "Pineapple",
+   "eventUnique": false,
+   "bonuses": "-25% Movespeed, +25 Gather Amount, -20 Convert Amount, +10% Instant Conversion (20% if Gifted), +6 Attack",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Demon_Bee",
+   "likesFields": [
+    "Mushroom Field",
+    "Spider Field"
+   ],
+   "dislikesFields": [
+    "Mountain Top Field"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Diamond",
+   "name": "Diamond Bee",
+   "color": "Blue",
+   "rarity": "Legendary",
+   "gather": 10,
+   "gatherTime": 4,
+   "convert": 1000,
+   "convertTime": 4,
+   "attack": 1,
+   "energy": 20,
+   "speed": 14,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "x1.2 Convert Rate",
+   "giftedEffects": [
+    {
+     "stat": "Convert Rate",
+     "op": "mul",
+     "value": 1.2,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Diamond_Bee"
+    }
+   ],
+   "tokens": [
+    "Blue Boost",
+    "Honey Gift+"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [
+    {
+     "name": "Shimmering Honey",
+     "text": "When converting at the hive this bee grants 25% bonus honey (+2.5% per level). Doubled if gifted.",
+     "effects": [
+      {
+       "stat": "Honey At Hive",
+       "op": "pct",
+       "value": 0.25,
+       "perLevel": 0.025,
+       "cond": "honey converted at the hive by this bee",
+       "formula": "0.25+0.025*level",
+       "scope": "bee"
+      }
+     ],
+     "giftedOnly": false,
+     "replacedWhenGifted": true,
+     "rule": "Separate multiplier on the honey this bee converts: x(1+bonus), not added to other Honey At Hive percents."
+    },
+    {
+     "name": "Shimmering Honey",
+     "text": "When converting at the hive this bee grants 25% bonus honey (+2.5% per level). Doubled if gifted.",
+     "effects": [
+      {
+       "stat": "Honey At Hive",
+       "op": "pct",
+       "value": 0.5,
+       "perLevel": 0.05,
+       "cond": "honey converted at the hive by this bee",
+       "formula": "2*(0.25+0.025*level)",
+       "scope": "bee"
+      }
+     ],
+     "giftedOnly": true,
+     "rule": "Separate multiplier on the honey this bee converts: x(1+bonus), not added to other Honey At Hive percents."
+    }
+   ],
+   "favTreat": "Blueberry",
+   "eventUnique": false,
+   "bonuses": "+920 Convert Amount",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Diamond_Bee",
+   "likesFields": [
+    "Blue Flower Field",
+    "Pineapple Patch"
+   ],
+   "dislikesFields": [
+    "Rose Field"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Lion",
+   "name": "Lion Bee",
+   "color": "Colorless",
+   "rarity": "Legendary",
+   "gather": 20,
+   "gatherTime": 4,
+   "convert": 180,
+   "convertTime": 2,
+   "attack": 10,
+   "energy": 60,
+   "speed": 19.6,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "+5% Gifted Bee Pollen",
+   "giftedEffects": [
+    {
+     "stat": "Gifted Bee Pollen",
+     "op": "pct",
+     "value": 0.05,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Lion_Bee"
+    }
+   ],
+   "tokens": [
+    "Buzz Bomb+"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": "Pineapple",
+   "eventUnique": false,
+   "bonuses": "+200% Energy, +40% Movespeed, +50% Convert Speed, +100 Convert Amount, +10 Gather Amount, +9 Attack",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Lion_Bee",
+   "likesFields": [
+    "Ant Field",
+    "Pineapple Patch"
+   ],
+   "dislikesFields": [
+    "Clover Field"
+   ],
+   "wikiDiff": {
+    "convert": 160
+   },
+   "conf": "medium"
+  },
+  {
+   "id": "Music",
+   "name": "Music Bee",
+   "color": "Colorless",
+   "rarity": "Legendary",
+   "gather": 16,
+   "gatherTime": 4,
+   "convert": 240,
+   "convertTime": 4,
+   "attack": 1,
+   "energy": 20,
+   "speed": 16.1,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "+25% Pollen From Bee Gathering",
+   "giftedEffects": [
+    {
+     "stat": "Bee Gather Pollen",
+     "op": "pct",
+     "value": 0.25,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Music_Bee"
+    }
+   ],
+   "tokens": [
+    "Melody",
+    "Focus",
+    "Token Link"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": "Blueberry",
+   "eventUnique": false,
+   "bonuses": "+15% Movespeed, +6 Gather Amount, +160 Convert Amount",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Music_Bee",
+   "likesFields": [
+    "Clover Field",
+    "Dandelion Field"
+   ],
+   "dislikesFields": [
+    "Cactus Field"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Ninja",
+   "name": "Ninja Bee",
+   "color": "Blue",
+   "rarity": "Legendary",
+   "gather": 10,
+   "gatherTime": 2,
+   "convert": 80,
+   "convertTime": 2,
+   "attack": 4,
+   "energy": 20,
+   "speed": 21,
+   "critChance": 0.1,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "+5% Bee Movespeed",
+   "giftedEffects": [
+    {
+     "stat": "Bee Movespeed",
+     "op": "pct",
+     "value": 0.05,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Ninja_Bee"
+    }
+   ],
+   "tokens": [
+    "Haste",
+    "Blue Bomb+"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": "Sunflower Seed",
+   "eventUnique": false,
+   "bonuses": "+50% Movespeed, Gather Speed, and Convert Speed, +3 Attack, +10% Critical Chance",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Ninja_Bee",
+   "likesFields": [
+    "Blue Flower Field",
+    "Bamboo Field"
+   ],
+   "dislikesFields": [
+    "Mushroom Field"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Shy",
+   "name": "Shy Bee",
+   "color": "Red",
+   "rarity": "Legendary",
+   "gather": 10,
+   "gatherTime": 2,
+   "convert": 320,
+   "convertTime": 4,
+   "attack": 2,
+   "energy": 40,
+   "speed": 18.2,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "+5% Bee Ability Pollen",
+   "giftedEffects": [
+    {
+     "stat": "Bee Ability Pollen",
+     "op": "pct",
+     "value": 0.05,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Shy_Bee"
+    }
+   ],
+   "tokens": [
+    "Red Boost",
+    "Red Bomb"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [
+    {
+     "name": "Nectar Lover",
+     "text": "Twice as likely to sip Nectar from Planters, gathers twice as much Nectar and contributes twice as much Planter growth.",
+     "effects": [
+      {
+       "stat": "Nectar From Planters",
+       "op": "mul",
+       "value": 2,
+       "scope": "bee"
+      },
+      {
+       "stat": "Planter Growth From Sipping",
+       "op": "mul",
+       "value": 2,
+       "scope": "bee"
+      },
+      {
+       "stat": "Planter Sip Chance",
+       "op": "mul",
+       "value": 2,
+       "scope": "bee"
+      }
+     ],
+     "giftedOnly": false
+    }
+   ],
+   "favTreat": "Strawberry",
+   "eventUnique": false,
+   "bonuses": "+100% Energy, +30% Movespeed, +50% Gather Speed, +240 Convert Amount, +1 Attack",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Shy_Bee",
+   "likesFields": [
+    "Strawberry Field",
+    "Pumpkin Patch"
+   ],
+   "dislikesFields": [
+    "Pine Tree Forest"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Buoyant",
+   "name": "Buoyant Bee",
+   "color": "Blue",
+   "rarity": "Mythic",
+   "gather": 15,
+   "gatherTime": 5,
+   "convert": 150,
+   "convertTime": 3,
+   "attack": 4,
+   "energy": 60,
+   "speed": 14,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "x1.2 Capacity",
+   "giftedEffects": [
+    {
+     "stat": "Capacity",
+     "op": "mul",
+     "value": 1.2,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Buoyant_Bee"
+    }
+   ],
+   "tokens": [
+    "Blue Bomb",
+    "Inflate Balloons"
+   ],
+   "giftedTokens": [
+    "Surprise Party",
+    "Inspire"
+   ],
+   "passives": [
+    {
+     "name": "Balloon Enthusiast",
+     "text": "x3 convert amount when converting from Balloons. Base attack scales up to x3 with Balloon Blessing.",
+     "effects": [
+      {
+       "stat": "Convert Amount",
+       "op": "mul",
+       "value": 3,
+       "cond": "converting from Balloons",
+       "scope": "bee"
+      },
+      {
+       "stat": "Bee Attack",
+       "op": "mul",
+       "value": 1.02,
+       "perStack": true,
+       "maxStacks": 100,
+       "stackOf": "Balloon Blessing",
+       "stackRule": "linear",
+       "conf": "medium",
+       "scope": "bee"
+      }
+     ],
+     "giftedOnly": false
+    }
+   ],
+   "favTreat": "Blueberry",
+   "eventUnique": false,
+   "bonuses": "+200% Energy, +5 Gather Amount, -25% Gather Speed, +70 Convert Amount, +25% Convert Speed, +3 Attack",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Buoyant_Bee",
+   "likesFields": [
+    "Blue Flower Field",
+    "Bamboo Field",
+    "Mountain Top Field",
+    "Coconut Field"
+   ],
+   "dislikesFields": [],
+   "conf": "high"
+  },
+  {
+   "id": "Fuzzy",
+   "name": "Fuzzy Bee",
+   "color": "Colorless",
+   "rarity": "Mythic",
+   "gather": 100,
+   "gatherTime": 6,
+   "convert": 40,
+   "convertTime": 6,
+   "attack": 3,
+   "energy": 50,
+   "speed": 11.9,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "x1.1 Bomb Power",
+   "giftedEffects": [
+    {
+     "stat": "Bomb Power",
+     "op": "mul",
+     "value": 1.1,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Fuzzy_Bee"
+    }
+   ],
+   "tokens": [
+    "Fuzz Bombs",
+    "Buzz Bomb+"
+   ],
+   "giftedTokens": [
+    "Pollen Haze",
+    "Inspire"
+   ],
+   "passives": [
+    {
+     "name": "Fuzzy Coat",
+     "text": "May pollinate up to 5 nearby flowers (9 if gifted) every time it gathers.",
+     "effects": [],
+     "giftedOnly": false
+    }
+   ],
+   "favTreat": "Pineapple",
+   "eventUnique": false,
+   "bonuses": "+150% Energy, -15% Movespeed, -50% Gather and Convert Speed, -40 Convert Amount, +90 Gather Amount, +2 Attack",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Fuzzy_Bee",
+   "likesFields": [
+    "Dandelion Field",
+    "Pine Tree Forest"
+   ],
+   "dislikesFields": [
+    "Pepper Patch"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Precise",
+   "name": "Precise Bee",
+   "color": "Red",
+   "rarity": "Mythic",
+   "gather": 20,
+   "gatherTime": 4,
+   "convert": 80,
+   "convertTime": 4,
+   "attack": 8,
+   "energy": 40,
+   "speed": 11.2,
+   "critChance": 0.05,
+   "superCritChance": 0.03,
+   "instantConversion": 0,
+   "giftedText": "+3% Super-Crit Chance",
+   "giftedEffects": [
+    {
+     "stat": "Super-Crit Chance",
+     "op": "pct",
+     "value": 0.03,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Precise_Bee"
+    }
+   ],
+   "tokens": [
+    "Target Practice"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [
+    {
+     "name": "Sniper",
+     "text": "Slow, long range shots that deal x2 damage. Accuracy counts as 1 level higher (2 if gifted) and is never below 5%. Reload time -50% after a critical hit, -75% after a super-crit.",
+     "effects": [
+      {
+       "stat": "Bee Damage",
+       "op": "mul",
+       "value": 2,
+       "cond": "fighting mobs",
+       "scope": "bee"
+      }
+     ],
+     "giftedOnly": false
+    }
+   ],
+   "favTreat": "Sunflower Seed",
+   "eventUnique": false,
+   "bonuses": "+100% Energy, -20% Movespeed, +10 Gather Amount, +5% Critical Chance, +3% Super-Crit Chance, +7 Attack",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Precise_Bee",
+   "likesFields": [
+    "Mountain Top Field",
+    "Rose Field"
+   ],
+   "dislikesFields": [
+    "Bamboo Field",
+    "Pine Tree Forest"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Spicy",
+   "name": "Spicy Bee",
+   "color": "Red",
+   "rarity": "Mythic",
+   "gather": 14,
+   "gatherTime": 4,
+   "convert": 300,
+   "convertTime": 2,
+   "attack": 5,
+   "energy": 20,
+   "speed": 14,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "+25% Flame Duration",
+   "giftedEffects": [
+    {
+     "stat": "Flame Duration",
+     "op": "pct",
+     "value": 0.25,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Spicy_Bee"
+    }
+   ],
+   "tokens": [
+    "Inferno",
+    "Rage"
+   ],
+   "giftedTokens": [
+    "Flame Fuel",
+    "Inspire"
+   ],
+   "passives": [
+    {
+     "name": "Steam Engine",
+     "text": "Movespeed and gather speed increase up to 100% with Flame Heat.",
+     "effects": [
+      {
+       "stat": "Bee Movespeed",
+       "op": "pct",
+       "min": 0,
+       "max": 1,
+       "cond": "Flame Heat",
+       "scope": "bee"
+      },
+      {
+       "stat": "Bee Gather Speed",
+       "op": "pct",
+       "min": 0,
+       "max": 1,
+       "cond": "Flame Heat",
+       "scope": "bee"
+      }
+     ],
+     "giftedOnly": false
+    }
+   ],
+   "favTreat": "Strawberry",
+   "eventUnique": false,
+   "bonuses": "+220 Convert Amount, +50% Convert Speed, +4 Gather Amount, +4 Attack",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Spicy_Bee",
+   "likesFields": [],
+   "dislikesFields": [
+    "Stump Field"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Tadpole",
+   "name": "Tadpole Bee",
+   "color": "Blue",
+   "rarity": "Mythic",
+   "gather": 10,
+   "gatherTime": 6,
+   "convert": 120,
+   "convertTime": 4,
+   "attack": 1,
+   "energy": 10,
+   "speed": 11.2,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "+25% Bubble Duration",
+   "giftedEffects": [
+    {
+     "stat": "Bubble Duration",
+     "op": "pct",
+     "value": 0.25,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Tadpole_Bee"
+    }
+   ],
+   "tokens": [
+    "Blue Boost",
+    "Summon Frog"
+   ],
+   "giftedTokens": [
+    "Baby Love",
+    "Inspire"
+   ],
+   "passives": [
+    {
+     "name": "Gathering Bubbles",
+     "text": "65% chance (85% if gifted) to spawn a Bubble when gathering.",
+     "effects": [
+      {
+       "stat": "Gathering Bubbles Chance",
+       "op": "pct",
+       "value": 0.65,
+       "scope": "bee"
+      }
+     ],
+     "giftedOnly": false,
+     "replacedWhenGifted": true
+    },
+    {
+     "name": "Gathering Bubbles",
+     "text": "65% chance (85% if gifted) to spawn a Bubble when gathering.",
+     "effects": [
+      {
+       "stat": "Gathering Bubbles Chance",
+       "op": "pct",
+       "value": 0.85,
+       "scope": "bee"
+      }
+     ],
+     "giftedOnly": true
+    }
+   ],
+   "favTreat": "Blueberry",
+   "eventUnique": false,
+   "bonuses": "+40 Convert Amount, -20% Movespeed, -50% Gather Speed and Energy",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Tadpole_Bee",
+   "likesFields": [
+    "Pine Tree Forest",
+    "Stump Field"
+   ],
+   "dislikesFields": [
+    "Cactus Field"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Vector",
+   "name": "Vector Bee",
+   "color": "Colorless",
+   "rarity": "Mythic",
+   "gather": 18,
+   "gatherTime": 4,
+   "convert": 144,
+   "convertTime": 2.72,
+   "attack": 5,
+   "energy": 45.6,
+   "speed": 16.24,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "+15% Mark Duration",
+   "giftedEffects": [
+    {
+     "stat": "Mark Duration",
+     "op": "pct",
+     "value": 0.15,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Vector_Bee"
+    }
+   ],
+   "tokens": [
+    "Pollen Mark+",
+    "Triangulate"
+   ],
+   "giftedTokens": [
+    "Mark Surge",
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": "Sunflower Seed",
+   "eventUnique": false,
+   "bonuses": "+4 Attack, +8 Gather Amount, +16% Movespeed, +32% Convert Speed, +64 Convert Amount, +128% Energy",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Vector_Bee",
+   "likesFields": [
+    "Spider Field",
+    "Coconut Field"
+   ],
+   "dislikesFields": [
+    "Pineapple Patch"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Bear",
+   "name": "Bear Bee",
+   "color": "Colorless",
+   "rarity": "Event",
+   "gather": 15,
+   "gatherTime": 2,
+   "convert": 200,
+   "convertTime": 2,
+   "attack": 5,
+   "energy": 35,
+   "speed": 14,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "+10% Pollen",
+   "giftedEffects": [
+    {
+     "stat": "Pollen",
+     "op": "pct",
+     "value": 0.1,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Bear_Bee"
+    }
+   ],
+   "tokens": [
+    "Bear Morph"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": null,
+   "eventUnique": true,
+   "bonuses": "+75% Energy, +50% Gather and Convert Speed, +5 Gather Amount, +120 Convert Amount, +4 Attack",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Bear_Bee",
+   "likesFields": [
+    "Pumpkin Patch",
+    "Pine Tree Forest"
+   ],
+   "dislikesFields": [
+    "Blue Flower Field"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Cobalt",
+   "name": "Cobalt Bee",
+   "color": "Blue",
+   "rarity": "Event",
+   "gather": 10,
+   "gatherTime": 4,
+   "convert": 140,
+   "convertTime": 3,
+   "attack": 7,
+   "energy": 35,
+   "speed": 18.2,
+   "critChance": 0.05,
+   "superCritChance": 0,
+   "instantConversion": 0.1,
+   "giftedText": "+15% Instant Blue Conversion",
+   "giftedEffects": [
+    {
+     "stat": "Instant Blue Conversion",
+     "op": "pct",
+     "value": 0.15,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Cobalt_Bee"
+    }
+   ],
+   "tokens": [
+    "Blue Pulse",
+    "Blue Bomb Sync"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": null,
+   "eventUnique": true,
+   "bonuses": "+75% Energy, +30% Movespeed, +25% Convert Speed, +60 Convert Amount, +10% Instant Conversion, +6 Attack, +5% Critical Chance",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Cobalt_Bee",
+   "likesFields": [
+    "Clover Field",
+    "Pine Tree Forest"
+   ],
+   "dislikesFields": [
+    "Pineapple Patch"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Crimson",
+   "name": "Crimson Bee",
+   "color": "Red",
+   "rarity": "Event",
+   "gather": 10,
+   "gatherTime": 4,
+   "convert": 140,
+   "convertTime": 3,
+   "attack": 7,
+   "energy": 35,
+   "speed": 18.2,
+   "critChance": 0.05,
+   "superCritChance": 0,
+   "instantConversion": 0.1,
+   "giftedText": "+15% Instant Red Conversion",
+   "giftedEffects": [
+    {
+     "stat": "Instant Red Conversion",
+     "op": "pct",
+     "value": 0.15,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Crimson_Bee"
+    }
+   ],
+   "tokens": [
+    "Red Pulse",
+    "Red Bomb Sync"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": null,
+   "eventUnique": true,
+   "bonuses": "+75% Energy, +30% Movespeed, +25% Convert Speed, +60 Convert Amount, +10% Instant Conversion, +6 Attack, +5% Critical Chance",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Crimson_Bee",
+   "likesFields": [
+    "Clover Field",
+    "Rose Field"
+   ],
+   "dislikesFields": [
+    "Pineapple Patch"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Digital",
+   "name": "Digital Bee",
+   "color": "Colorless",
+   "rarity": "Event",
+   "gather": 10,
+   "gatherTime": 4,
+   "convert": 80,
+   "convertTime": 4,
+   "attack": 1,
+   "energy": 20,
+   "speed": 11.9,
+   "critChance": 0.1,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "+1% Ability Duplication Chance",
+   "giftedEffects": [
+    {
+     "stat": "Ability Duplication Chance",
+     "op": "pct",
+     "value": 0.01,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Digital_Bee"
+    }
+   ],
+   "tokens": [
+    "Glitch",
+    "Mind Hack"
+   ],
+   "giftedTokens": [
+    "Map Corruption",
+    "Inspire"
+   ],
+   "passives": [
+    {
+     "name": "Drive Expansion",
+     "text": "Up to 500 Drives of each type permanently enhance this bee.",
+     "effects": [
+      {
+       "stat": "Bee Attack",
+       "op": "add",
+       "value": 0.03,
+       "perStack": true,
+       "maxStacks": 500,
+       "stackOf": "Red Drive",
+       "scope": "bee"
+      },
+      {
+       "stat": "Convert Amount",
+       "op": "add",
+       "value": 2,
+       "perStack": true,
+       "maxStacks": 500,
+       "stackOf": "Blue Drive",
+       "scope": "bee"
+      },
+      {
+       "stat": "Gather Amount",
+       "op": "add",
+       "value": 0.25,
+       "perStack": true,
+       "maxStacks": 500,
+       "stackOf": "White Drive",
+       "scope": "bee"
+      },
+      {
+       "stat": "Bee Ability Rate",
+       "op": "pct",
+       "value": 0.0005,
+       "perStack": true,
+       "maxStacks": 500,
+       "stackOf": "Glitched Drive",
+       "scope": "bee"
+      },
+      {
+       "stat": "Ability Duplication Chance",
+       "op": "pct",
+       "value": 0.0003,
+       "scope": "player",
+       "perStack": true,
+       "maxStacks": 50,
+       "stackOf": "10 Glitched Drives"
+      }
+     ],
+     "giftedOnly": false
+    },
+    {
+     "name": "All Drives",
+     "text": "With all 2,000 Drives: +10 Movespeed and +0.5% Ability Duplication Chance.",
+     "effects": [
+      {
+       "stat": "Bee Movespeed",
+       "op": "add",
+       "value": 10,
+       "cond": "2000 Drives",
+       "scope": "bee"
+      },
+      {
+       "stat": "Ability Duplication Chance",
+       "op": "pct",
+       "value": 0.005,
+       "scope": "player",
+       "cond": "2000 Drives"
+      }
+     ],
+     "giftedOnly": false,
+     "needs": "500 Drives of each type"
+    }
+   ],
+   "favTreat": null,
+   "eventUnique": true,
+   "bonuses": "-15% Movespeed, +10% Critical Chance, up to +1000 Convert Amount, up to +125 Gather Amount, up to +15 Attack, up to +25% Ability Rate",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Digital_Bee",
+   "likesFields": [
+    "Dandelion Field",
+    "Mountain Top Field",
+    "Coconut Field"
+   ],
+   "dislikesFields": [
+    "Pine Tree Forest"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Festive",
+   "name": "Festive Bee",
+   "color": "Red",
+   "rarity": "Event",
+   "gather": 40,
+   "gatherTime": 4,
+   "convert": 150,
+   "convertTime": 1,
+   "attack": 1,
+   "energy": 20,
+   "speed": 16.1,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "x1.25 Convert Rate at Hive",
+   "giftedEffects": [
+    {
+     "stat": "Convert Rate At Hive",
+     "op": "mul",
+     "value": 1.25,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Festive_Bee"
+    }
+   ],
+   "tokens": [
+    "Festive Gift",
+    "Honey Mark",
+    "Red Bomb+"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": null,
+   "eventUnique": true,
+   "bonuses": "+20% Movespeed, +30 Gather Amount, +70 Convert Amount, +75% Convert Speed",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Festive_Bee",
+   "likesFields": [
+    "Mountain Top Field",
+    "Mushroom Field",
+    "Pine Tree Forest"
+   ],
+   "dislikesFields": [
+    "Blue Flower Field"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Gummy",
+   "name": "Gummy Bee",
+   "color": "Colorless",
+   "rarity": "Event",
+   "gather": 10,
+   "gatherTime": 4,
+   "convert": 700,
+   "convertTime": 4,
+   "attack": 4,
+   "energy": 50,
+   "speed": 14,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "+5% Honey Per Pollen",
+   "giftedEffects": [
+    {
+     "stat": "Honey Per Pollen",
+     "op": "pct",
+     "value": 0.05,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Gummy_Bee"
+    }
+   ],
+   "tokens": [
+    "Gumdrop Barrage",
+    "Glob"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": null,
+   "eventUnique": true,
+   "bonuses": "+150% Energy, +720 Convert Amount, +3 Attack",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Gummy_Bee",
+   "likesFields": [
+    "Pineapple Patch",
+    "Mountain Top Field",
+    "Stump Field"
+   ],
+   "dislikesFields": [
+    "Pumpkin Patch"
+   ],
+   "wikiDiff": {
+    "attack": 3
+   },
+   "conf": "medium"
+  },
+  {
+   "id": "Photon",
+   "name": "Photon Bee",
+   "color": "Colorless",
+   "rarity": "Event",
+   "gather": 20,
+   "gatherTime": 2,
+   "convert": 240,
+   "convertTime": 2,
+   "attack": 4,
+   "energy": null,
+   "speed": 21,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0.2,
+   "unlimitedEnergy": true,
+   "giftedText": "+5% Instant Conversion",
+   "giftedEffects": [
+    {
+     "stat": "Instant Conversion",
+     "op": "pct",
+     "value": 0.05,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Photon_Bee"
+    }
+   ],
+   "tokens": [
+    "Beamstorm",
+    "Haste"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [
+    {
+     "name": "Doesn't sleep",
+     "text": "Doesn't require sleep (unlimited energy).",
+     "effects": [],
+     "giftedOnly": false
+    }
+   ],
+   "favTreat": null,
+   "eventUnique": true,
+   "bonuses": "+50% Movespeed, +50% Gather and Convert Speed, +10 Gather Amount, +160 Convert Amount, +20% Instant Conversion, +3 Attack. Doesn't require sleep",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Photon_Bee",
+   "likesFields": [
+    "Pineapple Patch",
+    "Pumpkin Patch"
+   ],
+   "dislikesFields": [
+    "Clover Field"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Puppy",
+   "name": "Puppy Bee",
+   "color": "Colorless",
+   "rarity": "Event",
+   "gather": 25,
+   "gatherTime": 4,
+   "convert": 280,
+   "convertTime": 4,
+   "attack": 2,
+   "energy": 40,
+   "speed": 16.1,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "+20% Bond From Treats",
+   "giftedEffects": [
+    {
+     "stat": "Bond From Treats",
+     "op": "pct",
+     "value": 0.2,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Puppy_Bee"
+    }
+   ],
+   "tokens": [
+    "Fetch",
+    "Puppy Love"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": null,
+   "eventUnique": true,
+   "bonuses": "+100% Energy, +15% Movespeed, +15 Gather Amount, +200 Convert Amount, +1 Attack",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Puppy_Bee",
+   "likesFields": [
+    "Clover Field",
+    "Pumpkin Patch"
+   ],
+   "dislikesFields": [
+    "Rose Field"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Tabby",
+   "name": "Tabby Bee",
+   "color": "Colorless",
+   "rarity": "Event",
+   "gather": 10,
+   "gatherTime": 4,
+   "convert": 160,
+   "convertTime": 3,
+   "attack": 4,
+   "energy": 28,
+   "speed": 16.1,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "+50% Critical Power",
+   "giftedEffects": [
+    {
+     "stat": "Critical Power",
+     "op": "pct",
+     "value": 0.5,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Tabby_Bee"
+    }
+   ],
+   "tokens": [
+    "Scratch",
+    "Tabby Love"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [
+    {
+     "name": "Tabby Love",
+     "text": "Every Tabby Love token permanently grants +1% Gather Amount, Convert Amount and pollen from Scratch, up to 1,000 stacks.",
+     "effects": [
+      {
+       "stat": "Gather Amount",
+       "op": "pct",
+       "value": 0.01,
+       "perStack": true,
+       "maxStacks": 1000,
+       "stackOf": "Tabby Love",
+       "scope": "bee"
+      },
+      {
+       "stat": "Convert Amount",
+       "op": "pct",
+       "value": 0.01,
+       "perStack": true,
+       "maxStacks": 1000,
+       "stackOf": "Tabby Love",
+       "scope": "bee"
+      },
+      {
+       "stat": "Scratch Pollen",
+       "op": "pct",
+       "value": 0.01,
+       "perStack": true,
+       "maxStacks": 1000,
+       "stackOf": "Tabby Love",
+       "scope": "bee"
+      }
+     ],
+     "giftedOnly": false
+    },
+    {
+     "name": "Tabby Blessing",
+     "text": "At 1,000 Tabby Love, a Tabby Love token gives +1% Critical Chance and +25% Critical Power for 20s (+2s per level).",
+     "effects": [
+      {
+       "stat": "Critical Chance",
+       "op": "pct",
+       "value": 0.01,
+       "scope": "player",
+       "cond": "Tabby Blessing"
+      },
+      {
+       "stat": "Critical Power",
+       "op": "pct",
+       "value": 0.25,
+       "scope": "player",
+       "cond": "Tabby Blessing"
+      }
+     ],
+     "giftedOnly": false,
+     "needs": "1000 Tabby Love"
+    },
+    {
+     "name": "Tabby Blessing+",
+     "text": "Gifted: Tabby Blessing also gives +1% Super-Crit Chance.",
+     "effects": [
+      {
+       "stat": "Super-Crit Chance",
+       "op": "pct",
+       "value": 0.01,
+       "scope": "player",
+       "cond": "Tabby Blessing"
+      }
+     ],
+     "giftedOnly": true,
+     "needs": "1000 Tabby Love"
+    }
+   ],
+   "favTreat": null,
+   "eventUnique": true,
+   "bonuses": "+50% Energy, +15% Movespeed, +25% Convert Speed, +3 Attack, up to +1680 Convert Amount, up to +100 Gather Amount",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Tabby_Bee",
+   "likesFields": [
+    "Spider Field",
+    "Clover Field"
+   ],
+   "dislikesFields": [
+    "Cactus Field"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Vicious",
+   "name": "Vicious Bee",
+   "color": "Blue",
+   "rarity": "Event",
+   "gather": 10,
+   "gatherTime": 4,
+   "convert": 80,
+   "convertTime": 4,
+   "attack": 9,
+   "energy": 50,
+   "speed": 17.5,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "-15% Monster Respawn Times",
+   "giftedEffects": [
+    {
+     "stat": "Monster Respawn Time",
+     "op": "pct",
+     "value": -0.15,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Vicious_Bee"
+    }
+   ],
+   "tokens": [
+    "Impale",
+    "Blue Bomb+"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [
+    {
+     "name": "Stinger Seeker",
+     "text": "Stingers cost 2 fewer Tickets (3 if gifted). About +50% Stingers from Brambles and the Rosebud (+100% if gifted).",
+     "effects": [
+      {
+       "stat": "Stinger Ticket Cost",
+       "op": "add",
+       "value": -2,
+       "scope": "player"
+      },
+      {
+       "stat": "Stingers From Brambles And Rosebud",
+       "op": "pct",
+       "value": 0.5,
+       "scope": "player",
+       "conf": "medium"
+      }
+     ],
+     "giftedOnly": false,
+     "replacedWhenGifted": true
+    },
+    {
+     "name": "Stinger Seeker",
+     "text": "Stingers cost 2 fewer Tickets (3 if gifted). About +50% Stingers from Brambles and the Rosebud (+100% if gifted).",
+     "effects": [
+      {
+       "stat": "Stinger Ticket Cost",
+       "op": "add",
+       "value": -3,
+       "scope": "player"
+      },
+      {
+       "stat": "Stingers From Brambles And Rosebud",
+       "op": "pct",
+       "value": 1,
+       "scope": "player",
+       "conf": "medium"
+      }
+     ],
+     "giftedOnly": true
+    }
+   ],
+   "favTreat": null,
+   "eventUnique": true,
+   "bonuses": "+150% Energy, +25% Movespeed, +8 Attack",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Vicious_Bee",
+   "likesFields": [
+    "Cactus Field",
+    "Rose Field"
+   ],
+   "dislikesFields": [
+    "Dandelion Field"
+   ],
+   "conf": "high"
+  },
+  {
+   "id": "Windy",
+   "name": "Windy Bee",
+   "color": "Colorless",
+   "rarity": "Event",
+   "gather": 10,
+   "gatherTime": 3,
+   "convert": 180,
+   "convertTime": 2,
+   "attack": 4,
+   "energy": 20,
+   "speed": 19.6,
+   "critChance": 0,
+   "superCritChance": 0,
+   "instantConversion": 0,
+   "giftedText": "+15% Instant White Conversion, x2 Boosts From Clouds",
+   "giftedEffects": [
+    {
+     "stat": "Instant White Conversion",
+     "op": "pct",
+     "value": 0.15,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Windy_Bee"
+    },
+    {
+     "stat": "Boosts From Clouds",
+     "op": "mul",
+     "value": 2,
+     "src": "https://bee-swarm-simulator.fandom.com/wiki/Windy_Bee"
+    }
+   ],
+   "tokens": [
+    "White Boost",
+    "Rain Cloud",
+    "Tornado"
+   ],
+   "giftedTokens": [
+    "Inspire"
+   ],
+   "passives": [],
+   "favTreat": null,
+   "eventUnique": true,
+   "bonuses": "+40% Movespeed, +50% Convert Speed, +25% Gather Speed, +100 Convert Amount, +3 Attack",
+   "src": "https://bee-swarm-simulator.fandom.com/wiki/Windy_Bee",
+   "likesFields": [
+    "Dandelion Field",
+    "Coconut Field"
+   ],
+   "dislikesFields": [
+    "Bamboo Field",
+    "Strawberry Field"
+   ],
+   "conf": "high"
+  }
+ ]
+}

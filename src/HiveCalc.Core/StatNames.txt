@@ -1,0 +1,244 @@
+Ability Duplication Chance
+Ability Token Lifespan
+Ant Field Capacity
+Ant Field Pollen
+Baby Love Duration
+Bamboo Field Capacity
+Bamboo Field Pollen
+Basic Bee Pollen
+Beamstorm Pollen
+Bee Ability Pollen
+Bee Ability Rate
+Bee Attack
+Bee Attack Speed
+Bee Damage
+Bee Energy
+Bee Gather Amount
+Bee Gather Pollen
+Bee Gather Speed
+Bee Movespeed
+Blue Bee Attack
+Blue Bee Convert Rate
+Blue Bomb Pollen
+Blue Field Capacity
+Blue Flower Field Capacity
+Blue Flower Field Pollen
+Blue Gather Amount
+Blue Pollen
+Bomb Pollen
+Bomb Power
+Bond From Battle
+Bond From Treats
+Boosts From Clouds
+Bubble Duration
+Bubble Pollen
+Bumble Bee Pollen
+Buzz Bomb Pollen
+Cactus Field Capacity
+Cactus Field Pollen
+Capacity
+Clover Field Capacity
+Clover Field Pollen
+Coconut Field Capacity
+Coconut Field Pollen
+Coconut Pollen
+Cogs Per Round
+Collector Speed
+Color Boost Duration
+Colorless Bee Attack
+Colorless Bee Convert Rate
+Colorless Bee Pollen
+Comforting Nectar
+Common Bee Pollen
+Conversion Links
+Convert Amount
+Convert Rate
+Convert Rate At Hive
+Crimson And Cobalt Ability Pollen
+Critical Chance
+Critical Power
+Damage Taken By Enemies
+Damage To Aphids
+Damage To Sprouts
+Dandelion Field Capacity
+Dandelion Field Pollen
+Dark Flame Pollen
+Defense
+Dodge Chance
+Duped Ability Pollen
+Duped Ability Token Duration
+Epic Bee Attack
+Epic Bee Pollen
+Event Bee Ability Pollen
+Event Bee Pollen
+Fetch Pollen
+Field Convert Rate
+Flame Damage
+Flame Duration
+Flame Pollen
+Focus Duration
+Gather Amount
+Gather Pollination Chance
+Gathering Bubbles Chance
+Gathering Flames Chance
+Gifted Bee Attack
+Gifted Bee Pollen
+Gold Bubble Pollen
+Goo
+Goo Conversion
+Haste Duration
+Hive Balloon Convert Rate
+Honey At Hive
+Honey From Instant Conversion
+Honey From Tokens
+Honey Mark Duration
+Honey Per Goo
+Honey Per Pollen
+Hub Field Capacity
+Hub Field Pollen
+Impale Damage
+Inspire Duration
+Instant Ant Field Conversion
+Instant Bamboo Field Conversion
+Instant Bee Ability Conversion
+Instant Bee Conversion
+Instant Bee Gather Conversion
+Instant Blue Bomb Conversion
+Instant Blue Conversion
+Instant Blue Flower Field Conversion
+Instant Bomb Conversion
+Instant Buzz Bomb Conversion
+Instant Cactus Field Conversion
+Instant Clover Field Conversion
+Instant Coconut Field Conversion
+Instant Colorless Bee Conversion
+Instant Conversion
+Instant Dandelion Field Conversion
+Instant Demon Bee Conversion
+Instant Duped Ability Conversion
+Instant Event Bee Conversion
+Instant Flame Conversion
+Instant Gifted Bee Conversion
+Instant Hub Field Conversion
+Instant Mountain Top Field Conversion
+Instant Mushroom Field Conversion
+Instant Pepper Patch Conversion
+Instant Pine Tree Forest Conversion
+Instant Pineapple Patch Conversion
+Instant Pulse Conversion
+Instant Pumpkin Patch Conversion
+Instant Rare Bee Conversion
+Instant Red Ability Conversion
+Instant Red Bee Conversion
+Instant Red Bomb Conversion
+Instant Red Conversion
+Instant Rose Field Conversion
+Instant Spider Field Conversion
+Instant Strawberry Field Conversion
+Instant Stump Field Conversion
+Instant Sunflower Field Conversion
+Instant Tool Conversion
+Instant White Conversion
+Invigorating Nectar
+Jump Power
+Legendary Bee Attack
+Legendary Bee Pollen
+Lob Bounce
+Lob Field Boundary Bounce
+Lob Pollen
+Lob Size
+Lob Speed
+Loot Luck
+Mark Ability Pollen
+Mark Duration
+Mark Pollen
+Max Blue Boost Stacks
+Max Bomb Combo Stacks
+Max Color Boost Stacks
+Max Field Boost Stacks
+Max Focus Stacks
+Max Haste Stacks
+Max Honey Mark Stacks
+Max Pollen Mark Stacks
+Max Rage Stacks
+Max Red Boost Stacks
+Max White Boost Stacks
+Melody Duration
+Monster Respawn Time
+Motivating Nectar
+Mountain Top Field Capacity
+Mountain Top Field Pollen
+Movement Collection
+Mushroom Field Capacity
+Mushroom Field Pollen
+Mutated Bee Convert Rate
+Mythic Bee Pollen
+Nectar
+Nectar From Planters
+Pepper Patch Capacity
+Pepper Patch Pollen
+Pine Tree Forest Capacity
+Pine Tree Forest Pollen
+Pineapple Patch Capacity
+Pineapple Patch Pollen
+Planter Growth From Sipping
+Planter Sip Chance
+Player HP
+Player Movespeed
+Pollen
+Pollen Mark Duration
+Pulse Pollen
+Pumpkin Patch Capacity
+Pumpkin Patch Pollen
+Quest Reroll
+Rare Bee Attack
+Rare Bee Convert Rate
+Rare Bee Pollen
+Red Bee Attack
+Red Bee Convert Rate
+Red Bomb Pollen
+Red Field Capacity
+Red Gather Amount
+Red Pollen
+Refreshing Nectar
+Rose Field Capacity
+Rose Field Pollen
+Satisfying Nectar
+Scratch Pollen
+Sleep Time
+Spider Field Capacity
+Spider Field Pollen
+Stinger Ticket Cost
+Stingers From Brambles And Rosebud
+Strawberry Field Capacity
+Strawberry Field Pollen
+Stump Field Capacity
+Stump Field Pollen
+Sunflower Field Capacity
+Sunflower Field Pollen
+Super-Crit Chance
+Super-Crit Power
+Tabby Bee Pollen
+Ticket Chance
+Tool Pollen
+Tool Swing Speed
+Tornado Pollen
+Triangulate Pollen
+Ungifted Bee Attack
+Ungifted Bee Pollen
+Unique Instant Bee Gather Conversion
+Unique Instant Blue Conversion
+Unique Instant Bomb Conversion
+Unique Instant Buzz Bomb Conversion
+Unique Instant Conversion
+Unique Instant Duped Ability Conversion
+Unique Instant Red Conversion
+Unique Instant Triangulate Conversion
+Unique Instant White Conversion
+Unique Lob Instant Conversion
+White Field Capacity
+White Gather Amount
+White Pollen
+Yellow Bee Convert Rate
+{Field} Capacity
+{Field} Pollen

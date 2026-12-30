@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/HiveCalc.App/HiveCalc.App.csproj" />
+    <Project Path="src/HiveCalc.Cli/HiveCalc.Cli.csproj" />
+    <Project Path="src/HiveCalc.Core/HiveCalc.Core.csproj" />
+    <Project Path="src/HiveCalc.Tests/HiveCalc.Tests.csproj" />
+  </Folder>
+</Solution>

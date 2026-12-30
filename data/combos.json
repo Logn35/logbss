@@ -1,0 +1,11858 @@
+{
+ "source": "bss-tools.com, game version 2026-12-25; checked against mixante and the wiki",
+ "geometry": {
+  "comboHeight": "h = row*2 + (col%2==0 ? 1 : 0)   (combo col and row are 1-based)",
+  "hiveCell": "slot i: col=i%5, row=floor(i/5), row 0 = bottom (0-based)",
+  "hiveHeight": "H = row*2 + (col%2==1 ? 1 : 0)",
+  "match": "a combo fits when every slot k is at hive col C+dc and height H+dh, where (C,H) is the cell of slot 0; translations only",
+  "cols": 5,
+  "rows": 10
+ },
+ "combos": [
+  {
+   "code": "HC301",
+   "name": "Battle Momentum",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Hasty",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Ninja",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Lion",
+     "gifted": false,
+     "dc": 0,
+     "dh": 4
+    }
+   ],
+   "size": {
+    "cols": 1,
+    "halfRows": 5
+   },
+   "text": [
+    "Haste grants +2% Bee Attack Speed per stack"
+   ],
+   "effects": [
+    {
+     "stat": "Bee Attack Speed",
+     "op": "pct",
+     "value": 0.02,
+     "cond": "Haste",
+     "perStack": true,
+     "maxStacks": 10
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC302",
+   "name": "Jugglers",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Bomber",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Puppy",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Bomber",
+     "gifted": false,
+     "dc": 0,
+     "dh": 4
+    }
+   ],
+   "size": {
+    "cols": 1,
+    "halfRows": 5
+   },
+   "text": [
+    "+1 Lob Bounce",
+    "Fetch lobs Buzz Bomb"
+   ],
+   "effects": [
+    {
+     "stat": "Lob Bounce",
+     "op": "add",
+     "value": 1
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Fetch lobs Buzz Bomb"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC303",
+   "name": "Detonation Team",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Commander",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Demo",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Bomber",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 3
+   },
+   "text": [
+    "+1 Max Bomb Combo Stacks"
+   ],
+   "effects": [
+    {
+     "stat": "Max Bomb Combo Stacks",
+     "op": "add",
+     "value": 1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC304",
+   "name": "Honey Fountain",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Carpenter",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Stubborn",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Honey",
+     "gifted": false,
+     "dc": 1,
+     "dh": 3
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "Honey Marks lob Honey Gift when first activated"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Honey Marks lob Honey Gift when first activated"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC305",
+   "name": "Colors Of The World Unite",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Crimson",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Demo",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Lion",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Cobalt",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "Red and Blue Pulse each lob a Colorless Pulse",
+    "+25% Pulse Pollen",
+    "+25% Instant Pulse Conversion"
+   ],
+   "effects": [
+    {
+     "stat": "Pulse Pollen",
+     "op": "pct",
+     "value": 0.25
+    },
+    {
+     "stat": "Instant Pulse Conversion",
+     "op": "pct",
+     "value": 0.25
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Red and Blue Pulse each lob a Colorless Pulse"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC306",
+   "name": "Mythic Trio",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Tadpole",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Vector",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Spicy",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 2
+   },
+   "text": [
+    "+5% Mythic Bee Pollen"
+   ],
+   "effects": [
+    {
+     "stat": "Mythic Bee Pollen",
+     "op": "pct",
+     "value": 0.05,
+     "scope": "rarity:Mythic"
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC307",
+   "name": "Snowball Fighters",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Bumble",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Frosty",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Ninja",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 2
+   },
+   "text": [
+    "+20% chance for Blue Bomb to lob Blue Bomb"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "+20% chance for Blue Bomb to lob Blue Bomb",
+     "chance": 0.2
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC308",
+   "name": "Molotovers",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Rascal",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Demo",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Demon",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 2
+   },
+   "text": [
+    "+20% chance for Red Bomb to lob Red Bomb"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "+20% chance for Red Bomb to lob Red Bomb",
+     "chance": 0.2
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC309",
+   "name": "Limit Breakers",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Diamond",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Windy",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Shy",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 3
+   },
+   "text": [
+    "+1 Max Color Boost Stacks"
+   ],
+   "effects": [
+    {
+     "stat": "Max Color Boost Stacks",
+     "op": "add",
+     "value": 1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC310",
+   "name": "Locked In",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Looker",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Photon",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Precise",
+     "gifted": false,
+     "dc": 2,
+     "dh": 2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "+1 Max Focus Stacks"
+   ],
+   "effects": [
+    {
+     "stat": "Max Focus Stacks",
+     "op": "add",
+     "value": 1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC311",
+   "name": "Flow State",
+   "mutation": "Energy",
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Music",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Commander",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Looker",
+     "gifted": true,
+     "dc": 2,
+     "dh": -2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "+10% Focus Duration"
+   ],
+   "effects": [
+    {
+     "stat": "Focus Duration",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC312",
+   "name": "Cat Nap",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Stubborn",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Exhausted",
+     "gifted": true,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Tabby",
+     "gifted": true,
+     "dc": 1,
+     "dh": 3
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "+25% Tabby Bee Pollen",
+    "Tabby Love lobs 2 Inspires"
+   ],
+   "effects": [
+    {
+     "stat": "Tabby Bee Pollen",
+     "op": "pct",
+     "value": 0.25,
+     "scope": "bee:Tabby"
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Tabby Love lobs 2 Inspires"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC313",
+   "name": "Malice",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Demon",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Vicious",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Demon",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "+25% Unique Instant Bomb Conversion"
+   ],
+   "effects": [
+    {
+     "stat": "Unique Instant Bomb Conversion",
+     "op": "pct",
+     "value": 0.25
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC314",
+   "name": "Rare Squad",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Brave",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Cool",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Stubborn",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    },
+    {
+     "col": 4,
+     "row": 1,
+     "h": 3,
+     "bee": "Rad",
+     "gifted": false,
+     "dc": 3,
+     "dh": 1
+    },
+    {
+     "col": 5,
+     "row": 1,
+     "h": 2,
+     "bee": "Looker",
+     "gifted": false,
+     "dc": 4,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 5,
+    "halfRows": 2
+   },
+   "text": [
+    "+20% Rare Bee Pollen"
+   ],
+   "effects": [
+    {
+     "stat": "Rare Bee Pollen",
+     "op": "pct",
+     "value": 0.2,
+     "scope": "rarity:Rare"
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC315",
+   "name": "Epic Squad",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Bubble",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Riley",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Honey",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    },
+    {
+     "col": 4,
+     "row": 1,
+     "h": 3,
+     "bee": "Bucko",
+     "gifted": false,
+     "dc": 3,
+     "dh": 1
+    },
+    {
+     "col": 5,
+     "row": 1,
+     "h": 2,
+     "bee": "Fire",
+     "gifted": false,
+     "dc": 4,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 5,
+    "halfRows": 2
+   },
+   "text": [
+    "+20% Epic Bee Pollen"
+   ],
+   "effects": [
+    {
+     "stat": "Epic Bee Pollen",
+     "op": "pct",
+     "value": 0.2,
+     "scope": "rarity:Epic"
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC316",
+   "name": "Legendary Squad",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Music",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Lion",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Baby",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    },
+    {
+     "col": 4,
+     "row": 1,
+     "h": 3,
+     "bee": "Ninja",
+     "gifted": false,
+     "dc": 3,
+     "dh": 1
+    },
+    {
+     "col": 5,
+     "row": 1,
+     "h": 2,
+     "bee": "Carpenter",
+     "gifted": false,
+     "dc": 4,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 5,
+    "halfRows": 2
+   },
+   "text": [
+    "+20% Legendary Bee Pollen"
+   ],
+   "effects": [
+    {
+     "stat": "Legendary Bee Pollen",
+     "op": "pct",
+     "value": 0.2,
+     "scope": "rarity:Legendary"
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC317",
+   "name": "Basic Squad",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Basic",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Basic",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Basic",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    },
+    {
+     "col": 4,
+     "row": 1,
+     "h": 3,
+     "bee": "Basic",
+     "gifted": false,
+     "dc": 3,
+     "dh": 1
+    },
+    {
+     "col": 5,
+     "row": 1,
+     "h": 2,
+     "bee": "Basic",
+     "gifted": false,
+     "dc": 4,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 5,
+    "halfRows": 2
+   },
+   "text": [
+    "+20% Basic Bee Pollen"
+   ],
+   "effects": [
+    {
+     "stat": "Basic Bee Pollen",
+     "op": "pct",
+     "value": 0.2,
+     "scope": "bee:Basic"
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC318",
+   "name": "Gummy Force",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Commander",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Precise",
+     "gifted": true,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Bomber",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 3,
+     "h": 7,
+     "bee": "Gummy",
+     "gifted": true,
+     "dc": 1,
+     "dh": 3
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 5
+   },
+   "text": [
+    "+5% Honey Per Goo",
+    "Bombs lob Globs"
+   ],
+   "effects": [
+    {
+     "stat": "Honey Per Goo",
+     "op": "pct",
+     "value": 0.05
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Bombs lob Globs"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC319",
+   "name": "The Radicals",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Rad",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Rad",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Rad",
+     "gifted": false,
+     "dc": 0,
+     "dh": 4
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Riley",
+     "gifted": false,
+     "dc": 1,
+     "dh": 3
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 5
+   },
+   "text": [
+    "+1 Max Red Boost Stacks"
+   ],
+   "effects": [
+    {
+     "stat": "Max Red Boost Stacks",
+     "op": "add",
+     "value": 1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC320",
+   "name": "The Non-Chalanters",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Bucko",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Cool",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Cool",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 2,
+     "row": 3,
+     "h": 7,
+     "bee": "Cool",
+     "gifted": false,
+     "dc": 1,
+     "dh": 3
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 5
+   },
+   "text": [
+    "+1 Max Blue Boost Stacks"
+   ],
+   "effects": [
+    {
+     "stat": "Max Blue Boost Stacks",
+     "op": "add",
+     "value": 1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC321",
+   "name": "Hot Potato",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Demon",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Fire",
+     "gifted": true,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Fuzzy",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Demon",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "Popping Fuzz Bombs lob Inferno (up to 10 Fire Bees summoned by this at a time)"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Popping Fuzz Bombs lob Inferno (up to 10 Fire Bees summoned by this at a time)"
+    }
+   ],
+   "notes": "Older sources say \"Fuzz Bombs lob Inferno\"; this is the 2026-12-25 text."
+  },
+  {
+   "code": "HC322",
+   "name": "Ray Of Light",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Fuzzy",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Photon",
+     "gifted": true,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Fuzzy",
+     "gifted": false,
+     "dc": 0,
+     "dh": 4
+    }
+   ],
+   "size": {
+    "cols": 1,
+    "halfRows": 5
+   },
+   "text": [
+    "Beamstorm fully Pollinates hit flowers"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Beamstorm fully Pollinates hit flowers"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC323",
+   "name": "The Observed",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Basic",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Looker",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Looker",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 3
+   },
+   "text": [
+    "+10% Critical Power"
+   ],
+   "effects": [
+    {
+     "stat": "Critical Power",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC324",
+   "name": "The Defenders",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Brave",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Basic",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Brave",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 3
+   },
+   "text": [
+    "+2 Rare Bee Attack"
+   ],
+   "effects": [
+    {
+     "stat": "Bee Attack",
+     "op": "add",
+     "value": 2,
+     "scope": "rarity:Rare"
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC325",
+   "name": "Peekaboo",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Shocked",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Baby",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Looker",
+     "gifted": false,
+     "dc": 2,
+     "dh": -2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "Baby Love lobs Buzz Bomb"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Baby Love lobs Buzz Bomb"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC326",
+   "name": "Traffic Jam",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Rage",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Stubborn",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Stubborn",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 3
+   },
+   "text": [
+    "+1 Max Rage Stacks"
+   ],
+   "effects": [
+    {
+     "stat": "Max Rage Stacks",
+     "op": "add",
+     "value": 1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC327",
+   "name": "Hot Air Balloon",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Demon",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Fire",
+     "gifted": true,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Buoyant",
+     "gifted": false,
+     "dc": 1,
+     "dh": 3
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Fire",
+     "gifted": true,
+     "dc": 2,
+     "dh": 2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 4
+   },
+   "text": [
+    "Balloons over Flames lob 1 Buzz Bomb every 5 seconds",
+    "x1.2 Hive Balloon Convert Rate"
+   ],
+   "effects": [
+    {
+     "stat": "Hive Balloon Convert Rate",
+     "op": "mul",
+     "value": 1.2
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Balloons over Flames lob 1 Buzz Bomb every 5 seconds"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC328",
+   "name": "The Infants",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Puppy",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Tadpole",
+     "gifted": true,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Baby",
+     "gifted": true,
+     "dc": 0,
+     "dh": 4
+    }
+   ],
+   "size": {
+    "cols": 1,
+    "halfRows": 5
+   },
+   "text": [
+    "+10% Baby Love Duration"
+   ],
+   "effects": [
+    {
+     "stat": "Baby Love Duration",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC329",
+   "name": "The Synthesizers",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Digital",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Music",
+     "gifted": false,
+     "dc": 1,
+     "dh": -3
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Music",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Cool",
+     "gifted": false,
+     "dc": 2,
+     "dh": -4
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 5
+   },
+   "text": [
+    "+20% Melody Duration"
+   ],
+   "effects": [
+    {
+     "stat": "Melody Duration",
+     "op": "pct",
+     "value": 0.2
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC330",
+   "name": "Triangle Trap",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Vector",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Vicious",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Vector",
+     "gifted": false,
+     "dc": 1,
+     "dh": 3
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Vector",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 4
+   },
+   "text": [
+    "Enemies caught in a Triangulate are Impaled"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Enemies caught in a Triangulate are Impaled"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC331",
+   "name": "Pyronado",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Demon",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Windy",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Fire",
+     "gifted": false,
+     "dc": 1,
+     "dh": 3
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Spicy",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 4
+   },
+   "text": [
+    "Flames hit by Tornado lob Red Bombs"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Flames hit by Tornado lob Red Bombs"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC332",
+   "name": "Explosively Cool",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Cool",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Bomber",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Cool",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 2
+   },
+   "text": [
+    "+10% chance for Blue Boost to lob Buzz Bomb"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "+10% chance for Blue Boost to lob Buzz Bomb",
+     "chance": 0.1
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC333",
+   "name": "Call of The Pride",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Lion",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Tabby",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Lion",
+     "gifted": false,
+     "dc": 2,
+     "dh": 2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "Scratch causes every Lion Bee to lob a Buzz Bomb+"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Scratch causes every Lion Bee to lob a Buzz Bomb+"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC334",
+   "name": "Tis The Season",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Frosty",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Frosty",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Festive",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Frosty",
+     "gifted": true,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "Festive Gift lobs Snowflakes (during Beesmas Only)"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Festive Gift lobs Snowflakes (during Beesmas Only)"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC336",
+   "name": "Wish Upon A Star",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Music",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Music",
+     "gifted": true,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Music",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "Melody has a 25% chance to spawn a Shooting Star"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Melody has a 25% chance to spawn a Shooting Star",
+     "chance": 0.25
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC337",
+   "name": "Timmy's Wish",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Lion",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Lion",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Lion",
+     "gifted": true,
+     "dc": 1,
+     "dh": 3
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "Lion Bees have a 10% chance to spawn a Shooting Star when gathering"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Lion Bees have a 10% chance to spawn a Shooting Star when gathering",
+     "chance": 0.1
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC338",
+   "name": "Wishful Wealth",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Honey",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Honey",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Honey",
+     "gifted": true,
+     "dc": 2,
+     "dh": 2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "Honey Gifts spawns a Shooting Star"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Honey Gifts spawns a Shooting Star"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC339",
+   "name": "Fervent Wish",
+   "mutation": "Ability Rate",
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Fire",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Spicy",
+     "gifted": true,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Diamond",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Spicy",
+     "gifted": true,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 4
+   },
+   "text": [
+    "+10% Dark Flame Pollen",
+    "Dark Flames have a 5% chance to summon a Shooting Star when spawned"
+   ],
+   "effects": [
+    {
+     "stat": "Dark Flame Pollen",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Dark Flames have a 5% chance to summon a Shooting Star when spawned",
+     "chance": 0.05
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC340",
+   "name": "Floating Wish",
+   "mutation": "Ability Rate",
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Tadpole",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Buoyant",
+     "gifted": true,
+     "dc": 0,
+     "dh": 4
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Bumble",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Shocked",
+     "gifted": true,
+     "dc": 1,
+     "dh": 3
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 5
+   },
+   "text": [
+    "+10% Capacity",
+    "Hitting a Balloon with a Tidal Wave spawns a Shooting Star"
+   ],
+   "effects": [
+    {
+     "stat": "Capacity",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Hitting a Balloon with a Tidal Wave spawns a Shooting Star"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC341",
+   "name": "Leader's Wish",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Carpenter",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Bucko",
+     "gifted": true,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Commander",
+     "gifted": true,
+     "dc": 1,
+     "dh": 3
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Lion",
+     "gifted": true,
+     "dc": 2,
+     "dh": 0
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Riley",
+     "gifted": true,
+     "dc": 2,
+     "dh": 2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 4
+   },
+   "text": [
+    "x1.2 Tool Pollen",
+    "Every 40th Collector Swing spawns a Shooting Star"
+   ],
+   "effects": [
+    {
+     "stat": "Tool Pollen",
+     "op": "mul",
+     "value": 1.2
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Every 40th Collector Swing spawns a Shooting Star"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC342",
+   "name": "Chubby Cheeks",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Bumble",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Bumble",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Bumble",
+     "gifted": true,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 2
+   },
+   "text": [
+    "+25% Capacity"
+   ],
+   "effects": [
+    {
+     "stat": "Capacity",
+     "op": "pct",
+     "value": 0.25
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC343",
+   "name": "Mischief Maker",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Rascal",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Rascal",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Rascal",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 3
+   },
+   "text": [
+    "+1 Lob Bounce",
+    "Defeating an enemy on a field lobs a Red Bomb"
+   ],
+   "effects": [
+    {
+     "stat": "Lob Bounce",
+     "op": "add",
+     "value": 1
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Defeating an enemy on a field lobs a Red Bomb"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC344",
+   "name": "Swift Scooper",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Hasty",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Hasty",
+     "gifted": false,
+     "dc": 1,
+     "dh": -3
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Hasty",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "+10% Collector Speed"
+   ],
+   "effects": [
+    {
+     "stat": "Collector Speed",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC345",
+   "name": "Crater Conversion",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Exhausted",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Demo",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Exhausted",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    },
+    {
+     "col": 4,
+     "row": 1,
+     "h": 3,
+     "bee": "Demo",
+     "gifted": false,
+     "dc": 3,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 4,
+    "halfRows": 2
+   },
+   "text": [
+    "+50% Unique Instant Buzz Bomb Conversion"
+   ],
+   "effects": [
+    {
+     "stat": "Unique Instant Buzz Bomb Conversion",
+     "op": "pct",
+     "value": 0.5
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC346",
+   "name": "Myth-O-Logy",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Precise",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Tadpole",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Fuzzy",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 3,
+     "h": 7,
+     "bee": "Vector",
+     "gifted": false,
+     "dc": 1,
+     "dh": 3
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Buoyant",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    },
+    {
+     "col": 3,
+     "row": 3,
+     "h": 6,
+     "bee": "Spicy",
+     "gifted": false,
+     "dc": 2,
+     "dh": 2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 5
+   },
+   "text": [
+    "x1.1 Capacity",
+    "Mythic Bees have a 5% chance to lob copies of their ability when spawning an Ability Token"
+   ],
+   "effects": [
+    {
+     "stat": "Capacity",
+     "op": "mul",
+     "value": 1.1
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Mythic Bees have a 5% chance to lob copies of their ability when spawning an Ability Token",
+     "chance": 0.05
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC347",
+   "name": "Traitor",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Demon",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Riley",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Bubble",
+     "gifted": false,
+     "dc": 2,
+     "dh": -2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "Bubbles have a 10% chance to lob Red Bomb"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Bubbles have a 10% chance to lob Red Bomb",
+     "chance": 0.1
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC348",
+   "name": "Cayennester",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Spicy",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Bumble",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Spicy",
+     "gifted": false,
+     "dc": 0,
+     "dh": 4
+    }
+   ],
+   "size": {
+    "cols": 1,
+    "halfRows": 5
+   },
+   "text": [
+    "x1.1 Red Field Capacity"
+   ],
+   "effects": [
+    {
+     "stat": "Red Field Capacity",
+     "op": "mul",
+     "value": 1.1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC349",
+   "name": "Tough Crowd",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Looker",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Commander",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Rage",
+     "gifted": false,
+     "dc": 2,
+     "dh": 2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "Focus has a 20% chance to lob Rage"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Focus has a 20% chance to lob Rage",
+     "chance": 0.2
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC350",
+   "name": "Microboosters",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Cool",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Basic",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Rad",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 2
+   },
+   "text": [
+    "+5% Pollen"
+   ],
+   "effects": [
+    {
+     "stat": "Pollen",
+     "op": "pct",
+     "value": 0.05
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC351",
+   "name": "Bumble Buddies",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Bumble",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Basic",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Bumble",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 2
+   },
+   "text": [
+    "+10% Capacity"
+   ],
+   "effects": [
+    {
+     "stat": "Capacity",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC352",
+   "name": "Sillies",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Rascal",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Basic",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Bumble",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Bubble",
+     "gifted": false,
+     "dc": 2,
+     "dh": 2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "+25% Capacity"
+   ],
+   "effects": [
+    {
+     "stat": "Capacity",
+     "op": "pct",
+     "value": 0.25
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC353",
+   "name": "TNT Time",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Bomber",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Bomber",
+     "gifted": false,
+     "dc": 1,
+     "dh": -3
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Demo",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "+20% Bomb Pollen"
+   ],
+   "effects": [
+    {
+     "stat": "Bomb Pollen",
+     "op": "pct",
+     "value": 0.2
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC354",
+   "name": "Red Handed",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Bumble",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Shy",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Shy",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 3
+   },
+   "text": [
+    "+20% Red Field Capacity"
+   ],
+   "effects": [
+    {
+     "stat": "Red Field Capacity",
+     "op": "pct",
+     "value": 0.2
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC355",
+   "name": "Big Jug",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Carpenter",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Bumble",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Bomber",
+     "gifted": false,
+     "dc": 2,
+     "dh": 2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "+20% White Field Capacity"
+   ],
+   "effects": [
+    {
+     "stat": "White Field Capacity",
+     "op": "pct",
+     "value": 0.2
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC356",
+   "name": "Flower Power",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Shy",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Fuzzy",
+     "gifted": true,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Baby",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Fuzzy",
+     "gifted": true,
+     "dc": 2,
+     "dh": 0
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Shy",
+     "gifted": true,
+     "dc": 2,
+     "dh": 2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "Blooms may summon a Shooting Star. Chance increases with Bloom level."
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Blooms may summon a Shooting Star. Chance increases with Bloom level."
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC358",
+   "name": "Teddy Toss",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Shy",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Exhausted",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Bear",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Baby",
+     "gifted": true,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "Bear Morph lobs Inspire"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Bear Morph lobs Inspire"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC359",
+   "name": "Furry Frenzy",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Fuzzy",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Bear",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Lion",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 2
+   },
+   "text": [
+    "+20% chance for Buzz Bomb to lob Buzz Bomb"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "+20% chance for Buzz Bomb to lob Buzz Bomb",
+     "chance": 0.2
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC360",
+   "name": "Frisbee Team",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Bucko",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Commander",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Puppy",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 2
+   },
+   "text": [
+    "+20% chance for Blue Boost to lob Buzz Bomb"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "+20% chance for Blue Boost to lob Buzz Bomb",
+     "chance": 0.2
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC361",
+   "name": "Big Snowman",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Looker",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Frosty",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Frosty",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 3
+   },
+   "text": [
+    "+20% Blue Field Capacity"
+   ],
+   "effects": [
+    {
+     "stat": "Blue Field Capacity",
+     "op": "pct",
+     "value": 0.2
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC362",
+   "name": "Hateful Heart",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Bumble",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Demon",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Demon",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 3
+   },
+   "text": [
+    "+20% Red Field Capacity"
+   ],
+   "effects": [
+    {
+     "stat": "Red Field Capacity",
+     "op": "pct",
+     "value": 0.2
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC363",
+   "name": "Secret Assault",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Ninja",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Ninja",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Ninja",
+     "gifted": false,
+     "dc": 1,
+     "dh": 3
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "Ninja Bees have a 50% chance to lob Blue Bomb when gathering"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Ninja Bees have a 50% chance to lob Blue Bomb when gathering",
+     "chance": 0.5
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC364",
+   "name": "Unbelievable Bloat",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Shocked",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Bumble",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Bumble",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Shocked",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "+20% Capacity"
+   ],
+   "effects": [
+    {
+     "stat": "Capacity",
+     "op": "pct",
+     "value": 0.2
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC365",
+   "name": "Sensei's Speed",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Brave",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Ninja",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Brave",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 2
+   },
+   "text": [
+    "+100% Brave Bee Attack Speed",
+    "+25% Brave Bee Movespeed",
+    "+2 Brave Bee Attack"
+   ],
+   "effects": [
+    {
+     "stat": "Bee Attack Speed",
+     "op": "pct",
+     "value": 1.0,
+     "scope": "bee:Brave"
+    },
+    {
+     "stat": "Bee Movespeed",
+     "op": "pct",
+     "value": 0.25,
+     "scope": "bee:Brave"
+    },
+    {
+     "stat": "Bee Attack",
+     "op": "add",
+     "value": 2,
+     "scope": "bee:Brave"
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC366",
+   "name": "Unexpected Surprise",
+   "mutation": "Critical Chance",
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Shy",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Buoyant",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Shocked",
+     "gifted": true,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 2
+   },
+   "text": [
+    "+20% Capacity",
+    "Bombs have a 0.5% chance to lob Inspire"
+   ],
+   "effects": [
+    {
+     "stat": "Capacity",
+     "op": "pct",
+     "value": 0.2
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Bombs have a 0.5% chance to lob Inspire",
+     "chance": 0.005
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC367",
+   "name": "Inciner-Hate",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Demon",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Demon",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Photon",
+     "gifted": false,
+     "dc": 0,
+     "dh": 4
+    }
+   ],
+   "size": {
+    "cols": 1,
+    "halfRows": 5
+   },
+   "text": [
+    "+20% Unique Instant Conversion"
+   ],
+   "effects": [
+    {
+     "stat": "Unique Instant Conversion",
+     "op": "pct",
+     "value": 0.2
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC368",
+   "name": "Soda Sippers",
+   "mutation": "Convert Rate",
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Bubble",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Stubborn",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Fuzzy",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "+5% Refreshing Nectar"
+   ],
+   "effects": [
+    {
+     "stat": "Refreshing Nectar",
+     "op": "pct",
+     "value": 0.05
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC369",
+   "name": "Pre-Workout",
+   "mutation": "Attack",
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Fuzzy",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Rage",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Lion",
+     "gifted": false,
+     "dc": 1,
+     "dh": 3
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "+5% Invigorating Nectar"
+   ],
+   "effects": [
+    {
+     "stat": "Invigorating Nectar",
+     "op": "pct",
+     "value": 0.05
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC370",
+   "name": "Meal Replacement",
+   "mutation": "Convert Rate",
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Rad",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Honey",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Fuzzy",
+     "gifted": false,
+     "dc": 1,
+     "dh": 3
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "+5% Satisfying Nectar"
+   ],
+   "effects": [
+    {
+     "stat": "Satisfying Nectar",
+     "op": "pct",
+     "value": 0.05
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC371",
+   "name": "Brilliant Blend",
+   "mutation": "Ability Rate",
+   "slots": [
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Fuzzy",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Commander",
+     "gifted": false,
+     "dc": 1,
+     "dh": -3
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Diamond",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "+5% Motivating Nectar"
+   ],
+   "effects": [
+    {
+     "stat": "Motivating Nectar",
+     "op": "pct",
+     "value": 0.05
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC372",
+   "name": "Sleepy-Time Tea",
+   "mutation": "Convert Rate",
+   "slots": [
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Baby",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Exhausted",
+     "gifted": false,
+     "dc": 1,
+     "dh": -3
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Fuzzy",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "+5% Comforting Nectar"
+   ],
+   "effects": [
+    {
+     "stat": "Comforting Nectar",
+     "op": "pct",
+     "value": 0.05
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC373",
+   "name": "Nectar Of The Gods",
+   "mutation": "Convert Rate",
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Shy",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Fuzzy",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Shy",
+     "gifted": true,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 2
+   },
+   "text": [
+    "+5% Nectar"
+   ],
+   "effects": [
+    {
+     "stat": "Nectar",
+     "op": "pct",
+     "value": 0.05
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC374",
+   "name": "King Of Fighters",
+   "mutation": "Attack",
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Brave",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Rage",
+     "gifted": true,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Lion",
+     "gifted": true,
+     "dc": 0,
+     "dh": 4
+    }
+   ],
+   "size": {
+    "cols": 1,
+    "halfRows": 5
+   },
+   "text": [
+    "+1 Bee Attack"
+   ],
+   "effects": [
+    {
+     "stat": "Bee Attack",
+     "op": "add",
+     "value": 1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC375",
+   "name": "Red Team Go!",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Rad",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Rascal",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Riley",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 2
+   },
+   "text": [
+    "+15% Red Pollen"
+   ],
+   "effects": [
+    {
+     "stat": "Red Pollen",
+     "op": "pct",
+     "value": 0.15
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC376",
+   "name": "Blue Team Go!",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Bucko",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Bumble",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Cool",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 2
+   },
+   "text": [
+    "+15% Blue Pollen"
+   ],
+   "effects": [
+    {
+     "stat": "Blue Pollen",
+     "op": "pct",
+     "value": 0.15
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC377",
+   "name": "The Undyed",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Hasty",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Brave",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Bomber",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 2
+   },
+   "text": [
+    "+10% White Pollen"
+   ],
+   "effects": [
+    {
+     "stat": "White Pollen",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC378",
+   "name": "The Handsome",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Honey",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Honey",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Honey",
+     "gifted": false,
+     "dc": 2,
+     "dh": -2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "Honey Gift has a 75% chance to lob Honey Gift"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Honey Gift has a 75% chance to lob Honey Gift",
+     "chance": 0.75
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC379",
+   "name": "Red Riches",
+   "mutation": "Convert Rate",
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Diamond",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Diamond",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Riley",
+     "gifted": false,
+     "dc": 2,
+     "dh": 2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "+10% Red Pollen",
+    "+10% Honey From Tokens",
+    "Honey Gift lobs Red Boost"
+   ],
+   "effects": [
+    {
+     "stat": "Red Pollen",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Honey From Tokens",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Honey Gift lobs Red Boost"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC380",
+   "name": "Crystal Snowballs",
+   "mutation": "Convert Rate",
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Diamond",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Diamond",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Frosty",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 3
+   },
+   "text": [
+    "+10% Convert Rate",
+    "+10% Blue Pollen",
+    "Honey Gift lobs Blue Bomb+"
+   ],
+   "effects": [
+    {
+     "stat": "Convert Rate",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Blue Pollen",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Honey Gift lobs Blue Bomb+"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC381",
+   "name": "Winds Of Wealth",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Honey",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Windy",
+     "gifted": true,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Diamond",
+     "gifted": true,
+     "dc": 0,
+     "dh": 4
+    }
+   ],
+   "size": {
+    "cols": 1,
+    "halfRows": 5
+   },
+   "text": [
+    "Honey Gift lobs White Boost"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Honey Gift lobs White Boost"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC382",
+   "name": "Hot Shot",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Demon",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Crimson",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Precise",
+     "gifted": false,
+     "dc": 2,
+     "dh": 2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "+5% Critical Power",
+    "+15% Unique Instant Red Conversion"
+   ],
+   "effects": [
+    {
+     "stat": "Critical Power",
+     "op": "pct",
+     "value": 0.05
+    },
+    {
+     "stat": "Unique Instant Red Conversion",
+     "op": "pct",
+     "value": 0.15
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC383",
+   "name": "Stuck In Our Ways",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Stubborn",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Demo",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Stubborn",
+     "gifted": false,
+     "dc": 2,
+     "dh": -2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "Pollen Marks lob Buzz Bomb+ when first activated"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Pollen Marks lob Buzz Bomb+ when first activated"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC384",
+   "name": "Popular Pupil",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Cool",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Cool",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Cobalt",
+     "gifted": false,
+     "dc": 2,
+     "dh": 2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "+20% Instant Blue Bomb Conversion"
+   ],
+   "effects": [
+    {
+     "stat": "Instant Blue Bomb Conversion",
+     "op": "pct",
+     "value": 0.2
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC385",
+   "name": "My Mixtape",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Spicy",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Fire",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Music",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "Melody has a 5% chance to lob Inferno"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Melody has a 5% chance to lob Inferno",
+     "chance": 0.05
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC386",
+   "name": "Chain Of Stars",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Diamond",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Basic",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Photon",
+     "gifted": true,
+     "dc": 2,
+     "dh": 0
+    },
+    {
+     "col": 4,
+     "row": 1,
+     "h": 3,
+     "bee": "Rad",
+     "gifted": true,
+     "dc": 3,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 4,
+    "halfRows": 2
+   },
+   "text": [
+    "Inspire has a 25% chance to spawn a Shooting Star"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Inspire has a 25% chance to spawn a Shooting Star",
+     "chance": 0.25
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC387",
+   "name": "Happy Cat",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Tabby",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Rascal",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Fuzzy",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 3
+   },
+   "text": [
+    "Scratch Pollinates flowers",
+    "Scratch lobs Inspire"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Scratch Pollinates flowers"
+    },
+    {
+     "proc": true,
+     "text": "Scratch lobs Inspire"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC388",
+   "name": "Emboldening Song",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Buoyant",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Bumble",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Music",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "Melody grants +25% Capacity"
+   ],
+   "effects": [
+    {
+     "stat": "Capacity",
+     "op": "pct",
+     "value": 0.25,
+     "cond": "Melody"
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC389",
+   "name": "Normies",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Hasty",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Stubborn",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Bomber",
+     "gifted": false,
+     "dc": 0,
+     "dh": 4
+    },
+    {
+     "col": 1,
+     "row": 4,
+     "h": 8,
+     "bee": "Bumble",
+     "gifted": false,
+     "dc": 0,
+     "dh": 6
+    },
+    {
+     "col": 1,
+     "row": 5,
+     "h": 10,
+     "bee": "Brave",
+     "gifted": false,
+     "dc": 0,
+     "dh": 8
+    }
+   ],
+   "size": {
+    "cols": 1,
+    "halfRows": 9
+   },
+   "text": [
+    "+10% Pollen",
+    "+10% Capacity"
+   ],
+   "effects": [
+    {
+     "stat": "Pollen",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Capacity",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC390",
+   "name": "Forest Fire",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Demon",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Bear",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Fire",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 2
+   },
+   "text": [
+    "Bear Morphs grant +25% Unique Instant Conversion",
+    "Bear Morph grants +25% Flame Pollen"
+   ],
+   "effects": [
+    {
+     "stat": "Unique Instant Conversion",
+     "op": "pct",
+     "value": 0.25,
+     "cond": "Bear Morph"
+    },
+    {
+     "stat": "Flame Pollen",
+     "op": "pct",
+     "value": 0.25,
+     "cond": "Bear Morph"
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC391",
+   "name": "Hyper Pop",
+   "mutation": "Energy",
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Tadpole",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Stubborn",
+     "gifted": true,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Music",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "Melody grants +20% Bubble Pollen",
+    "Melody spawns 2 Bubbles on the field"
+   ],
+   "effects": [
+    {
+     "stat": "Bubble Pollen",
+     "op": "pct",
+     "value": 0.2,
+     "cond": "Melody"
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Melody spawns 2 Bubbles on the field"
+    }
+   ],
+   "notes": "mixante lists the older \"+10% Bubble Pollen\"; bss-tools and the wiki have this text."
+  },
+  {
+   "code": "HC392",
+   "name": "Melting Malice",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Demon",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Demon",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Demon",
+     "gifted": true,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 2
+   },
+   "text": [
+    "+20% Unique Instant Conversion"
+   ],
+   "effects": [
+    {
+     "stat": "Unique Instant Conversion",
+     "op": "pct",
+     "value": 0.2
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC393",
+   "name": "Red Buds",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Riley",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Rad",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Shy",
+     "gifted": false,
+     "dc": 0,
+     "dh": 4
+    }
+   ],
+   "size": {
+    "cols": 1,
+    "halfRows": 5
+   },
+   "text": [
+    "Blooms lob Red Boost"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Blooms lob Red Boost"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC394",
+   "name": "Blue Buds",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Bucko",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Bumble",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Shy",
+     "gifted": false,
+     "dc": 0,
+     "dh": 4
+    }
+   ],
+   "size": {
+    "cols": 1,
+    "halfRows": 5
+   },
+   "text": [
+    "Blooms lob Blue Bomb+"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Blooms lob Blue Bomb+"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC395",
+   "name": "Buzz Buds",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Shy",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Shocked",
+     "gifted": false,
+     "dc": 1,
+     "dh": -3
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Demo",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "Blooms lob Buzz Bomb+"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Blooms lob Buzz Bomb+"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC396",
+   "name": "Sip Of Life",
+   "mutation": "Gather Amount",
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Shy",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Gummy",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Shy",
+     "gifted": true,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 2
+   },
+   "text": [
+    "+5% Honey Per Goo",
+    "Bees have a 10% chance to lob Inspire when sipping from Planters"
+   ],
+   "effects": [
+    {
+     "stat": "Honey Per Goo",
+     "op": "pct",
+     "value": 0.05
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Bees have a 10% chance to lob Inspire when sipping from Planters",
+     "chance": 0.1
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC397",
+   "name": "The Three Kings",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Lion",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Lion",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Lion",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 3
+   },
+   "text": [
+    "+10% Pollen",
+    "+10% Capacity"
+   ],
+   "effects": [
+    {
+     "stat": "Pollen",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Capacity",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC398",
+   "name": "Safari",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Hasty",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Looker",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Shocked",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    },
+    {
+     "col": 4,
+     "row": 1,
+     "h": 3,
+     "bee": "Lion",
+     "gifted": false,
+     "dc": 3,
+     "dh": -1
+    }
+   ],
+   "size": {
+    "cols": 4,
+    "halfRows": 2
+   },
+   "text": [
+    "+10% Pollen"
+   ],
+   "effects": [
+    {
+     "stat": "Pollen",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC399",
+   "name": "Little Legion",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Stubborn",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Brave",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Hasty",
+     "gifted": false,
+     "dc": 1,
+     "dh": 3
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Bomber",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 4
+   },
+   "text": [
+    "+1 Bee Attack"
+   ],
+   "effects": [
+    {
+     "stat": "Bee Attack",
+     "op": "add",
+     "value": 1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC400",
+   "name": "Epic Winners",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Frosty",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Commander",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Honey",
+     "gifted": true,
+     "dc": 2,
+     "dh": 0
+    },
+    {
+     "col": 4,
+     "row": 1,
+     "h": 3,
+     "bee": "Exhausted",
+     "gifted": true,
+     "dc": 3,
+     "dh": 1
+    },
+    {
+     "col": 5,
+     "row": 1,
+     "h": 2,
+     "bee": "Rage",
+     "gifted": true,
+     "dc": 4,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 5,
+    "halfRows": 2
+   },
+   "text": [
+    "Epic Bees have a 5% chance to lob Inspire when gathering"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Epic Bees have a 5% chance to lob Inspire when gathering",
+     "chance": 0.05
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC401",
+   "name": "Prairie Dogs",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Looker",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Commander",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Puppy",
+     "gifted": false,
+     "dc": 0,
+     "dh": 4
+    }
+   ],
+   "size": {
+    "cols": 1,
+    "halfRows": 5
+   },
+   "text": [
+    "Fetch lobs Focus"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Fetch lobs Focus"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC402",
+   "name": "Tri-Top Triad",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Bucko",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Vector",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Riley",
+     "gifted": true,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 2
+   },
+   "text": [
+    "Triangulates spawn a Shooting Star for every Red or Blue Boost they collect"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Triangulates spawn a Shooting Star for every Red or Blue Boost they collect"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC403",
+   "name": "Courage",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Brave",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Brave",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Brave",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Brave",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "+4 Brave Bee Attack"
+   ],
+   "effects": [
+    {
+     "stat": "Bee Attack",
+     "op": "add",
+     "value": 4,
+     "scope": "bee:Brave"
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC404",
+   "name": "Lucky Stars",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Diamond",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Festive",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Baby",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Honey",
+     "gifted": true,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "+10% Loot Luck"
+   ],
+   "effects": [
+    {
+     "stat": "Loot Luck",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC405",
+   "name": "Rock Star",
+   "mutation": "Critical Chance",
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Buoyant",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Spicy",
+     "gifted": true,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 1,
+     "row": 4,
+     "h": 8,
+     "bee": "Vector",
+     "gifted": true,
+     "dc": 0,
+     "dh": 4
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Music",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Music",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 6
+   },
+   "text": [
+    "Melody grants +25% Super-Crit Power",
+    "Melody has a 50% chance to spawn a Shooting Star"
+   ],
+   "effects": [
+    {
+     "stat": "Super-Crit Power",
+     "op": "pct",
+     "value": 0.25,
+     "cond": "Melody"
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Melody has a 50% chance to spawn a Shooting Star",
+     "chance": 0.5
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC406",
+   "name": "Baby Hate",
+   "mutation": "Convert Rate",
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Demon",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Baby",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Demon",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 3
+   },
+   "text": [
+    "Baby Love grants +25% Unique Instant Conversion"
+   ],
+   "effects": [
+    {
+     "stat": "Unique Instant Conversion",
+     "op": "pct",
+     "value": 0.25,
+     "cond": "Baby Love"
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC407",
+   "name": "Melting Point",
+   "mutation": "Convert Rate",
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Frosty",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Honey",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Demon",
+     "gifted": false,
+     "dc": 2,
+     "dh": -2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "+20% Unique Instant Conversion"
+   ],
+   "effects": [
+    {
+     "stat": "Unique Instant Conversion",
+     "op": "pct",
+     "value": 0.2
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC408",
+   "name": "Evapor-Hate",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Cool",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Demon",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Bucko",
+     "gifted": false,
+     "dc": 2,
+     "dh": 2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "Blue Boost grants +5% Unique Instant Conversion per Stack"
+   ],
+   "effects": [
+    {
+     "stat": "Unique Instant Conversion",
+     "op": "pct",
+     "value": 0.05,
+     "cond": "Blue Boost",
+     "perStack": true,
+     "maxStacks": 10
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC409",
+   "name": "Fusion Bomb",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Bubble",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Bomber",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Fire",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 2
+   },
+   "text": [
+    "+20% Unique Instant Bomb Conversion",
+    "+20% Bomb Pollen"
+   ],
+   "effects": [
+    {
+     "stat": "Unique Instant Bomb Conversion",
+     "op": "pct",
+     "value": 0.2
+    },
+    {
+     "stat": "Bomb Pollen",
+     "op": "pct",
+     "value": 0.2
+    }
+   ],
+   "procs": [],
+   "notes": "The wiki row only shows the Unique Instant Bomb Conversion line."
+  },
+  {
+   "code": "HC410",
+   "name": "Lickity Split",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Bomber",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Tadpole",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Demo",
+     "gifted": false,
+     "dc": 2,
+     "dh": -2
+    },
+    {
+     "col": 4,
+     "row": 1,
+     "h": 3,
+     "bee": "Buoyant",
+     "gifted": false,
+     "dc": 3,
+     "dh": -3
+    }
+   ],
+   "size": {
+    "cols": 4,
+    "halfRows": 4
+   },
+   "text": [
+    "+25% Unique Instant Bomb Conversion",
+    "Frogs lob Buzz Bomb+ when they lick a Balloon"
+   ],
+   "effects": [
+    {
+     "stat": "Unique Instant Bomb Conversion",
+     "op": "pct",
+     "value": 0.25
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Frogs lob Buzz Bomb+ when they lick a Balloon"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC411",
+   "name": "Demo Derby",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Demo",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Hasty",
+     "gifted": false,
+     "dc": 1,
+     "dh": -3
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Demo",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 3,
+     "h": 7,
+     "bee": "Hasty",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 5
+   },
+   "text": [
+    "Haste lobs Buzz Bomb"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Haste lobs Buzz Bomb"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC412",
+   "name": "Distraction",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Demo",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Demo",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Looker",
+     "gifted": false,
+     "dc": 0,
+     "dh": 4
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Looker",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 5
+   },
+   "text": [
+    "Focus lobs Buzz Bomb"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Focus lobs Buzz Bomb"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC413",
+   "name": "Brave Bomber",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Brave",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Demo",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Demo",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Brave",
+     "gifted": false,
+     "dc": 1,
+     "dh": 3
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "Brave Bee lobs Buzz Bomb+ when Gathering"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Brave Bee lobs Buzz Bomb+ when Gathering"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC414",
+   "name": "Buzzble Buddies",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Demo",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Bubble",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Bubble",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Demo",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "Bubbles have a 5% chance to lob Buzz Bomb+"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Bubbles have a 5% chance to lob Buzz Bomb+",
+     "chance": 0.05
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC415",
+   "name": "Red Faction",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Precise",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Riley",
+     "gifted": true,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Rad",
+     "gifted": true,
+     "dc": 1,
+     "dh": 3
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "+1 Max Red Boost Stacks"
+   ],
+   "effects": [
+    {
+     "stat": "Max Red Boost Stacks",
+     "op": "add",
+     "value": 1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC416",
+   "name": "Static Fur",
+   "mutation": "Gather Amount",
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Lion",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Fuzzy",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Basic",
+     "gifted": false,
+     "dc": 2,
+     "dh": 2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "+25% Bee Gather Pollen",
+    "+25% Instant Bee Gather Conversion"
+   ],
+   "effects": [
+    {
+     "stat": "Bee Gather Pollen",
+     "op": "pct",
+     "value": 0.25
+    },
+    {
+     "stat": "Instant Bee Gather Conversion",
+     "op": "pct",
+     "value": 0.25
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC417",
+   "name": "Quick Converters",
+   "mutation": "Convert Rate",
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Brave",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Diamond",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Honey",
+     "gifted": false,
+     "dc": 0,
+     "dh": 4
+    }
+   ],
+   "size": {
+    "cols": 1,
+    "halfRows": 5
+   },
+   "text": [
+    "x1.1 Convert Rate"
+   ],
+   "effects": [
+    {
+     "stat": "Convert Rate",
+     "op": "mul",
+     "value": 1.1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC418",
+   "name": "Bloat Buddies",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Shocked",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Bumble",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Bubble",
+     "gifted": false,
+     "dc": 2,
+     "dh": 2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "+20% Capacity"
+   ],
+   "effects": [
+    {
+     "stat": "Capacity",
+     "op": "pct",
+     "value": 0.2
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC419",
+   "name": "Viscous Bee",
+   "mutation": "Attack",
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Honey",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Vicious",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Honey",
+     "gifted": false,
+     "dc": 2,
+     "dh": -2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "+1 Blue Bee Attack",
+    "Honey Mark lobs Blue Bomb+"
+   ],
+   "effects": [
+    {
+     "stat": "Blue Bee Attack",
+     "op": "add",
+     "value": 1
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Honey Mark lobs Blue Bomb+"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC420",
+   "name": "Money Mark",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Honey",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Stubborn",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Honey",
+     "gifted": false,
+     "dc": 0,
+     "dh": 4
+    }
+   ],
+   "size": {
+    "cols": 1,
+    "halfRows": 5
+   },
+   "text": [
+    "Pollen Marks lob Honey Gift when first activated"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Pollen Marks lob Honey Gift when first activated"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC421",
+   "name": "Detonation Marks",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Demo",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Honey",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Bomber",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Carpenter",
+     "gifted": false,
+     "dc": 1,
+     "dh": 3
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "Marks lob Buzz Bomb when first activated"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Marks lob Buzz Bomb when first activated"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC422",
+   "name": "The Diligent",
+   "mutation": "Gather Amount",
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Fuzzy",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Demon",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Vector",
+     "gifted": false,
+     "dc": 0,
+     "dh": 4
+    }
+   ],
+   "size": {
+    "cols": 1,
+    "halfRows": 5
+   },
+   "text": [
+    "+50% Unique Instant Bee Gather Conversion"
+   ],
+   "effects": [
+    {
+     "stat": "Unique Instant Bee Gather Conversion",
+     "op": "pct",
+     "value": 0.5
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC423",
+   "name": "Getting Revenge",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Precise",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Vector",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Bucko",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 3
+   },
+   "text": [
+    "+15% White Pollen",
+    "+15% Red Pollen",
+    "+5% Unique Instant Conversion",
+    "-30% Blue Pollen"
+   ],
+   "effects": [
+    {
+     "stat": "White Pollen",
+     "op": "pct",
+     "value": 0.15
+    },
+    {
+     "stat": "Red Pollen",
+     "op": "pct",
+     "value": 0.15
+    },
+    {
+     "stat": "Unique Instant Conversion",
+     "op": "pct",
+     "value": 0.05
+    },
+    {
+     "stat": "Blue Pollen",
+     "op": "pct",
+     "value": -0.3
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC424",
+   "name": "Chain Of Command",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Commander",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Shocked",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Commander",
+     "gifted": true,
+     "dc": 2,
+     "dh": -2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "Token Links lob Buzz Bomb"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Token Links lob Buzz Bomb"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC425",
+   "name": "Anger Unmanagement",
+   "mutation": "Attack",
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Rage",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Looker",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Rage",
+     "gifted": false,
+     "dc": 0,
+     "dh": 4
+    }
+   ],
+   "size": {
+    "cols": 1,
+    "halfRows": 5
+   },
+   "text": [
+    "Rage grants +10% Critical Power per stack"
+   ],
+   "effects": [
+    {
+     "stat": "Critical Power",
+     "op": "pct",
+     "value": 0.1,
+     "cond": "Rage",
+     "perStack": true,
+     "maxStacks": 4
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC426",
+   "name": "The Furious",
+   "mutation": "Critical Chance",
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Precise",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Rage",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Rage",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 3
+   },
+   "text": [
+    "Rage grants +1% Super Crit Chance per stack"
+   ],
+   "effects": [
+    {
+     "stat": "Super-Crit Chance",
+     "op": "pct",
+     "value": 0.01,
+     "cond": "Rage",
+     "perStack": true,
+     "maxStacks": 4
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC427",
+   "name": "Candlestack",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Fire",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Fire",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Fire",
+     "gifted": false,
+     "dc": 0,
+     "dh": 4
+    }
+   ],
+   "size": {
+    "cols": 1,
+    "halfRows": 5
+   },
+   "text": [
+    "Bomb Combo grants +10% Flame Pollen per stack"
+   ],
+   "effects": [
+    {
+     "stat": "Flame Pollen",
+     "op": "pct",
+     "value": 0.1,
+     "cond": "Bomb Combo",
+     "perStack": true,
+     "maxStacks": 10
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC428",
+   "name": "Better Off Alone",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Diamond",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Lion",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Demon",
+     "gifted": true,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 2
+   },
+   "text": [
+    "+5% Pollen",
+    "+5% Red Pollen",
+    "+5% White Pollen",
+    "+5% Blue Pollen",
+    "+5% Capacity",
+    "+5% Convert Rate",
+    "+5% Convert Rate At Hive",
+    "+5% Honey At Hive",
+    "+5% Honey From Tokens",
+    "+5% Unique Instant Conversion"
+   ],
+   "effects": [
+    {
+     "stat": "Pollen",
+     "op": "pct",
+     "value": 0.05
+    },
+    {
+     "stat": "Red Pollen",
+     "op": "pct",
+     "value": 0.05
+    },
+    {
+     "stat": "White Pollen",
+     "op": "pct",
+     "value": 0.05
+    },
+    {
+     "stat": "Blue Pollen",
+     "op": "pct",
+     "value": 0.05
+    },
+    {
+     "stat": "Capacity",
+     "op": "pct",
+     "value": 0.05
+    },
+    {
+     "stat": "Convert Rate",
+     "op": "pct",
+     "value": 0.05
+    },
+    {
+     "stat": "Convert Rate At Hive",
+     "op": "pct",
+     "value": 0.05
+    },
+    {
+     "stat": "Honey At Hive",
+     "op": "pct",
+     "value": 0.05
+    },
+    {
+     "stat": "Honey From Tokens",
+     "op": "pct",
+     "value": 0.05
+    },
+    {
+     "stat": "Unique Instant Conversion",
+     "op": "pct",
+     "value": 0.05
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC429",
+   "name": "Imploders",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Bubble",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Hasty",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Commander",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 3
+   },
+   "text": [
+    "+10% Bomb Pollen",
+    "+10% Bubble Pollen"
+   ],
+   "effects": [
+    {
+     "stat": "Bomb Pollen",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Bubble Pollen",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC430",
+   "name": "Tri-Toss",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Demo",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Vector",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Commander",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 3
+   },
+   "text": [
+    "+10% White Pollen",
+    "Buzz Bombs collected with Triangulate lob Buzz Bomb+"
+   ],
+   "effects": [
+    {
+     "stat": "White Pollen",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Buzz Bombs collected with Triangulate lob Buzz Bomb+"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC431",
+   "name": "Goo Unit",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Honey",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Brave",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Gummy",
+     "gifted": false,
+     "dc": 2,
+     "dh": 2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "+5% Honey Per Goo",
+    "+5% Honey From Tokens"
+   ],
+   "effects": [
+    {
+     "stat": "Honey Per Goo",
+     "op": "pct",
+     "value": 0.05
+    },
+    {
+     "stat": "Honey From Tokens",
+     "op": "pct",
+     "value": 0.05
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC432",
+   "name": "Bounce Brigade",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Buoyant",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Demo",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Bomber",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Precise",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "+2 Lob Bounces",
+    "+20% Lob Pollen"
+   ],
+   "effects": [
+    {
+     "stat": "Lob Bounce",
+     "op": "add",
+     "value": 2
+    },
+    {
+     "stat": "Lob Pollen",
+     "op": "pct",
+     "value": 0.2
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC433",
+   "name": "Boundary Bouncers",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Rascal",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Carpenter",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Exhausted",
+     "gifted": false,
+     "dc": 2,
+     "dh": -2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "+1 Lob Field Boundary Bounce",
+    "+20% Lob Pollen"
+   ],
+   "effects": [
+    {
+     "stat": "Lob Field Boundary Bounce",
+     "op": "add",
+     "value": 1
+    },
+    {
+     "stat": "Lob Pollen",
+     "op": "pct",
+     "value": 0.2
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC434",
+   "name": "The Pluckers",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Shy",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Tadpole",
+     "gifted": false,
+     "dc": 1,
+     "dh": -3
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Tadpole",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Stubborn",
+     "gifted": true,
+     "dc": 2,
+     "dh": -4
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 5
+   },
+   "text": [
+    "+10% Bubble Pollen",
+    "Catching a Bloom Petal spawns a Bubble on the field"
+   ],
+   "effects": [
+    {
+     "stat": "Bubble Pollen",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Catching a Bloom Petal spawns a Bubble on the field"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC435",
+   "name": "Super Rangers",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Crimson",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Photon",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Cobalt",
+     "gifted": true,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 2
+   },
+   "text": [
+    "Photon Bee learns Colorless Pulse",
+    "Colorless Pulse lobs Red and Blue Pulse",
+    "+25% Instant Pulse Conversion"
+   ],
+   "effects": [
+    {
+     "stat": "Instant Pulse Conversion",
+     "op": "pct",
+     "value": 0.25
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Photon Bee learns Colorless Pulse"
+    },
+    {
+     "proc": true,
+     "text": "Colorless Pulse lobs Red and Blue Pulse"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC436",
+   "name": "Big Brothers",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Ninja",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Baby",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Brave",
+     "gifted": true,
+     "dc": 2,
+     "dh": -2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "+10% Pollen",
+    "+10% Bee Attack"
+   ],
+   "effects": [
+    {
+     "stat": "Pollen",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Bee Attack",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC437",
+   "name": "Feel The Force",
+   "mutation": "Gather Amount",
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Lion",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Bomber",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Ninja",
+     "gifted": false,
+     "dc": 1,
+     "dh": 3
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "+25% Bomb Pollen",
+    "+25% Unique Instant Bomb Conversion"
+   ],
+   "effects": [
+    {
+     "stat": "Bomb Pollen",
+     "op": "pct",
+     "value": 0.25
+    },
+    {
+     "stat": "Unique Instant Bomb Conversion",
+     "op": "pct",
+     "value": 0.25
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC438",
+   "name": "The Kindlers",
+   "mutation": "Gather Amount",
+   "slots": [
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Shy",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Carpenter",
+     "gifted": true,
+     "dc": 1,
+     "dh": -3
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Fire",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "Catching a Bloom Petal has a 50% chance to spawn a Flame on the field"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Catching a Bloom Petal has a 50% chance to spawn a Flame on the field",
+     "chance": 0.5
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC439",
+   "name": "Rest Azured",
+   "mutation": "Gather Amount",
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Ninja",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Diamond",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Exhausted",
+     "gifted": false,
+     "dc": 0,
+     "dh": 4
+    }
+   ],
+   "size": {
+    "cols": 1,
+    "halfRows": 5
+   },
+   "text": [
+    "+10% Blue Pollen",
+    "+10% Blue Bomb Pollen",
+    "+10% Bee Energy"
+   ],
+   "effects": [
+    {
+     "stat": "Blue Pollen",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Blue Bomb Pollen",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Bee Energy",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC440",
+   "name": "Spelunky Pup",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Honey",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Puppy",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Rascal",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 2
+   },
+   "text": [
+    "Puppy Love lobs Treats"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Puppy Love lobs Treats"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC441",
+   "name": "Petals in the Wind",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Fuzzy",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Shy",
+     "gifted": true,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Windy",
+     "gifted": true,
+     "dc": 1,
+     "dh": 3
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "Blooms have a 5%-75% chance to lob White Boost. Chance increases with Bloom Level."
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Blooms have a 5%-75% chance to lob White Boost. Chance increases with Bloom Level.",
+     "chanceMin": 0.05,
+     "chanceMax": 0.75
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC442",
+   "name": "Natural Disaster",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Demo",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Demon",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Windy",
+     "gifted": false,
+     "dc": 1,
+     "dh": 3
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "Tornado lobs Buzz Bombs+"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Tornado lobs Buzz Bombs+"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC443",
+   "name": "Brilliant Bombs",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Demo",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Bucko",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Diamond",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 3
+   },
+   "text": [
+    "+10% Blue Pollen",
+    "+10% Bomb Pollen",
+    "Honey Gift lobs Buzz Bomb+"
+   ],
+   "effects": [
+    {
+     "stat": "Blue Pollen",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Bomb Pollen",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Honey Gift lobs Buzz Bomb+"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC444",
+   "name": "Flames of Fury",
+   "mutation": "Critical Chance",
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Spicy",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Rage",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Spicy",
+     "gifted": true,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 2
+   },
+   "text": [
+    "+10% Flame Pollen",
+    "Inferno lobs Rage",
+    "Rage grants +10% Flame Pollen per stack"
+   ],
+   "effects": [
+    {
+     "stat": "Flame Pollen",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Flame Pollen",
+     "op": "pct",
+     "value": 0.1,
+     "cond": "Rage",
+     "perStack": true,
+     "maxStacks": 4
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Inferno lobs Rage"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC445",
+   "name": "Bet It All On Boosts",
+   "mutation": "Ability Rate",
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Riley",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Hasty",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Honey",
+     "gifted": true,
+     "dc": 1,
+     "dh": 3
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Bucko",
+     "gifted": true,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 4
+   },
+   "text": [
+    "+3 Max Color Boost Stacks",
+    "x0.5 Color Boost duration"
+   ],
+   "effects": [
+    {
+     "stat": "Max Color Boost Stacks",
+     "op": "add",
+     "value": 3
+    },
+    {
+     "stat": "Color Boost Duration",
+     "op": "mul",
+     "value": 0.5
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC446",
+   "name": "Fleeting Focus",
+   "mutation": "Ability Rate",
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Baby",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Looker",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Hasty",
+     "gifted": false,
+     "dc": 1,
+     "dh": 3
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "+2 Max Focus Stacks",
+    "x0.5 Focus Duration"
+   ],
+   "effects": [
+    {
+     "stat": "Max Focus Stacks",
+     "op": "add",
+     "value": 2
+    },
+    {
+     "stat": "Focus Duration",
+     "op": "mul",
+     "value": 0.5
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC447",
+   "name": "The Sprinters",
+   "mutation": "Ability Rate",
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Shy",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Ninja",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Hasty",
+     "gifted": false,
+     "dc": 1,
+     "dh": 3
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "+2 Max Haste Stacks",
+    "x0.5 Haste Duration"
+   ],
+   "effects": [
+    {
+     "stat": "Max Haste Stacks",
+     "op": "add",
+     "value": 2
+    },
+    {
+     "stat": "Haste Duration",
+     "op": "mul",
+     "value": 0.5
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC448",
+   "name": "Tenuous Collaboration",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Bucko",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Cool",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Rad",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Riley",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "Color Boosts grant +1% Pollen per stack",
+    "x0.75 Color Boost Duration"
+   ],
+   "effects": [
+    {
+     "stat": "Pollen",
+     "op": "pct",
+     "value": 0.01,
+     "cond": "Color Boost (Red, Blue or White)",
+     "perStack": true,
+     "maxStacks": 10,
+     "conf": "medium"
+    },
+    {
+     "stat": "Color Boost Duration",
+     "op": "mul",
+     "value": 0.75
+    }
+   ],
+   "procs": [],
+   "notes": "Not known whether stacks of the three boost colours are added together."
+  },
+  {
+   "code": "HC449",
+   "name": "Boosted Bombs",
+   "mutation": "Ability Rate",
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Bucko",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Demo",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Riley",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 2
+   },
+   "text": [
+    "+10% Bomb Pollen",
+    "Buzz Bombs have a 25-75% chance to lob Red or Blue Boost at random. Chance scales with bee lvl."
+   ],
+   "effects": [
+    {
+     "stat": "Bomb Pollen",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Buzz Bombs have a 25-75% chance to lob Red or Blue Boost at random. Chance scales with bee lvl.",
+     "chanceMin": 0.25,
+     "chanceMax": 0.75
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC450",
+   "name": "Balloon Barrage",
+   "mutation": "Gather Amount",
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Bomber",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Buoyant",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Exhausted",
+     "gifted": false,
+     "dc": 2,
+     "dh": 2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "+10% Bomb Pollen",
+    "+10% Lob Pollen",
+    "Hitting a Balloon with a Tidal Wave always lobs a Buzz Bomb+"
+   ],
+   "effects": [
+    {
+     "stat": "Bomb Pollen",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Lob Pollen",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Hitting a Balloon with a Tidal Wave always lobs a Buzz Bomb+"
+    }
+   ],
+   "notes": "The wiki says Convert Amount mutations; Gather Amount is right: the combo unlocked in game with Gather Amount bees on 2026-12-26."
+  },
+  {
+   "code": "HC451",
+   "name": "Epic Jugglers",
+   "mutation": "Ability Rate",
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Shocked",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Frosty",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Exhausted",
+     "gifted": false,
+     "dc": 0,
+     "dh": 4
+    },
+    {
+     "col": 1,
+     "row": 4,
+     "h": 8,
+     "bee": "Commander",
+     "gifted": false,
+     "dc": 0,
+     "dh": 6
+    }
+   ],
+   "size": {
+    "cols": 1,
+    "halfRows": 7
+   },
+   "text": [
+    "+10% Lob Pollen",
+    "+10% Unique Lob Instant Conversion",
+    "+100% Epic Bee Ability Rate",
+    "Epic Bees lob Abilities instead of making Ability Tokens"
+   ],
+   "effects": [
+    {
+     "stat": "Lob Pollen",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Unique Lob Instant Conversion",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Bee Ability Rate",
+     "op": "pct",
+     "value": 1.0,
+     "scope": "rarity:Epic"
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Epic Bees lob Abilities instead of making Ability Tokens"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC452",
+   "name": "Gotta Go Fast",
+   "mutation": "Movespeed",
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Hasty",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Ninja",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Lion",
+     "gifted": false,
+     "dc": 2,
+     "dh": 2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "+1% Bee Movespeed",
+    "+5% Bee Attack Speed"
+   ],
+   "effects": [
+    {
+     "stat": "Bee Movespeed",
+     "op": "pct",
+     "value": 0.01
+    },
+    {
+     "stat": "Bee Attack Speed",
+     "op": "pct",
+     "value": 0.05
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC453",
+   "name": "Blitzkrieg Pop",
+   "mutation": "Movespeed",
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Demo",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Precise",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Tadpole",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Ninja",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Hasty",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 4
+   },
+   "text": [
+    "Haste lobs Buzz Bomb",
+    "Haste spawns a Bubble on the Field"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Haste lobs Buzz Bomb"
+    },
+    {
+     "proc": true,
+     "text": "Haste spawns a Bubble on the Field"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC454",
+   "name": "Fast Fetchers",
+   "mutation": "Movespeed",
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Hasty",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Puppy",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Demo",
+     "gifted": false,
+     "dc": 2,
+     "dh": -2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "+50% Lob Pollen",
+    "+25% Lob Speed"
+   ],
+   "effects": [
+    {
+     "stat": "Lob Pollen",
+     "op": "pct",
+     "value": 0.5
+    },
+    {
+     "stat": "Lob Speed",
+     "op": "pct",
+     "value": 0.25
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC455",
+   "name": "Tiny Dancers",
+   "mutation": "Gather Amount",
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Precise",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Baby",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Bomber",
+     "gifted": false,
+     "dc": 2,
+     "dh": -2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "+50% Lob Pollen",
+    "-40% Lob Size"
+   ],
+   "effects": [
+    {
+     "stat": "Lob Pollen",
+     "op": "pct",
+     "value": 0.5
+    },
+    {
+     "stat": "Lob Size",
+     "op": "pct",
+     "value": -0.4
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC456",
+   "name": "Rascal Traps",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Rascal",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Shy",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Basic",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 3
+   },
+   "text": [
+    "+1 Lob Field Boundary Bounce",
+    "+10% Red Bomb Pollen",
+    "Blooms lob Red Bomb"
+   ],
+   "effects": [
+    {
+     "stat": "Lob Field Boundary Bounce",
+     "op": "add",
+     "value": 1
+    },
+    {
+     "stat": "Red Bomb Pollen",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Blooms lob Red Bomb"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC457",
+   "name": "Bluems",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Basic",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Cool",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Shy",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 3
+   },
+   "text": [
+    "Blooms lob Blue Boost"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Blooms lob Blue Boost"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC458",
+   "name": "Honey Buds",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Shy",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Stubborn",
+     "gifted": false,
+     "dc": 1,
+     "dh": -3
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Honey",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "+10% Honey From Tokens",
+    "Blooms lob Honey Gift"
+   ],
+   "effects": [
+    {
+     "stat": "Honey From Tokens",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Blooms lob Honey Gift"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC459",
+   "name": "Duping Dippers",
+   "mutation": "Ability Rate",
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Digital",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Basic",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Shy",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 3
+   },
+   "text": [
+    "Bees lob one of their abilities when sipping from a Planter"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Bees lob one of their abilities when sipping from a Planter"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC460",
+   "name": "Cosmic Coconuts",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Looker",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Fuzzy",
+     "gifted": true,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Carpenter",
+     "gifted": true,
+     "dc": 0,
+     "dh": 4
+    }
+   ],
+   "size": {
+    "cols": 1,
+    "halfRows": 5
+   },
+   "text": [
+    "Catching a Coconut has a 50% chance to spawn a Shooting Star"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Catching a Coconut has a 50% chance to spawn a Shooting Star",
+     "chance": 0.5
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC461",
+   "name": "Lobbing Links",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Rage",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Exhausted",
+     "gifted": false,
+     "dc": 1,
+     "dh": -3
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Music",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 3,
+     "h": 6,
+     "bee": "Shocked",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 4
+   },
+   "text": [
+    "Token Link lobs Buzz Bomb"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Token Link lobs Buzz Bomb"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC462",
+   "name": "Blunter Gatherers",
+   "mutation": "Gather Amount",
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Cool",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Fuzzy",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Bubble",
+     "gifted": false,
+     "dc": 2,
+     "dh": 2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "+10% Blue Pollen",
+    "+10% Bee Gather Pollen",
+    "+5% Blue Bee Attack"
+   ],
+   "effects": [
+    {
+     "stat": "Blue Pollen",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Bee Gather Pollen",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Blue Bee Attack",
+     "op": "pct",
+     "value": 0.05
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC463",
+   "name": "Hive Hustle",
+   "mutation": "Convert Rate",
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Honey",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Festive",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Basic",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 3
+   },
+   "text": [
+    "x1.2 Convert Rate at Hive"
+   ],
+   "effects": [
+    {
+     "stat": "Convert Rate At Hive",
+     "op": "mul",
+     "value": 1.2
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC464",
+   "name": "Loose Tooth",
+   "mutation": "Critical Chance",
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Shocked",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Lion",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Lion",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 3
+   },
+   "text": [
+    "+1 Lion Bee Attack",
+    "Lion Bee has a tiny chance to lob a Stinger when attacking (increases with bee lvl)"
+   ],
+   "effects": [
+    {
+     "stat": "Bee Attack",
+     "op": "add",
+     "value": 1,
+     "scope": "bee:Lion"
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Lion Bee has a tiny chance to lob a Stinger when attacking (increases with bee lvl)"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC465",
+   "name": "Extra Oomphers",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Ninja",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Rascal",
+     "gifted": true,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Frosty",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 3
+   },
+   "text": [
+    "+25% Bomb Pollen"
+   ],
+   "effects": [
+    {
+     "stat": "Bomb Pollen",
+     "op": "pct",
+     "value": 0.25
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC466",
+   "name": "Liquid Gold",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Diamond",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Tadpole",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Honey",
+     "gifted": true,
+     "dc": 1,
+     "dh": 3
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "+1 Lob Field Boundary Bounce",
+    "Golden Bubbles lob Honey Gift"
+   ],
+   "effects": [
+    {
+     "stat": "Lob Field Boundary Bounce",
+     "op": "add",
+     "value": 1
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Golden Bubbles lob Honey Gift"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC467",
+   "name": "Leafy Landmines",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Bomber",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Looker",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Rascal",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 3
+   },
+   "text": [
+    "Leaves lob Buzz Bomb+"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Leaves lob Buzz Bomb+"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC468",
+   "name": "Blue Barrage",
+   "mutation": "Gather Amount",
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Buoyant",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Demo",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Buoyant",
+     "gifted": false,
+     "dc": 0,
+     "dh": 4
+    }
+   ],
+   "size": {
+    "cols": 1,
+    "halfRows": 5
+   },
+   "text": [
+    "+10% Bomb Pollen",
+    "+10% Blue Bomb Pollen",
+    "Balloons lobs Blue Bomb when hit by a Lob"
+   ],
+   "effects": [
+    {
+     "stat": "Bomb Pollen",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Blue Bomb Pollen",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Balloons lobs Blue Bomb when hit by a Lob"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC469",
+   "name": "Instant Gratification",
+   "mutation": "Instant Conversion",
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Honey",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Vector",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Precise",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Demon",
+     "gifted": true,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "+10% White Pollen",
+    "+10% Unique Instant Conversion",
+    "+10% Honey From Instant Conversion"
+   ],
+   "effects": [
+    {
+     "stat": "White Pollen",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Unique Instant Conversion",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Honey From Instant Conversion",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC470",
+   "name": "Pentamarks",
+   "mutation": "Gather Amount",
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Vector",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Stubborn",
+     "gifted": true,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Basic",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Hasty",
+     "gifted": true,
+     "dc": 2,
+     "dh": 0
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Vector",
+     "gifted": true,
+     "dc": 2,
+     "dh": 2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "+5% Mark Ability Pollen",
+    "Catching 5 or more Marks in a Triangulate spawns a Shooting Star"
+   ],
+   "effects": [
+    {
+     "stat": "Mark Ability Pollen",
+     "op": "pct",
+     "value": 0.05
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Catching 5 or more Marks in a Triangulate spawns a Shooting Star"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC471",
+   "name": "Frog's Farewell",
+   "mutation": "Gather Amount",
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Tadpole",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Tadpole",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Tadpole",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Bomber",
+     "gifted": false,
+     "dc": 1,
+     "dh": 3
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "+10% Bubble Pollen",
+    "+10% Bomb Pollen",
+    "Frogs lob Blue Bomb+ when they despawn",
+    "Gifted Frogs have a 5% chance to lob Inspire when they despawn"
+   ],
+   "effects": [
+    {
+     "stat": "Bubble Pollen",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Bomb Pollen",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Frogs lob Blue Bomb+ when they despawn"
+    },
+    {
+     "proc": true,
+     "text": "Gifted Frogs have a 5% chance to lob Inspire when they despawn",
+     "chance": 0.05
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC472",
+   "name": "Greyscale",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Brave",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Vector",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Shy",
+     "gifted": false,
+     "dc": 2,
+     "dh": -2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "+10% White Pollen",
+    "+10% White Field Capacity",
+    "+10% Bomb Pollen"
+   ],
+   "effects": [
+    {
+     "stat": "White Pollen",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "White Field Capacity",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Bomb Pollen",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC473",
+   "name": "Bullies",
+   "mutation": "Attack",
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Rascal",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Baby",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Rascal",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 2
+   },
+   "text": [
+    "x1.2 Bomb Pollen",
+    "+10% Unique Instant Conversion",
+    "+10% Bee Attack",
+    "-25% Baby Love Duration"
+   ],
+   "effects": [
+    {
+     "stat": "Bomb Pollen",
+     "op": "mul",
+     "value": 1.2
+    },
+    {
+     "stat": "Unique Instant Conversion",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Bee Attack",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Baby Love Duration",
+     "op": "pct",
+     "value": -0.25
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC474",
+   "name": "Yellow Magic Orchestra",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Hasty",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Honey",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Music",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "Melody grants +25% Honey From Tokens",
+    "Melody has a 25% chance to lob Honey Gift"
+   ],
+   "effects": [
+    {
+     "stat": "Honey From Tokens",
+     "op": "pct",
+     "value": 0.25,
+     "cond": "Melody"
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Melody has a 25% chance to lob Honey Gift",
+     "chance": 0.25
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC475",
+   "name": "Walk On The Wild Side",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Vicious",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Lion",
+     "gifted": true,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 1,
+     "row": 4,
+     "h": 8,
+     "bee": "Spicy",
+     "gifted": true,
+     "dc": 0,
+     "dh": 4
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Music",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Ninja",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 6
+   },
+   "text": [
+    "x1.2 Capacity",
+    "Haste grants x1.05 Pollen per Stack",
+    "x0.5 Haste Duration"
+   ],
+   "effects": [
+    {
+     "stat": "Capacity",
+     "op": "mul",
+     "value": 1.2
+    },
+    {
+     "stat": "Pollen",
+     "op": "mul",
+     "value": 1.05,
+     "cond": "Haste",
+     "perStack": true,
+     "maxStacks": 10,
+     "stackRule": "linear",
+     "conf": "medium"
+    },
+    {
+     "stat": "Haste Duration",
+     "op": "mul",
+     "value": 0.5
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC476",
+   "name": "Forever Young",
+   "mutation": "Ability Rate",
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Basic",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Baby",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Basic",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 2,
+     "row": 3,
+     "h": 7,
+     "bee": "Diamond",
+     "gifted": true,
+     "dc": 1,
+     "dh": 3
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Basic",
+     "gifted": true,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 5
+   },
+   "text": [
+    "Gifted Basic Bees with Ability Rate Mutations lob Inspire when gathering",
+    "x0.75 Pollen",
+    "x0.75 Inspire Duration",
+    "x0.75 Lob Size"
+   ],
+   "effects": [
+    {
+     "stat": "Pollen",
+     "op": "mul",
+     "value": 0.75
+    },
+    {
+     "stat": "Inspire Duration",
+     "op": "mul",
+     "value": 0.75
+    },
+    {
+     "stat": "Lob Size",
+     "op": "mul",
+     "value": 0.75
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Gifted Basic Bees with Ability Rate Mutations lob Inspire when gathering"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC477",
+   "name": "Boom, Boom, Boom, Boom!!",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Commander",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Buoyant",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Bomber",
+     "gifted": true,
+     "dc": 2,
+     "dh": 2
+    },
+    {
+     "col": 4,
+     "row": 2,
+     "h": 5,
+     "bee": "Demo",
+     "gifted": true,
+     "dc": 3,
+     "dh": 3
+    }
+   ],
+   "size": {
+    "cols": 4,
+    "halfRows": 4
+   },
+   "text": [
+    "+10% Bomb Pollen",
+    "+10% Unique Instant Bomb Conversion",
+    "Bombs lob small copies of themselves"
+   ],
+   "effects": [
+    {
+     "stat": "Bomb Pollen",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Unique Instant Bomb Conversion",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Bombs lob small copies of themselves"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC478",
+   "name": "Puddle Buddies",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Bumble",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Bubble",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Tadpole",
+     "gifted": false,
+     "dc": 2,
+     "dh": -2
+    },
+    {
+     "col": 4,
+     "row": 1,
+     "h": 3,
+     "bee": "Cool",
+     "gifted": false,
+     "dc": 3,
+     "dh": -3
+    }
+   ],
+   "size": {
+    "cols": 4,
+    "halfRows": 4
+   },
+   "text": [
+    "+10% Blue Field Capacity",
+    "+10% Blue Pollen"
+   ],
+   "effects": [
+    {
+     "stat": "Blue Field Capacity",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Blue Pollen",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC479",
+   "name": "Knock On Wood",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Carpenter",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Commander",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Basic",
+     "gifted": false,
+     "dc": 1,
+     "dh": 3
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "+10% Bomb Pollen",
+    "Catching a Coconut lobs a Buzz Bomb+"
+   ],
+   "effects": [
+    {
+     "stat": "Bomb Pollen",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Catching a Coconut lobs a Buzz Bomb+"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC480",
+   "name": "Furry Friends",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Tabby",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Bear",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Puppy",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 2
+   },
+   "text": [
+    "+10% Event Bee Pollen",
+    "+10% Capacity"
+   ],
+   "effects": [
+    {
+     "stat": "Event Bee Pollen",
+     "op": "pct",
+     "value": 0.1,
+     "scope": "rarity:Event"
+    },
+    {
+     "stat": "Capacity",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC481",
+   "name": "Wish Upon a Mark",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Stubborn",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Shocked",
+     "gifted": true,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Cool",
+     "gifted": true,
+     "dc": 0,
+     "dh": 4
+    },
+    {
+     "col": 1,
+     "row": 4,
+     "h": 8,
+     "bee": "Carpenter",
+     "gifted": true,
+     "dc": 0,
+     "dh": 6
+    }
+   ],
+   "size": {
+    "cols": 1,
+    "halfRows": 7
+   },
+   "text": [
+    "+10% White Pollen",
+    "Standing in a Mark for 5 seconds spawns a Shooting Star"
+   ],
+   "effects": [
+    {
+     "stat": "White Pollen",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Standing in a Mark for 5 seconds spawns a Shooting Star"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC482",
+   "name": "Sprout Slayers",
+   "mutation": "Gather Amount",
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Looker",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Riley",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Lion",
+     "gifted": false,
+     "dc": 0,
+     "dh": 4
+    }
+   ],
+   "size": {
+    "cols": 1,
+    "halfRows": 5
+   },
+   "text": [
+    "+10% Bee Gather Pollen",
+    "x2 Damage to Sprouts"
+   ],
+   "effects": [
+    {
+     "stat": "Bee Gather Pollen",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Damage To Sprouts",
+     "op": "mul",
+     "value": 2.0
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC483",
+   "name": "I Want My Honey And I Want It Now",
+   "mutation": "Convert Rate",
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Honey",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Stubborn",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Diamond",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Gummy",
+     "gifted": true,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "+10% Honey From Tokens",
+    "x1.2 Convert Rate"
+   ],
+   "effects": [
+    {
+     "stat": "Honey From Tokens",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Convert Rate",
+     "op": "mul",
+     "value": 1.2
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC484",
+   "name": "Fighter Jet",
+   "mutation": "Movespeed",
+   "slots": [
+    {
+     "col": 1,
+     "row": 4,
+     "h": 8,
+     "bee": "Vector",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Commander",
+     "gifted": true,
+     "dc": 1,
+     "dh": -5
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Carpenter",
+     "gifted": true,
+     "dc": 1,
+     "dh": -3
+    },
+    {
+     "col": 2,
+     "row": 3,
+     "h": 7,
+     "bee": "Precise",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 4,
+     "h": 8,
+     "bee": "Vector",
+     "gifted": true,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 6
+   },
+   "text": [
+    "+10% White Pollen",
+    "+10% White Field Capacity",
+    "+10% Unique Instant Conversion",
+    "Triangulates lob Buzz Bomb+"
+   ],
+   "effects": [
+    {
+     "stat": "White Pollen",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "White Field Capacity",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Unique Instant Conversion",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Triangulates lob Buzz Bomb+"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC485",
+   "name": "Trampoline",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Vector",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Demo",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Vector",
+     "gifted": false,
+     "dc": 0,
+     "dh": 4
+    }
+   ],
+   "size": {
+    "cols": 1,
+    "halfRows": 5
+   },
+   "text": [
+    "+1 Lob Field Boundary Bounce",
+    "+10% Triangulate Pollen",
+    "Lobs bounce off of Triangulates"
+   ],
+   "effects": [
+    {
+     "stat": "Lob Field Boundary Bounce",
+     "op": "add",
+     "value": 1
+    },
+    {
+     "stat": "Triangulate Pollen",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Lobs bounce off of Triangulates"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC486",
+   "name": "True Blue",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Diamond",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Frosty",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Cool",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Bucko",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Ninja",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    },
+    {
+     "col": 3,
+     "row": 3,
+     "h": 6,
+     "bee": "Bubble",
+     "gifted": false,
+     "dc": 2,
+     "dh": 2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 4
+   },
+   "text": [
+    "+10% Blue Pollen",
+    "+10% Blue Bomb Pollen",
+    "+10% Blue Field Capacity"
+   ],
+   "effects": [
+    {
+     "stat": "Blue Pollen",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Blue Bomb Pollen",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Blue Field Capacity",
+     "op": "pct",
+     "value": 0.1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC487",
+   "name": "Bubblegum Grenades",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Bubble",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Stubborn",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Gummy",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Demo",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "+5% Honey Per Goo",
+    "Bubbles popped over Goo are empowered. They consume the Goo to collect more pollen, lob a Buzz Bomb+, and deal damage to nearby enemies."
+   ],
+   "effects": [
+    {
+     "stat": "Honey Per Goo",
+     "op": "pct",
+     "value": 0.05
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Bubbles popped over Goo are empowered. They consume the Goo to collect more pollen, lob a Buzz Bomb+, and deal damage to nearby enemies."
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC488",
+   "name": "Degunkulation",
+   "mutation": "Ability Rate",
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Vector",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Vector",
+     "gifted": true,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Honey",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "+10% White Pollen",
+    "Triangulates consume Goo to gain between x1.1-x2 Pollen"
+   ],
+   "effects": [
+    {
+     "stat": "White Pollen",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Triangulate Pollen",
+     "op": "mul",
+     "min": 1.1,
+     "max": 2,
+     "cond": "Triangulate over Goo, scales with the Goo consumed",
+     "conf": "medium"
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC489",
+   "name": "On The Mark",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Carpenter",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Carpenter",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Fuzzy",
+     "gifted": true,
+     "dc": 2,
+     "dh": 2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "Hitting a Mark with a Petal Shuriken, Gummyball, or Tidal Wave lobs Buzz Bomb"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Hitting a Mark with a Petal Shuriken, Gummyball, or Tidal Wave lobs Buzz Bomb"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC490",
+   "name": "The Accelerators",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Rad",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Hasty",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Cool",
+     "gifted": true,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 2
+   },
+   "text": [
+    "Color Boosts grant an additional 10% Pollen of their color per stack",
+    "x0.5 Color Boost Duration"
+   ],
+   "effects": [
+    {
+     "stat": "Red Pollen",
+     "op": "pct",
+     "value": 0.1,
+     "cond": "Red Boost",
+     "perStack": true,
+     "maxStacks": 10,
+     "conf": "medium"
+    },
+    {
+     "stat": "Blue Pollen",
+     "op": "pct",
+     "value": 0.1,
+     "cond": "Blue Boost",
+     "perStack": true,
+     "maxStacks": 10,
+     "conf": "medium"
+    },
+    {
+     "stat": "White Pollen",
+     "op": "pct",
+     "value": 0.1,
+     "cond": "White Boost",
+     "perStack": true,
+     "maxStacks": 10,
+     "conf": "medium"
+    },
+    {
+     "stat": "Color Boost Duration",
+     "op": "mul",
+     "value": 0.5
+    }
+   ],
+   "procs": [],
+   "notes": "Read as +10% Red/Blue/White Pollen per stack of the boost of that colour."
+  },
+  {
+   "code": "HC491",
+   "name": "Fleeting Tune",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Hasty",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Exhausted",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Music",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "Melody grants an additional +50% Critical Power",
+    "x0.5 Melody Duration"
+   ],
+   "effects": [
+    {
+     "stat": "Critical Power",
+     "op": "pct",
+     "value": 0.5,
+     "cond": "Melody"
+    },
+    {
+     "stat": "Melody Duration",
+     "op": "mul",
+     "value": 0.5
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC492",
+   "name": "The Overclockers",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Hasty",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Digital",
+     "gifted": true,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Ninja",
+     "gifted": true,
+     "dc": 0,
+     "dh": 4
+    }
+   ],
+   "size": {
+    "cols": 1,
+    "halfRows": 5
+   },
+   "text": [
+    "x2 Duped Ability Pollen",
+    "+50% Unique Instant Duped Ability Conversion",
+    "x0.5 Duped Ability Token Duration"
+   ],
+   "effects": [
+    {
+     "stat": "Duped Ability Pollen",
+     "op": "mul",
+     "value": 2.0
+    },
+    {
+     "stat": "Unique Instant Duped Ability Conversion",
+     "op": "pct",
+     "value": 0.5
+    },
+    {
+     "stat": "Duped Ability Token Duration",
+     "op": "mul",
+     "value": 0.5
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC493",
+   "name": "Aphid Hunters",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Looker",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Lion",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Commander",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 3
+   },
+   "text": [
+    "+5% Bee Attack",
+    "x2 Damage to Aphids",
+    "Aphids drop a Stinger"
+   ],
+   "effects": [
+    {
+     "stat": "Bee Attack",
+     "op": "pct",
+     "value": 0.05
+    },
+    {
+     "stat": "Damage To Aphids",
+     "op": "mul",
+     "value": 2.0
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Aphids drop a Stinger"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC494",
+   "name": "White Out",
+   "mutation": "Instant Conversion",
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Vector",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Fuzzy",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Bomber",
+     "gifted": false,
+     "dc": 2,
+     "dh": -2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "+20% Unique Instant Triangulate Conversion",
+    "+20% Unique Instant Bomb Conversion",
+    "Catching a lobbed Bomb has a 5% chance to lob White Boost"
+   ],
+   "effects": [
+    {
+     "stat": "Unique Instant Triangulate Conversion",
+     "op": "pct",
+     "value": 0.2
+    },
+    {
+     "stat": "Unique Instant Bomb Conversion",
+     "op": "pct",
+     "value": 0.2
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Catching a lobbed Bomb has a 5% chance to lob White Boost",
+     "chance": 0.05
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC495",
+   "name": "Out Of Reach",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Shocked",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Exhausted",
+     "gifted": true,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Rage",
+     "gifted": true,
+     "dc": 1,
+     "dh": 3
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "+25% Lob Pollen",
+    "Token Link no longer collects Tokens",
+    "Token Link lobs Buzz Bomb+ twice"
+   ],
+   "effects": [
+    {
+     "stat": "Lob Pollen",
+     "op": "pct",
+     "value": 0.25
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Token Link no longer collects Tokens"
+    },
+    {
+     "proc": true,
+     "text": "Token Link lobs Buzz Bomb+ twice"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC496",
+   "name": "Fertile Fields",
+   "mutation": "Gather Amount",
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Basic",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Bear",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Festive",
+     "gifted": false,
+     "dc": 2,
+     "dh": 2
+    },
+    {
+     "col": 4,
+     "row": 2,
+     "h": 5,
+     "bee": "Fuzzy",
+     "gifted": false,
+     "dc": 3,
+     "dh": 3
+    }
+   ],
+   "size": {
+    "cols": 4,
+    "halfRows": 4
+   },
+   "text": [
+    "+1 Max Field Boost Stacks"
+   ],
+   "effects": [
+    {
+     "stat": "Max Field Boost Stacks",
+     "op": "add",
+     "value": 1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC497",
+   "name": "Double Time",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Stubborn",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Looker",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Digital",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 3
+   },
+   "text": [
+    "All Ability Tokens have a 10% chance to lob copies of themselves",
+    "x0.5 Ability Token Lifespan"
+   ],
+   "effects": [
+    {
+     "stat": "Ability Token Lifespan",
+     "op": "mul",
+     "value": 0.5
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "All Ability Tokens have a 10% chance to lob copies of themselves",
+     "chance": 0.1
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC498",
+   "name": "Reaction Time",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Looker",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Stubborn",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Bucko",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Hasty",
+     "gifted": true,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "x1.25 Capacity",
+    "x0.5 Ability Token Lifespan"
+   ],
+   "effects": [
+    {
+     "stat": "Capacity",
+     "op": "mul",
+     "value": 1.25
+    },
+    {
+     "stat": "Ability Token Lifespan",
+     "op": "mul",
+     "value": 0.5
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC499",
+   "name": "Shuriken Shards",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Ninja",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Bubble",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Ninja",
+     "gifted": true,
+     "dc": 2,
+     "dh": 2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 3
+   },
+   "text": [
+    "Popping a Bubble with a Petal Shuriken or Tidal Wave lobs a Blue Bomb"
+   ],
+   "effects": [],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Popping a Bubble with a Petal Shuriken or Tidal Wave lobs a Blue Bomb"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC500",
+   "name": "The Main Event",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Gummy",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Tabby",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Bear",
+     "gifted": false,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 3,
+     "h": 7,
+     "bee": "Photon",
+     "gifted": false,
+     "dc": 1,
+     "dh": 3
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Festive",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    },
+    {
+     "col": 3,
+     "row": 3,
+     "h": 6,
+     "bee": "Puppy",
+     "gifted": false,
+     "dc": 2,
+     "dh": 2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 5
+   },
+   "text": [
+    "x1.05 Event Bee Pollen",
+    "x1.05 Bee Gather Pollen",
+    "x1.05 Capacity",
+    "x1.05 Convert Rate"
+   ],
+   "effects": [
+    {
+     "stat": "Event Bee Pollen",
+     "op": "mul",
+     "value": 1.05,
+     "scope": "rarity:Event"
+    },
+    {
+     "stat": "Bee Gather Pollen",
+     "op": "mul",
+     "value": 1.05
+    },
+    {
+     "stat": "Capacity",
+     "op": "mul",
+     "value": 1.05
+    },
+    {
+     "stat": "Convert Rate",
+     "op": "mul",
+     "value": 1.05
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC501",
+   "name": "Bleached Boosters",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Lion",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Bomber",
+     "gifted": true,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Fuzzy",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Baby",
+     "gifted": true,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Carpenter",
+     "gifted": true,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 4
+   },
+   "text": [
+    "x1.05 White Pollen",
+    "x1.05 Bomb Pollen",
+    "x1.05 Coconut Field Pollen"
+   ],
+   "effects": [
+    {
+     "stat": "White Pollen",
+     "op": "mul",
+     "value": 1.05
+    },
+    {
+     "stat": "Bomb Pollen",
+     "op": "mul",
+     "value": 1.05
+    },
+    {
+     "stat": "Coconut Field Pollen",
+     "op": "mul",
+     "value": 1.05
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC502",
+   "name": "Culling Polygons",
+   "mutation": "Energy",
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Spicy",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Vector",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 3,
+     "row": 1,
+     "h": 2,
+     "bee": "Bubble",
+     "gifted": false,
+     "dc": 2,
+     "dh": 0
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 2
+   },
+   "text": [
+    "+20% Triangulate Pollen",
+    "Every Flame or Bubble caught in a Triangulate is consumed to lob a Buzz Bomb+"
+   ],
+   "effects": [
+    {
+     "stat": "Triangulate Pollen",
+     "op": "pct",
+     "value": 0.2
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Every Flame or Bubble caught in a Triangulate is consumed to lob a Buzz Bomb+"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC503",
+   "name": "Lobflation",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Buoyant",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Honey",
+     "gifted": false,
+     "dc": 0,
+     "dh": 2
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Buoyant",
+     "gifted": false,
+     "dc": 1,
+     "dh": 3
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "+10% Capacity",
+    "+25% Lob Size"
+   ],
+   "effects": [
+    {
+     "stat": "Capacity",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Lob Size",
+     "op": "pct",
+     "value": 0.25
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC504",
+   "name": "Cool Catchers",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 1,
+     "h": 2,
+     "bee": "Puppy",
+     "gifted": false,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Cool",
+     "gifted": false,
+     "dc": 1,
+     "dh": 1
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Frosty",
+     "gifted": false,
+     "dc": 1,
+     "dh": 3
+    }
+   ],
+   "size": {
+    "cols": 2,
+    "halfRows": 4
+   },
+   "text": [
+    "+1 Lob Bounce",
+    "+10% Lob Size",
+    "-10% Lob Speed"
+   ],
+   "effects": [
+    {
+     "stat": "Lob Bounce",
+     "op": "add",
+     "value": 1
+    },
+    {
+     "stat": "Lob Size",
+     "op": "pct",
+     "value": 0.1
+    },
+    {
+     "stat": "Lob Speed",
+     "op": "pct",
+     "value": -0.1
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  },
+  {
+   "code": "HC505",
+   "name": "Dazzling Drain",
+   "mutation": null,
+   "slots": [
+    {
+     "col": 1,
+     "row": 3,
+     "h": 6,
+     "bee": "Buoyant",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 2,
+     "h": 5,
+     "bee": "Diamond",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Vector",
+     "gifted": true,
+     "dc": 2,
+     "dh": -2
+    },
+    {
+     "col": 4,
+     "row": 1,
+     "h": 3,
+     "bee": "Diamond",
+     "gifted": true,
+     "dc": 3,
+     "dh": -3
+    }
+   ],
+   "size": {
+    "cols": 4,
+    "halfRows": 4
+   },
+   "text": [
+    "x1.05 Convert Rate",
+    "Diamond Drain lobs 3 Blue Bomb+",
+    "Diamond Drain lobs 3 Buzz Bomb+",
+    "Diamond Drain lobs 3 Inspires"
+   ],
+   "effects": [
+    {
+     "stat": "Convert Rate",
+     "op": "mul",
+     "value": 1.05
+    }
+   ],
+   "procs": [
+    {
+     "proc": true,
+     "text": "Diamond Drain lobs 3 Blue Bomb+"
+    },
+    {
+     "proc": true,
+     "text": "Diamond Drain lobs 3 Buzz Bomb+"
+    },
+    {
+     "proc": true,
+     "text": "Diamond Drain lobs 3 Inspires"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "code": "HC506",
+   "name": "Fleeting Marks",
+   "mutation": "Movespeed",
+   "slots": [
+    {
+     "col": 1,
+     "row": 2,
+     "h": 4,
+     "bee": "Carpenter",
+     "gifted": true,
+     "dc": 0,
+     "dh": 0
+    },
+    {
+     "col": 2,
+     "row": 1,
+     "h": 3,
+     "bee": "Precise",
+     "gifted": true,
+     "dc": 1,
+     "dh": -1
+    },
+    {
+     "col": 3,
+     "row": 2,
+     "h": 4,
+     "bee": "Hasty",
+     "gifted": true,
+     "dc": 2,
+     "dh": 0
+    },
+    {
+     "col": 3,
+     "row": 3,
+     "h": 6,
+     "bee": "Vector",
+     "gifted": true,
+     "dc": 2,
+     "dh": 2
+    }
+   ],
+   "size": {
+    "cols": 3,
+    "halfRows": 4
+   },
+   "text": [
+    "+2 Max Pollen Mark Stacks",
+    "+2 Max Honey Mark Stacks",
+    "x0.75 Pollen Mark Duration",
+    "x0.75 Honey Mark Duration"
+   ],
+   "effects": [
+    {
+     "stat": "Max Pollen Mark Stacks",
+     "op": "add",
+     "value": 2
+    },
+    {
+     "stat": "Max Honey Mark Stacks",
+     "op": "add",
+     "value": 2
+    },
+    {
+     "stat": "Pollen Mark Duration",
+     "op": "mul",
+     "value": 0.75
+    },
+    {
+     "stat": "Honey Mark Duration",
+     "op": "mul",
+     "value": 0.75
+    }
+   ],
+   "procs": [],
+   "notes": ""
+  }
+ ]
+}

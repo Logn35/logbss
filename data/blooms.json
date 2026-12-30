@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "src": "https://bssmeta.org/guides/fields",
+    "conf": "medium",
+    "weights": null,
+    "note": "Which colours are common in which field. The source gives no weights, so nothing is known about how often a colour appears.",
+    "facts": "A petal is one stack of 10 s, at most 100. A bloom lasts 20 s. Popping it brings a bloom of the same colour one level higher, until 1 minute after the first. 3 petals at levels 1 and 2, up to 11 from level 20. Some petals of a bloom can have another colour.",
+    "unknown": [
+      "time between blooms",
+      "weights of the colours",
+      "how stacks run out",
+      "share a macro collects"
+    ]
+  },
+  "blooms": [
+    { "buff": "bloom_red", "name": "Red",
+      "fields": [{ "field": "Mushroom Field", "how": "common" }, { "field": "Strawberry Field", "how": "common" }, { "field": "Rose Field", "how": "common" }, { "field": "Clover Field", "how": "common" }, { "field": "Mountain Top Field", "how": "common" }, { "field": "Pepper Patch", "how": "common" }] },
+    { "buff": "bloom_blue", "name": "Blue",
+      "fields": [{ "field": "Blue Flower Field", "how": "common" }, { "field": "Bamboo Field", "how": "common" }, { "field": "Pine Tree Forest", "how": "common" }, { "field": "Stump Field", "how": "common" }, { "field": "Clover Field", "how": "common" }, { "field": "Mountain Top Field", "how": "common" }] },
+    { "buff": "bloom_white", "name": "White",
+      "fields": [{ "field": "Dandelion Field", "how": "common" }, { "field": "Spider Field", "how": "common" }, { "field": "Coconut Field", "how": "common" }, { "field": "Mushroom Field", "how": "common" }, { "field": "Blue Flower Field", "how": "common" }, { "field": "Clover Field", "how": "common" }, { "field": "Strawberry Field", "how": "common" }, { "field": "Bamboo Field", "how": "common" }] },
+    { "buff": "bloom_yellow", "name": "Yellow",
+      "fields": [{ "field": "Sunflower Field", "how": "common" }, { "field": "Blue Flower Field", "how": "common" }, { "field": "Pineapple Patch", "how": "common" }, { "field": "Pumpkin Patch", "how": "common" }] },
+    { "buff": "bloom_pink", "name": "Pink",
+      "fields": [{ "field": "Strawberry Field", "how": "common" }] },
+    { "buff": "bloom_green", "name": "Green",
+      "fields": [{ "field": "Clover Field", "how": "common" }, { "field": "Cactus Field", "how": "common" }, { "field": "Pineapple Patch", "how": "common" }, { "field": "Pumpkin Patch", "how": "common" }] },
+    { "buff": "bloom_scarlet", "name": "Scarlet",
+      "fields": [{ "field": "Pepper Patch", "how": "common" }, { "field": "Rose Field", "how": "sometimes" }, { "field": "Mountain Top Field", "how": "sometimes" }] },
+    { "buff": "bloom_cyan", "name": "Cyan",
+      "fields": [{ "field": "Bamboo Field", "how": "common" }, { "field": "Stump Field", "how": "common" }, { "field": "Pumpkin Patch", "how": "common" }, { "field": "Pineapple Patch", "how": "common" }] },
+    { "buff": "bloom_black", "name": "Black",
+      "fields": [{ "field": "Spider Field", "how": "common" }, { "field": "Cactus Field", "how": "common" }] },
+    { "buff": "bloom_grey", "name": "Grey",
+      "fields": [{ "field": "Coconut Field", "how": "common" }, { "field": "Dandelion Field", "how": "sometimes" }, { "field": "Spider Field", "how": "sometimes" }, { "field": "Rose Field", "how": "sometimes" }] },
+    { "buff": "bloom_violet", "name": "Violet", "note": "Uncommon everywhere, best in these two fields.",
+      "fields": [{ "field": "Rose Field", "how": "uncommon" }, { "field": "Coconut Field", "how": "uncommon" }] },
+    { "buff": "bloom_merigold", "name": "Marigold", "note": "Rare, mostly in this field.",
+      "fields": [{ "field": "Sunflower Field", "how": "rare" }] },
+    { "buff": "bloom_periwinkle", "name": "Periwinkle",
+      "fields": [{ "field": "Hub Field", "how": "common" }, { "field": "Pepper Patch", "how": "rare" }, { "field": "Stump Field", "how": "very rare" }, { "field": "Coconut Field", "how": "very rare" }] }
+  ]
+}

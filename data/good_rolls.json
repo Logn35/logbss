@@ -1,0 +1,126 @@
+{
+  "Autumn Sunhat": {
+    "hive:Capacity:Add": 76000,
+    "bee:Convert Amount:Add": 170,
+    "bee:Convert Amount:Pct": 0.2,
+    "bee:White Gather Amount:Pct": 0.6,
+    "bee:Bee Ability Rate:Pct": 0.15,
+    "hive:Sunflower Field Pollen:Pct": 0.24,
+    "hive:Pumpkin Patch Pollen:Pct": 0.24,
+    "hive:White Field Capacity:Pct": 0.1
+  },
+  "Bead Lizard": {
+    "bee:Token Link:Add": 1,
+    "hive:Bubble Pollen:Pct": 0.02,
+    "hive:Bee Ability Pollen:Pct": 0,
+    "bee:Convert Amount:Pct": 0.46,
+    "bee:Gathering Flames Chance:Pct": 0.12,
+    "bee:Gathering Bubbles Chance:Pct": 0.12
+  },
+  "Beesmas Tree Hat": {
+    "hive:Convert Rate At Hive:Pct": 0.06,
+    "hive:Capacity:Add": 22000,
+    "bee:Convert Amount:Pct": 0.2,
+    "bee:Critical Chance:Pct": 0.05,
+    "bee:Bee Ability Pollen:Pct": 0.05,
+    "bee:Bee Ability Rate:Pct": 0.01
+  },
+  "Beret": {
+    "hive:Blue Field Capacity:Pct": 0.02,
+    "hive:Capacity:Add": 24000,
+    "bee:Convert Amount:Add": 22,
+    "bee:Convert Amount:Pct": 0.12,
+    "bee:Bee Ability Pollen:Pct": 0.05
+  },
+  "Camphor Lip Balm": {
+    "hive:Bubble Pollen:Pct": 0.18,
+    "hive:Gold Bubble Pollen:Pct": 0.12,
+    "bee:Gather Amount:Add": 48,
+    "bee:Critical Power:Pct": 0.7,
+    "hive:Pepper Patch Pollen:Mul": 1.05
+  },
+  "Candy Ring": {
+    "hive:Honey At Hive:Pct": 0.08,
+    "bee:Convert Amount:Pct": 0.3,
+    "bee:Bee Energy:Add": 160,
+    "bee:Bee Ability Rate:Pct": 0.02,
+    "hive:Honey Per Goo:Pct": 0.01
+  },
+  "Charm Bracelet": {
+    "bee:Melody:Add": 1,
+    "bee:Convert Amount:Pct": 0.2,
+    "bee:Critical Chance:Pct": 0.15,
+    "bee:Bee Ability Rate:Pct": 0.06
+  },
+  "Elf Cap": {
+    "hive:Honey At Hive:Pct": 0.03,
+    "hive:Convert Rate At Hive:Pct": 0.04,
+    "bee:Convert Amount:Add": 65,
+    "bee:Convert Rate At Hive:Pct": 0.2
+  },
+  "Festive Wreath": {
+    "bee:Convert Amount:Add": 30,
+    "bee:Gather Amount:Add": 15,
+    "bee:Red Bomb Pollen:Pct": 0.4,
+    "bee:Mark Duration:Pct": 0.08,
+    "bee:Bee Ability Rate:Pct": 0.01,
+    "bee:Festive Mark:Add": 1,
+    "hive:Capacity:Add": 19000
+  },
+  "Kazoo": {
+    "bee:Melody:Add": 1,
+    "bee:Convert Amount:Pct": 0.3,
+    "bee:Critical Power:Pct": 0.3,
+    "bee:Bee Energy:Pct": -0.45,
+    "hive:Critical Power:Pct": 0.05
+  },
+  "Paperclip": {
+    "bee:Token Link:Add": 1,
+    "hive:Bee Ability Pollen:Pct": 0.03,
+    "bee:Bee Ability Rate:Pct": 0.06,
+    "bee:Bee Ability Pollen:Pct": 0.41,
+    "hive:Ability Token Lifespan:Pct": 0.03
+  },
+  "Pinecone": {
+    "hive:Pine Tree Forest Capacity:Pct": 0.17,
+    "hive:Pine Tree Forest Pollen:Pct": 0.1,
+    "bee:Convert Amount:Pct": 0.3,
+    "bee:Bee Ability Rate:Pct": 0.01
+  },
+  "Reindeer Antlers": {
+    "bee:Focus:Add": 1,
+    "bee:Baby Love:Add": 1,
+    "hive:Capacity:Pct": 0.03,
+    "bee:Convert Amount:Pct": 0.51,
+    "bee:Bee Ability Pollen:Pct": 0.15,
+    "bee:Reindeer Fetch:Add": 1
+  },
+  "Rose Headband": {
+    "hive:Capacity:Add": 41000,
+    "bee:Convert Amount:Pct": 1.2,
+    "bee:Bee Attack:Add": 4,
+    "bee:Gather Pollination Chance:Pct": 0.15,
+    "bee:Bee Ability Rate:Pct": 0.02,
+    "bee:Critical Chance:Pct": 0.1,
+    "hive:Rose Field Pollen:Pct": 0.2,
+    "hive:Red Field Capacity:Pct": 0.1
+  },
+  "Snow Tiara": {
+    "hive:Blue Field Capacity:Pct": 0.06,
+    "bee:Convert Amount:Pct": 0.45,
+    "bee:Convert Rate At Hive:Pct": 0.25,
+    "bee:Blue Gather Amount:Pct": 0.25,
+    "bee:White Gather Amount:Pct": 0.25,
+    "bee:Critical Chance:Pct": 0.01,
+    "hive:White Field Capacity:Pct": 0.05,
+    "hive:Honey From Tokens:Pct": 0.05
+  },
+  "Toy Drum": {
+    "bee:Haste:Add": 1,
+    "hive:Bee Ability Pollen:Pct": 0.03,
+    "bee:Gather Amount:Add": 50,
+    "bee:Bee Attack:Pct": 0.05,
+    "bee:Bee Energy:Pct": -0.1,
+    "bee:Critical Chance:Pct": 0.01
+  }
+}

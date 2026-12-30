@@ -1,0 +1,3 @@
+# Keep every file byte for byte: examples.json holds hashes of hives.
+* -text
+*.cs diff=csharp

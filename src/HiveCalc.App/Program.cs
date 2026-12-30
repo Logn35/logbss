@@ -90,7 +90,7 @@ internal static class Program
                 window.ShowInTaskbar = false;
                 window.Size = new Size(int.Parse(size[0], CultureInfo.InvariantCulture), int.Parse(size[1], CultureInfo.InvariantCulture));
                 window.Show();
-                window.CaptureLayout(args[1], Option("--tab", "Bee"));
+                window.CaptureLayout(args[1], Option("--tab", "Bees"));
                 window.CaptureSelection(int.Parse(Option("--slot", "1"), CultureInfo.InvariantCulture));
                 Application.DoEvents();
                 window.Refresh();

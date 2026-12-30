@@ -29,8 +29,18 @@ internal sealed partial class MainWindow
 
         HiveCanvas Small() => new(engine, true) { BackColor = HiveLook.Back, Levels = hive.Levels, Equipment = hive.Equipment, AccessibleName = "Hive" };
         HiveCanvas nowHive = Small(), newHive = Small();
+        void Draw(HiveCanvas canvas, HiveLayout layout)
+        {
+            ComboMatch[] shown = showCombos.Checked ? [.. ComboFinder.Active(layout, Data)] : [];
+            string[] codes = [.. shown.Select(c => c.Code)];
+            canvas.Codes = () => codes;
+            canvas.Highlights.Clear();
+            foreach (var (group, combo) in shown.Index())
+                foreach (int i in combo.SlotIndexes) canvas.Highlights[i] = group;
+            canvas.Bind(layout);
+        }
         Label nowTitle = Heading(""), newTitle = Heading("");
-        nowHive.Bind(original);
+        Draw(nowHive, original);
         nowTitle.Text = "Now   " + Number(Honey(result));
         Control nowSide = Stack((nowTitle, 0), (nowHive, 100)), newSide = Stack((newTitle, 0), (newHive, 100));
 
@@ -133,7 +143,7 @@ internal sealed partial class MainWindow
                 filling = false;
             }
             Checks();
-            newHive.Bind(hiveNow);
+            Draw(newHive, hiveNow);
             newHive.Preview(null, changed);
             counted.Text = $"{groups.Where((_, k) => marks[k]).Sum(g => g.Slots.Length)} of {changed.Length} ticked. New hive and numbers: with the ticked changes.";
             need.Text = Needs(original, hiveNow);
@@ -218,7 +228,7 @@ internal sealed partial class MainWindow
                 changed = HiveChanges.Slots(original, best);
                 ticked = [.. groups.Select(_ => true)];
                 round++;
-                nowHive.Bind(original);
+                Draw(nowHive, original);
                 nowHive.Preview(null, changed);
                 nowTitle.Text = "Now   " + Number(Honey(nowResult));
                 list.Rows([]);

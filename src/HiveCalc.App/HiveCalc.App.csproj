@@ -13,7 +13,7 @@
   </PropertyGroup>
   <ItemGroup>
     <AssemblyMetadata Include="UpdateRepository" Value="$(UpdateRepository)" />
-    <AssemblyMetadata Include="UpdateReleaseBuild" Value="$(UpdateReleaseBuild)" Condition="'$(UpdateReleaseBuild)' == 'true'" />
+    <AssemblyMetadata Include="UpdateReleaseBuild" Value="$(UpdateReleaseBuild)" Condition="'$(Configuration)' == 'Release' And '$(UpdateReleaseBuild)' == 'true'" />
     <ProjectReference Include="../HiveCalc.Core/HiveCalc.Core.csproj" />
   </ItemGroup>
 </Project>

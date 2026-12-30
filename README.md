@@ -28,11 +28,16 @@ The version number is in `src/Directory.Build.props`.
 
 ## Giving out an update
 
-Set `UpdateRepository` to the GitHub repository in `owner/name` form before
-the first public release. For each update, raise the version in
-`src/Directory.Build.props`, run the tests, and run `./release.ps1` from a
-clean working tree. Create a GitHub release with the tag `v<version>` and
-attach `release/logbss-<version>.zip`.
+For each update, raise the version in `src/Directory.Build.props` and add a
+dated section to [CHANGELOG.md](CHANGELOG.md). Use plain bullet points under
+New, Changed or Fixed. Run the tests and run `./release.ps1` from a clean
+working tree. Create a GitHub release with the tag `v<version>`, paste
+`release/notes-<version>.md` into the release description, and attach
+`release/logbss-<version>.zip`.
+
+logbss shows the changes before downloading an update. Use Help > Check for
+updates to check anytime, even if you turned off startup checks or skipped a
+version.
 
 ## Player files
 

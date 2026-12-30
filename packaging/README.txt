@@ -36,16 +36,18 @@ Where your files are
   On first start, logbss copies files from the previous version into these
   folders. If the copy stops, the next start finishes it.
   Help, About opens both folders. The save before the last one is kept as .bak.
-  Update checks ask GitHub about the latest release. They send no player
-  files or hive details. Turn them off under Help, Update automatically.
+  Update checks ask GitHub about releases. They send no player files or hive
+  details. Use the Help menu or the checkbox in the update window to turn
+  startup checks off.
   Only if you set up Discord yourself, the program
   reads your reports from the channel you name.
 
 How to update
-  Use Help, Check for updates to check now. When an update is ready, it
-  installs after you close the program. Use Restart now to reopen it right
-  away. If the folder cannot be updated, open the release page, unpack the
-  new zip into its own folder and start it from there.
+  Use Help, Check for updates to check now. Read what changed and choose
+  Update and restart to download and install. Later asks again at the next
+  daily check. Skip this version waits for a newer one. If the folder cannot
+  be updated, open the release page, unpack the new zip into its own folder
+  and start it from there.
 
 How to remove it
   Delete the program folder and the two folders above.

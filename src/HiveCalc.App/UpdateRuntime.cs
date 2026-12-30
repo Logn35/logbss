@@ -86,7 +86,13 @@ internal static class UpdateRuntime
         if (process == null) return false;
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancel);
         timeout.CancelAfter(TimeSpan.FromSeconds(20));
-        await process.WaitForExitAsync(timeout.Token);
+        try { await process.WaitForExitAsync(timeout.Token); }
+        catch (OperationCanceledException)
+        {
+            if (!process.HasExited) process.Kill();
+            await process.WaitForExitAsync();
+            throw;
+        }
         return process.ExitCode == 0;
     }
 
@@ -106,15 +112,14 @@ internal static class UpdateRuntime
         catch (Exception) { return 1; }
     }
 
-    internal static void StartInstaller(UpdateRelease release, bool restart)
+    internal static void StartInstaller(string staged)
     {
-        if (release.StagedFolder == null) return;
         try
         {
             using var current = Process.GetCurrentProcess();
-            using var installer = Launch(Path.Combine(release.StagedFolder, ReleaseUpdates.Executable),
+            using var installer = Launch(Path.Combine(staged, ReleaseUpdates.Executable),
                 ["--update-install", Folder, Program.Version, current.Id.ToString(CultureInfo.InvariantCulture),
-                current.StartTime.ToUniversalTime().Ticks.ToString(CultureInfo.InvariantCulture), restart ? "restart" : "close"]);
+                current.StartTime.ToUniversalTime().Ticks.ToString(CultureInfo.InvariantCulture), "restart"]);
             if (installer == null) throw new IOException("The update could not start.");
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.ComponentModel.Win32Exception)

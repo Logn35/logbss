@@ -6,14 +6,23 @@ using System.Text.RegularExpressions;
 
 namespace HiveCalc.Core;
 
-public sealed record UpdateRelease(Version Version, Uri Page, string? StagedFolder, bool FolderUnwritable = false);
+public sealed record ReleaseNote(Version Version, DateOnly? Date, IReadOnlyList<ReleaseNoteLine> Lines);
+public sealed record ReleaseNoteLine(string Text, bool Heading);
+public sealed record UpdateProgress(long Received, long Total);
+
+public sealed record UpdateOffer(Version Version, Uri Page, IReadOnlyList<ReleaseNote> Notes, bool CanInstall)
+{
+    internal UpdateAsset? Asset { get; init; }
+}
+
+internal sealed record UpdateAsset(Uri Url, long Size, string Digest);
 
 public sealed class ReleaseUpdates(HttpClient http, PlayerFiles files, string repository, bool releaseBuild)
 {
     public const string Executable = "logbss.exe";
     private const long MaxZip = 150 * 1024 * 1024;
     private const long MaxExtracted = 250 * 1024 * 1024;
-    private static readonly TimeSpan Interval = TimeSpan.FromHours(12);
+    private static readonly TimeSpan Interval = TimeSpan.FromDays(1);
     private static readonly Regex Repository = new(@"\A[A-Za-z0-9-]+/[A-Za-z0-9_.-]+\z", RegexOptions.CultureInvariant);
     private static readonly Regex Tag = new(@"\Av([0-9]+\.[0-9]+\.[0-9]+)\z", RegexOptions.CultureInvariant);
     private static readonly Regex AllowedFile = new(
@@ -24,6 +33,13 @@ public sealed class ReleaseUpdates(HttpClient http, PlayerFiles files, string re
     private static readonly HashSet<string> AllowedFolders = ["", "data", "data/images", "data/images/bees", "data/images/beequips", "examples"];
     private static readonly char[] InvalidNameCharacters = ['<', '>', ':', '"', '\\', '|', '?', '*'];
     private string Preference => Path.Combine(files.Updates, "automatic.txt");
+
+    private string Skipped => Path.Combine(files.Updates, "skipped.txt");
+
+    public void Skip(Version version) => SafeFile.Write(Skipped, version.ToString());
+
+    private bool IsSkipped(Version version) =>
+        File.Exists(Skipped) && Version.TryParse(File.ReadAllText(Skipped), out var skipped) && version <= skipped;
 
     public bool Enabled => releaseBuild && Repository.IsMatch(repository) &&
         repository.Split('/')[1] is not ("." or "..");
@@ -41,66 +57,153 @@ public sealed class ReleaseUpdates(HttpClient http, PlayerFiles files, string re
     public Uri ReleasesPage => new($"https://github.com/{repository}/releases");
     public Uri ReleasePage(Version version) => new($"{ReleasesPage}/tag/v{version}");
 
-    public async Task<UpdateRelease?> CheckAsync(Version current, string programFolder, bool manual,
-        Func<string, Version, CancellationToken, Task<bool>> selfCheck, CancellationToken cancel)
+    public async Task<UpdateOffer?> CheckAsync(Version current, string programFolder, bool manual, CancellationToken cancel)
     {
         if (!Enabled || (!manual && !Automatic)) return null;
-        string? download = null;
         try
         {
             Directory.CreateDirectory(files.Updates);
-            if (!RecordCheck(manual)) return null;
-            if (!manual && !Automatic) return null;
+            if (!RecordCheck(manual) || (!manual && !Automatic)) return null;
             PruneDownloads();
             using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancel);
-            timeout.CancelAfter(TimeSpan.FromSeconds(8));
-            using var response = await GetAsync(new($"https://api.github.com/repos/{repository}/releases/latest"), timeout.Token);
-            if (!response.IsSuccessStatusCode) return null;
-            using var payload = new MemoryStream();
-            await CopyBoundedAsync(await response.Content.ReadAsStreamAsync(timeout.Token), payload, 1024 * 1024, timeout.Token);
-            payload.Position = 0;
-            using var json = await JsonDocument.ParseAsync(payload, cancellationToken: timeout.Token);
-            var release = json.RootElement;
-            if (release.GetProperty("draft").GetBoolean() || release.GetProperty("prerelease").GetBoolean()) return null;
-            var match = Tag.Match(release.GetProperty("tag_name").GetString() ?? "");
-            if (!match.Success || !Version.TryParse(match.Groups[1].Value, out var version) || version <= current) return null;
-            var found = new UpdateRelease(version, ReleasePage(version), null);
-            string zipName = $"logbss-{version}.zip";
-            var assets = release.GetProperty("assets").EnumerateArray()
-                .Where(asset => asset.GetProperty("name").GetString() == zipName).ToArray();
-            if (assets.Length != 1) return null;
-            var selected = assets[0];
-            if (!selected.TryGetProperty("digest", out var hash) || hash.GetString() is not { Length: 71 } digest ||
-                !digest.StartsWith("sha256:", StringComparison.Ordinal) ||
-                digest.AsSpan(7).IndexOfAnyExcept("0123456789abcdefABCDEF") >= 0) return null;
-            if (!Uri.TryCreate(selected.GetProperty("browser_download_url").GetString(), UriKind.Absolute, out var url) ||
-                !GitHub(url) || !selected.GetProperty("size").TryGetInt64(out long size) || size is <= 0 or > MaxZip) return null;
-            if (!UpdateSwap.CanWrite(programFolder)) return found with { FolderUnwritable = true };
+            timeout.CancelAfter(TimeSpan.FromSeconds(12));
+            var url = $"https://api.github.com/repos/{repository}/releases?per_page=100&page=";
+            var releases = new SortedDictionary<Version, (ReleaseNote Note, UpdateAsset? Asset)>();
+            // Bound the entire check as well as each response. Follow only a next-page signal,
+            // constructing our own URL so a response cannot dictate the next destination.
+            for (int page = 1; ; page++)
+            {
+                if (page > 20) throw new InvalidDataException("Too many release pages.");
+                using var response = await GetAsync(new(url + page), timeout.Token);
+                if (!response.IsSuccessStatusCode) return null;
+                using var payload = new MemoryStream();
+                await CopyBoundedAsync(await response.Content.ReadAsStreamAsync(timeout.Token), payload, 4 * 1024 * 1024, timeout.Token);
+                payload.Position = 0;
+                using var json = await JsonDocument.ParseAsync(payload, cancellationToken: timeout.Token);
+                foreach (var release in json.RootElement.EnumerateArray())
+                {
+                    if (release.GetProperty("draft").GetBoolean() || release.GetProperty("prerelease").GetBoolean()) continue;
+                    var match = Tag.Match(release.GetProperty("tag_name").GetString() ?? "");
+                    if (!match.Success || !Version.TryParse(match.Groups[1].Value, out var version) || version <= current) continue;
+                    releases.TryAdd(version, (ReadNotes(release, version), ReadAsset(release, version)));
+                }
+                if (!response.Headers.TryGetValues("Link", out var links) ||
+                    !links.Any(link => link.Contains("rel=\"next\"", StringComparison.Ordinal))) break;
+            }
+            if (releases.Count == 0) return null;
+            var (latest, (_, asset)) = releases.Last();
+            if (!manual && IsSkipped(latest)) return null;
+            return new(latest, ReleasePage(latest), LimitNotes(releases.Reverse().Select(release => release.Value.Note)),
+                asset != null && UpdateSwap.CanWrite(programFolder)) { Asset = asset };
+        }
+        catch (Exception ex) when (CheckFailure(ex)) { return null; }
+    }
 
+    private static ReleaseNote[] LimitNotes(IEnumerable<ReleaseNote> notes)
+    {
+        int remaining = 32 * 1024;
+        return notes.Select(note =>
+        {
+            int cost = note.Lines.Sum(line => line.Text.Length + 1);
+            if (remaining < cost) return note with { Lines = [new("More notes on GitHub.", false)] };
+            remaining -= cost;
+            return note;
+        }).ToArray();
+    }
+
+    private static ReleaseNote ReadNotes(JsonElement release, Version version)
+    {
+        DateOnly? date = release.TryGetProperty("published_at", out var published) &&
+            published.ValueKind == JsonValueKind.String && published.TryGetDateTimeOffset(out var when)
+            ? DateOnly.FromDateTime(when.UtcDateTime) : null;
+        var lines = new List<ReleaseNoteLine>();
+        if (release.TryGetProperty("body", out var body) && body.ValueKind == JsonValueKind.String && body.GetString() is { } notes)
+        {
+            const int limit = 8192;
+            // Do not turn a truncated final line into a different note.
+            if (notes.Length > limit)
+            {
+                int end = notes.LastIndexOf('\n', limit - 1);
+                notes = end < 0 ? "" : notes[..end];
+            }
+            using var reader = new StringReader(notes);
+            char? fence = null;
+            while (reader.ReadLine() is { } line)
+            {
+                line = line.Trim();
+                if (line.StartsWith("```", StringComparison.Ordinal) || line.StartsWith("~~~", StringComparison.Ordinal))
+                {
+                    if (fence == line[0]) fence = null;
+                    else fence ??= line[0];
+                    continue;
+                }
+                if (fence != null) continue;
+                int marker = line.IndexOf(' ');
+                if (marker < 1) continue;
+                bool heading = line.AsSpan(0, marker).IndexOfAnyExcept('#') < 0 && marker <= 6;
+                if (!heading && (marker != 1 || line[0] is not ('-' or '*' or '+'))) continue;
+                string text = line[(marker + 1)..].Trim();
+                // Drop markup-bearing lines and control characters. No remote markup is rendered.
+                if (lines.Count == 100) break;
+                if (text.Length == 0 || text.IndexOfAny(['<', '>', '[', ']', '{', '}']) >= 0 ||
+                    text.Any(c => char.IsControl(c) || char.GetUnicodeCategory(c) == System.Globalization.UnicodeCategory.Format)) continue;
+                lines.Add(new(text, heading));
+            }
+        }
+        if (lines.Count == 0) lines.Add(new("No notes for this version.", false));
+        return new(version, date, lines);
+    }
+
+    private static UpdateAsset? ReadAsset(JsonElement release, Version version)
+    {
+        string name = $"logbss-{version}.zip";
+        if (!release.TryGetProperty("assets", out var assets) || assets.ValueKind != JsonValueKind.Array) return null;
+        var matches = assets.EnumerateArray().Where(asset => asset.ValueKind == JsonValueKind.Object &&
+            asset.TryGetProperty("name", out var value) && value.ValueKind == JsonValueKind.String && value.GetString() == name).ToArray();
+        if (matches.Length != 1) return null;
+        var selected = matches[0];
+        if (!selected.TryGetProperty("digest", out var hash) || hash.ValueKind != JsonValueKind.String ||
+            hash.GetString() is not { Length: 71 } digest || !digest.StartsWith("sha256:", StringComparison.Ordinal) ||
+            digest.AsSpan(7).IndexOfAnyExcept("0123456789abcdefABCDEF") >= 0) return null;
+        if (!selected.TryGetProperty("browser_download_url", out var address) || address.ValueKind != JsonValueKind.String ||
+            !Uri.TryCreate(address.GetString(), UriKind.Absolute, out var url) || !GitHub(url) ||
+            !selected.TryGetProperty("size", out var length) || length.ValueKind != JsonValueKind.Number ||
+            !length.TryGetInt64(out long size) || size is <= 0 or > MaxZip) return null;
+        return new(url, size, digest[7..]);
+    }
+
+    public async Task<string?> DownloadAsync(UpdateOffer offer, string programFolder,
+        Func<string, Version, CancellationToken, Task<bool>> selfCheck, IProgress<UpdateProgress>? progress, CancellationToken cancel)
+    {
+        if (!Enabled || !offer.CanInstall || offer.Asset is not { } asset || !UpdateSwap.CanWrite(programFolder)) return null;
+        string? download = null;
+        try
+        {
+            cancel.ThrowIfCancellationRequested();
             download = Path.Combine(files.Updates, Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(download);
             string zip = Path.Combine(download, "release.zip");
             using (var downloadTimeout = CancellationTokenSource.CreateLinkedTokenSource(cancel))
             {
                 downloadTimeout.CancelAfter(TimeSpan.FromMinutes(3));
-                using var asset = await GetAsync(url, downloadTimeout.Token);
-                if (!asset.IsSuccessStatusCode || asset.Content.Headers.ContentLength > MaxZip) return null;
+                using var response = await GetAsync(asset.Url, downloadTimeout.Token);
+                if (!response.IsSuccessStatusCode || response.Content.Headers.ContentLength > MaxZip) return null;
                 await using var output = new FileStream(zip, FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None);
-                await CopyBoundedAsync(await asset.Content.ReadAsStreamAsync(downloadTimeout.Token), output, size, downloadTimeout.Token);
-                if (output.Length != size) return null;
+                await CopyBoundedAsync(await response.Content.ReadAsStreamAsync(downloadTimeout.Token), output, asset.Size, downloadTimeout.Token, progress);
+                if (output.Length != asset.Size) return null;
                 output.Position = 0;
                 byte[] actual = await SHA256.HashDataAsync(output, downloadTimeout.Token);
-                if (!Convert.ToHexString(actual).Equals(digest[7..], StringComparison.OrdinalIgnoreCase)) return null;
+                if (!Convert.ToHexString(actual).Equals(asset.Digest, StringComparison.OrdinalIgnoreCase)) return null;
             }
             string staged = Path.Combine(download, "package");
             await ExtractAsync(zip, staged, cancel);
             File.Delete(zip);
-            if (!await selfCheck(staged, version, cancel)) return null;
+            if (!await selfCheck(staged, offer.Version, cancel)) return null;
+            cancel.ThrowIfCancellationRequested();
             download = null; // The installer owns the verified package from this point.
-            return found with { StagedFolder = staged };
+            return staged;
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or HttpRequestException or
-            OperationCanceledException or JsonException or InvalidOperationException or KeyNotFoundException or InvalidDataException)
+        catch (Exception ex) when (CheckFailure(ex) || ex is System.ComponentModel.Win32Exception)
         {
             return null;
         }
@@ -109,6 +212,9 @@ public sealed class ReleaseUpdates(HttpClient http, PlayerFiles files, string re
             if (download != null) RemoveDownload(download);
         }
     }
+
+    private static bool CheckFailure(Exception ex) => ex is IOException or UnauthorizedAccessException or HttpRequestException or
+        OperationCanceledException or JsonException or InvalidOperationException or KeyNotFoundException or InvalidDataException;
 
     public static void RemoveDownload(string folder)
     {
@@ -154,8 +260,9 @@ public sealed class ReleaseUpdates(HttpClient http, PlayerFiles files, string re
         throw new InvalidDataException("The update link is invalid.");
     }
 
-    private static async Task CopyBoundedAsync(Stream from, Stream into, long limit, CancellationToken cancel)
+    private static async Task CopyBoundedAsync(Stream from, Stream into, long limit, CancellationToken cancel, IProgress<UpdateProgress>? progress = null)
     {
+        long total = limit;
         byte[] buffer = new byte[65536];
         while (true)
         {
@@ -164,6 +271,7 @@ public sealed class ReleaseUpdates(HttpClient http, PlayerFiles files, string re
             limit -= read;
             if (limit < 0) throw new InvalidDataException("The update is too large.");
             await into.WriteAsync(buffer.AsMemory(0, read), cancel);
+            progress?.Report(new(total - limit, total));
         }
     }
 

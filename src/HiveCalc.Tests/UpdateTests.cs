@@ -11,6 +11,7 @@ public sealed class UpdateTests : IDisposable
     private readonly string root = Directory.CreateTempSubdirectory("hive-updates-").FullName;
     private PlayerFiles Files => PlayerFiles.Inside(Path.Combine(root, "player"));
     private string ProgramFolder => Path.Combine(root, "program");
+    private const string ListUrl = "https://api.github.com/repos/example/calculator/releases?per_page=100&page=";
     private static readonly Version Current = new(1, 0, 0);
 
     public void Dispose() => Directory.Delete(root, recursive: true);
@@ -40,36 +41,48 @@ public sealed class UpdateTests : IDisposable
     }
 
     private static Server Latest(byte[] zip, string tag = "v1.0.1", string digest = "correct", bool draft = false, bool prerelease = false,
-        string assetName = "logbss-1.0.1.zip", string? redirect = null)
+        string assetName = "logbss-1.0.1.zip", string? redirect = null, Action? downloadStarted = null)
     {
         const string download = "https://github.com/example/calculator/releases/download/v1.0.1/logbss-1.0.1.zip";
         return new(request =>
         {
             string url = request.RequestUri!.AbsoluteUri;
-            if (url == "https://api.github.com/repos/example/calculator/releases/latest")
+            if (url == ListUrl + "1")
                 return new(HttpStatusCode.OK)
                 {
-                    Content = new StringContent(JsonSerializer.Serialize(new
+                    Content = new StringContent(JsonSerializer.Serialize(new[] { new
                     {
                         draft, prerelease, tag_name = tag,
                         assets = new[] { new { name = assetName, size = zip.Length, browser_download_url = download,
                             digest = digest == "correct" ? "sha256:" + Convert.ToHexString(SHA256.HashData(zip)) :
                                 digest == "wrong" ? "sha256:" + new string('0', 64) : null } }
-                    }))
+                    } }))
                 };
             if (url == download && redirect != null)
                 return new(HttpStatusCode.Redirect) { Headers = { Location = new Uri(redirect) } };
             Assert.True(url == download || url == "https://release-assets.githubusercontent.com/asset", url);
+            downloadStarted?.Invoke();
             return new(HttpStatusCode.OK) { Content = new ByteArrayContent(zip) };
         });
     }
 
-    private async Task<UpdateRelease?> Check(Server server, bool manual = false, bool releaseBuild = true,
-        string repository = "example/calculator", Func<string, Version, CancellationToken, Task<bool>>? selfCheck = null)
+    private ReleaseUpdates Service(HttpClient http, bool releaseBuild = true, string repository = "example/calculator") =>
+        new(http, Files, repository, releaseBuild);
+
+    private async Task<UpdateOffer?> Check(Server server, bool manual = false, bool releaseBuild = true, string repository = "example/calculator")
     {
         using var http = new HttpClient(server, disposeHandler: false);
-        return await new ReleaseUpdates(http, Files, repository, releaseBuild)
-            .CheckAsync(Current, ProgramFolder, manual, selfCheck ?? ((_, _, _) => Task.FromResult(true)), CancellationToken.None);
+        return await Service(http, releaseBuild, repository).CheckAsync(Current, ProgramFolder, manual, CancellationToken.None);
+    }
+
+    private async Task<string?> CheckAndDownload(Server server, Func<string, Version, CancellationToken, Task<bool>>? selfCheck = null)
+    {
+        using var http = new HttpClient(server, disposeHandler: false);
+        var service = Service(http);
+        var offer = await service.CheckAsync(Current, ProgramFolder, false, CancellationToken.None);
+        Assert.Single(server.Requests);
+        return offer == null ? null : await service.DownloadAsync(offer, ProgramFolder,
+            selfCheck ?? ((_, _, _) => Task.FromResult(true)), null, CancellationToken.None);
     }
 
     [Theory]
@@ -82,14 +95,14 @@ public sealed class UpdateTests : IDisposable
         Directory.CreateDirectory(ProgramFolder);
         using var server = Latest(Package(), tag);
         int checks = 0;
-        var release = await Check(server, selfCheck: (folder, version, _) =>
+        var release = await CheckAndDownload(server, selfCheck: (folder, version, _) =>
         {
             checks++;
             Assert.Equal(new Version(1, 0, 1), version);
             Assert.True(File.Exists(Path.Combine(folder, ReleaseUpdates.Executable)));
             return Task.FromResult(true);
         });
-        Assert.Equal(staged, release?.StagedFolder != null);
+        Assert.Equal(staged, release != null);
         Assert.Equal(staged ? 1 : 0, checks);
         Assert.Equal(staged ? 2 : 1, server.Requests.Count);
     }
@@ -112,7 +125,7 @@ public sealed class UpdateTests : IDisposable
     {
         Directory.CreateDirectory(ProgramFolder);
         using var server = Latest(Package(), digest: digest);
-        Assert.Null(await Check(server, selfCheck: (_, _, _) => throw new InvalidOperationException("Unverified update ran.")));
+        Assert.Null(await CheckAndDownload(server, selfCheck: (_, _, _) => throw new InvalidOperationException("Unverified update ran.")));
         Assert.Equal(requests, server.Requests.Count);
         Assert.Empty(Directory.GetDirectories(Files.Updates));
     }
@@ -129,7 +142,7 @@ public sealed class UpdateTests : IDisposable
     {
         Directory.CreateDirectory(ProgramFolder);
         using var server = Latest(Package(entry));
-        Assert.Null(await Check(server, selfCheck: (_, _, _) => throw new Exception("Unsafe package ran.")));
+        Assert.Null(await CheckAndDownload(server, selfCheck: (_, _, _) => throw new Exception("Unsafe package ran.")));
         Assert.Equal(2, server.Requests.Count);
         Assert.Empty(Directory.GetDirectories(Files.Updates));
         Assert.Empty(Directory.GetFiles(root, "escape.json", SearchOption.AllDirectories));
@@ -143,7 +156,7 @@ public sealed class UpdateTests : IDisposable
     {
         Directory.CreateDirectory(ProgramFolder);
         using var server = Latest(Package(), redirect: redirect);
-        Assert.Equal(accepted, await Check(server) != null);
+        Assert.Equal(accepted, await CheckAndDownload(server) != null);
         Assert.Equal(accepted ? 3 : 2, server.Requests.Count);
     }
 
@@ -152,7 +165,7 @@ public sealed class UpdateTests : IDisposable
     {
         Directory.CreateDirectory(ProgramFolder);
         using var server = Latest(Package());
-        Assert.Null(await Check(server, selfCheck: (_, _, _) => Task.FromResult(false)));
+        Assert.Null(await CheckAndDownload(server, selfCheck: (_, _, _) => Task.FromResult(false)));
         Assert.Empty(Directory.GetDirectories(Files.Updates));
     }
 
@@ -162,9 +175,8 @@ public sealed class UpdateTests : IDisposable
         // A file at the directory path reliably denies writes even in an elevated test process.
         File.WriteAllText(ProgramFolder, "leave alone");
         using var server = Latest(Package());
-        var release = Assert.IsType<UpdateRelease>(await Check(server));
-        Assert.True(release.FolderUnwritable);
-        Assert.Null(release.StagedFolder);
+        var release = Assert.IsType<UpdateOffer>(await Check(server));
+        Assert.False(release.CanInstall);
         Assert.Equal("https://github.com/example/calculator/releases/tag/v1.0.1", release.Page.AbsoluteUri);
         Assert.Equal("leave alone", File.ReadAllText(ProgramFolder));
         Assert.Single(server.Requests);
@@ -186,7 +198,7 @@ public sealed class UpdateTests : IDisposable
         updates.Automatic = true;
         Assert.Null(await Check(server));
         Assert.Single(server.Requests);
-        SafeFile.Write(Path.Combine(Files.Updates, "checked.txt"), DateTime.UtcNow.AddHours(-13).Ticks.ToString());
+        SafeFile.Write(Path.Combine(Files.Updates, "checked.txt"), DateTime.UtcNow.AddHours(-25).Ticks.ToString());
         Assert.Null(await Check(server));
         Assert.Equal(2, server.Requests.Count);
         Assert.Null(await Check(server));
@@ -202,6 +214,128 @@ public sealed class UpdateTests : IDisposable
         Assert.Null(await Check(server, repository: repo, releaseBuild: releaseBuild, manual: true));
         Assert.Empty(server.Requests);
         Assert.False(Directory.Exists(Files.Updates));
+    }
+
+    private static object Release(string tag, object? body, bool draft = false, bool prerelease = false) =>
+        new { tag_name = tag, body, draft, prerelease, published_at = "2027-01-02T12:00:00Z" };
+
+    private static HttpResponseMessage Releases(params object[] releases) =>
+        new(HttpStatusCode.OK) { Content = new StringContent(JsonSerializer.Serialize(releases)) };
+
+    [Fact]
+    public async Task ChecksAllPagesAndShowsNewerPublishedNotesInVersionOrder()
+    {
+        using var server = new Server(request =>
+        {
+            if (request.RequestUri!.AbsoluteUri == ListUrl + "2")
+                return Releases(Release("v1.3.0", "### Changed\n- A newer version."), Release("v1.1.0", "- An older update."));
+            Assert.Equal(ListUrl + "1", request.RequestUri.AbsoluteUri);
+            var response = Releases(Release("v1.2.0", "- In the middle."), Release("v1.0.0", "- Installed."),
+                Release("v9.0.0", "- Draft.", draft: true), Release("v8.0.0", "- Preview.", prerelease: true));
+            response.Headers.Add("Link", "<https://example.invalid/not-followed>; rel=\"next\"");
+            return response;
+        });
+        var offer = Assert.IsType<UpdateOffer>(await Check(server));
+        Assert.Equal(new Version(1, 3, 0), offer.Version);
+        Assert.Equal(new Version[] { new(1, 3, 0), new(1, 2, 0), new(1, 1, 0) }, offer.Notes.Select(note => note.Version));
+        Assert.Equal(new DateOnly(2027, 1, 2), offer.Notes[0].Date);
+        Assert.Equal(new ReleaseNoteLine[] { new("Changed", true), new("A newer version.", false) }, offer.Notes[0].Lines);
+        Assert.Equal(2, server.Requests.Count);
+    }
+
+    private void NextDay() => SafeFile.Write(Path.Combine(Files.Updates, "checked.txt"), DateTime.UtcNow.AddDays(-2).Ticks.ToString());
+
+    [Fact]
+    public async Task LaterDoesNotFetchTheAssetAndOffersTheSameVersionTheNextDay()
+    {
+        using var server = Latest(Package());
+        Directory.CreateDirectory(ProgramFolder);
+        Assert.True((await Check(server))!.CanInstall);
+        Assert.Null(await Check(server));
+        Assert.Single(server.Requests);
+        NextDay();
+        Assert.Equal(new Version(1, 0, 1), (await Check(server))!.Version);
+        Assert.Equal(2, server.Requests.Count);
+        Assert.Empty(Directory.GetDirectories(Files.Updates));
+    }
+
+    [Fact]
+    public async Task SkippedVersionStaysQuietAutomaticallyAndIsVisibleManually()
+    {
+        using var server = new Server(_ => Releases(Release("v1.0.2", "- Two.")));
+        using var http = new HttpClient(server, disposeHandler: false);
+        Service(http).Skip(new(1, 0, 2));
+        Assert.Null(await Check(server));
+        Assert.Equal(new Version(1, 0, 2), (await Check(server, manual: true))!.Version);
+        using var newer = new Server(_ => Releases(Release("v1.0.3", "- Three."), Release("v1.0.2", "- Two.")));
+        NextDay();
+        var offer = Assert.IsType<UpdateOffer>(await Check(newer));
+        Assert.Equal(new Version[] { new(1, 0, 3), new(1, 0, 2) }, offer.Notes.Select(note => note.Version));
+    }
+
+    [Fact]
+    public async Task CancelledDownloadLeavesNoStagedFiles()
+    {
+        using var cancel = new CancellationTokenSource();
+        using var server = Latest(Package(), downloadStarted: cancel.Cancel);
+        using var http = new HttpClient(server, disposeHandler: false);
+        Directory.CreateDirectory(ProgramFolder);
+        var service = Service(http);
+        var offer = (await service.CheckAsync(Current, ProgramFolder, false, CancellationToken.None))!;
+        Assert.Null(await service.DownloadAsync(offer, ProgramFolder, (_, _, _) => throw new Exception("Cancelled package ran."),
+            null, cancel.Token));
+        Assert.Equal(2, server.Requests.Count);
+        Assert.Empty(Directory.GetDirectories(Files.Updates));
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData(42)]
+    [InlineData("- [Click](https://example.invalid)\n- ![picture](image.png)\n- <script>unsafe</script>\n- {\\rtf1 unsafe}\n<not a note>")]
+    public async Task InvalidOrMissingNotesHaveAPlainFallback(object? body)
+    {
+        using var server = new Server(_ => Releases(Release("v1.0.1", body), new
+        {
+            tag_name = "v1.0.2", draft = false, prerelease = false
+        }));
+        var offer = Assert.IsType<UpdateOffer>(await Check(server));
+        Assert.All(offer.Notes, note => Assert.Equal("No notes for this version.", Assert.Single(note.Lines).Text));
+    }
+
+    [Fact]
+    public async Task VeryLongNotesAreBoundedWithoutCuttingALine()
+    {
+        using var server = new Server(_ => Releases(Release("v1.0.1",
+            "### New\n- Keep this complete line.\n- " + new string('a', 30000) + "\n- Outside the limit.")));
+        var offer = Assert.IsType<UpdateOffer>(await Check(server));
+        Assert.Equal(new ReleaseNoteLine[] { new("New", true), new("Keep this complete line.", false) },
+            Assert.Single(offer.Notes).Lines);
+    }
+
+    [Theory]
+    [InlineData("## 1.0.1 - 2027-01-02\n\n### New\n\n- A different version.\n", "Expected one changelog section")]
+    [InlineData("## 1.0.0 - 2027-01-02\n\n### New\n\n## 1.0.1 - 2027-01-03\n- Another version.\n", "is empty")]
+    public async Task ReleaseScriptRequiresNotesForItsOwnVersion(string changelog, string expected)
+    {
+        if (!OperatingSystem.IsWindows()) return;
+        var source = new DirectoryInfo(AppContext.BaseDirectory);
+        while (!File.Exists(Path.Combine(source.FullName, "release.ps1"))) source = source.Parent!;
+        File.Copy(Path.Combine(source.FullName, "release.ps1"), Path.Combine(root, "release.ps1"));
+        SafeFile.Write(Path.Combine(root, "src", "Directory.Build.props"), "<Project><PropertyGroup><Version>1.0.0</Version></PropertyGroup></Project>");
+        SafeFile.Write(Path.Combine(root, "data", "version.json"), "{}");
+        SafeFile.Write(Path.Combine(root, "CHANGELOG.md"), changelog);
+        var start = new System.Diagnostics.ProcessStartInfo("powershell.exe")
+        {
+            UseShellExecute = false, CreateNoWindow = true, RedirectStandardError = true
+        };
+        foreach (string arg in new[] { "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", Path.Combine(root, "release.ps1"), "-Draft" })
+            start.ArgumentList.Add(arg);
+        using var process = System.Diagnostics.Process.Start(start)!;
+        string error = await process.StandardError.ReadToEndAsync();
+        await process.WaitForExitAsync();
+        Assert.NotEqual(0, process.ExitCode);
+        Assert.Contains(expected, error);
+        Assert.False(Directory.Exists(Path.Combine(root, "release")));
     }
 
     private sealed class Interrupted : Exception;

@@ -3,7 +3,7 @@
     <!-- The version number of the program. Only here. -->
     <Version>1.0.0</Version>
     <!-- The GitHub owner and repository for public releases. -->
-    <UpdateRepository></UpdateRepository>
+    <UpdateRepository>Logn35/logbss</UpdateRepository>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
 </Project>

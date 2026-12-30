@@ -17,6 +17,13 @@ $version = ([xml](Get-Content -LiteralPath (Join-Path $root 'src\Directory.Build
 $game = Get-Content -LiteralPath (Join-Path $root 'data\version.json') -Raw | ConvertFrom-Json
 if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'No version number in src\Directory.Build.props.' }
 
+$changelog = Get-Content -LiteralPath (Join-Path $root 'CHANGELOG.md') -Raw -Encoding UTF8
+$versions = [regex]::Matches($changelog, '(?m)^## ' + [regex]::Escape($version) + ' - \d{4}-\d{2}-\d{2}[ \t]*\r?$')
+if ($versions.Count -ne 1) { throw "Expected one changelog section for version $version." }
+$start = $versions[0].Index + $versions[0].Length
+$notes = (($changelog.Substring($start) -csplit '(?m)^## ', 2)[0]).Trim()
+if ($notes -notmatch '(?m)^- \S') { throw "The changelog section for version $version is empty." }
+
 function Remove-Stage {
     $resolvedStage = (Resolve-Path -LiteralPath $stage).Path
     if ($resolvedStage -ne [IO.Path]::GetFullPath((Join-Path $root 'release\stage')) -or
@@ -68,4 +75,6 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 & (Join-Path $root 'packaging\check-release.ps1') -Zip $stagedZip -Root $root
 Move-Item -LiteralPath $stagedZip -Destination $zip -Force
 Remove-Stage
+$notesFile = Join-Path $release "notes-$version.md"
+[IO.File]::WriteAllText($notesFile, $notes + [Environment]::NewLine, (New-Object Text.UTF8Encoding($false)))
 Write-Output "Ready: $zip, $([math]::Round((Get-Item -LiteralPath $zip).Length / 1MB)) MB"
